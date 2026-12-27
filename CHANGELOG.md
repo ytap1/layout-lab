@@ -10,7 +10,8 @@ Categories: **Added**, **Changed**, **Deprecated**, **Removed**, **Fixed**, **Se
 ## [Unreleased]
 
 ### Added
-- (nothing yet)
+- Single-file DTF Gang Sheet Studio app in `index.html` with 300 DPI presets, MaxRects 2D packing, multi-sheet overflow, interactive canvas editor, and memory-safe transparent PNG export.
+- Updated `README.md` and `.ai/context.md` with project stack and constraints.
 
 ### Changed
 - (nothing yet)

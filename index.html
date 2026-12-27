@@ -1,0 +1,2520 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>DTF Gang Sheet Studio — Auto-Layout &amp; 300 DPI Print Prep</title>
+<style>
+  /* ── CSS VARIABLES & THEME ── */
+  :root {
+    --bg: #0f1117;
+    --surface: #171a23;
+    --surface-2: #1f2430;
+    --surface-3: #282e3d;
+    --border: #2e3547;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --accent-soft: rgba(59, 130, 246, 0.16);
+    --success: #10b981;
+    --success-soft: rgba(16, 185, 129, 0.16);
+    --warn: #f59e0b;
+    --warn-soft: rgba(245, 158, 11, 0.16);
+    --danger: #ef4444;
+    --danger-soft: rgba(239, 68, 68, 0.16);
+    --checker-a: #1e2330;
+    --checker-b: #252b3b;
+    --sheet-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    --radius: 10px;
+    --radius-sm: 7px;
+    --tap: 44px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  html[data-theme="light"] {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-3: #e2e8f0;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: rgba(37, 99, 235, 0.12);
+    --success: #059669;
+    --success-soft: rgba(5, 150, 105, 0.12);
+    --warn: #d97706;
+    --warn-soft: rgba(217, 119, 6, 0.14);
+    --danger: #dc2626;
+    --danger-soft: rgba(220, 38, 38, 0.12);
+    --checker-a: #e2e8f0;
+    --checker-b: #f8fafc;
+    --sheet-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    height: 100%;
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.4;
+    overflow: hidden;
+  }
+
+  button, input, select {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  /* ── APP SHELL ── */
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    width: 100vw;
+    overflow: hidden;
+  }
+
+  /* ── TOP HEADER ── */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 14px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    z-index: 20;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .brand-logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-weight: 700;
+    font-size: 15px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .brand-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    display: block;
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* ── BUTTONS & INPUTS (>=44px tap targets) ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: var(--tap);
+    min-width: var(--tap);
+    padding: 0 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, transform 0.08s;
+    user-select: none;
+    white-space: nowrap;
+  }
+
+  .btn:hover:not(:disabled) {
+    background: var(--surface-3);
+  }
+
+  .btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  .btn-success {
+    background: var(--success);
+    border-color: var(--success);
+    color: #fff;
+  }
+
+  .btn-success:hover:not(:disabled) {
+    filter: brightness(1.08);
+  }
+
+  .btn-danger {
+    background: var(--danger-soft);
+    border-color: rgba(239, 68, 68, 0.4);
+    color: var(--danger);
+  }
+
+  .btn-sm {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+
+  .btn-icon {
+    padding: 0;
+    width: var(--tap);
+  }
+
+  .btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .input, .select {
+    min-height: var(--tap);
+    padding: 0 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    width: 100%;
+    outline: none;
+  }
+
+  .input:focus, .select:focus {
+    border-color: var(--accent);
+  }
+
+  /* ── MAIN WORKSPACE ── */
+  .workspace {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .sidebar-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .tab-btn {
+    min-height: var(--tap);
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-weight: 600;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+  }
+
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .sidebar-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .panel-section {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .section-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .field-row-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 86px;
+    gap: 8px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .field label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .mono-badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 7px;
+    border-radius: 5px;
+    background: var(--surface-3);
+    color: var(--text);
+  }
+
+  /* ── UPLOAD DROPZONE ── */
+  .dropzone {
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 16px 12px;
+    text-align: center;
+    cursor: pointer;
+    background: var(--surface-2);
+    transition: border-color 0.15s, background 0.15s;
+    min-height: 82px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  .dropzone:hover, .dropzone.dragover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .dropzone-title {
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  .dropzone-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* ── DESIGN CARDS ── */
+  .design-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .design-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    transition: border-color 0.15s;
+  }
+
+  .design-card.selected {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+
+  .design-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .design-thumb {
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background-image:
+      linear-gradient(45deg, var(--checker-a) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--checker-a) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--checker-a) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--checker-a) 75%);
+    background-size: 12px 12px;
+    background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+    background-color: var(--checker-b);
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .design-meta {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .design-name {
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .design-dims {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: var(--mono);
+  }
+
+  .dpi-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    margin-top: 3px;
+  }
+
+  .dpi-ok {
+    background: var(--success-soft);
+    color: var(--success);
+  }
+
+  .dpi-warn {
+    background: var(--warn-soft);
+    color: var(--warn);
+  }
+
+  .dpi-bad {
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+
+  .design-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .qty-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .qty-row .input {
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .check-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    user-select: none;
+  }
+
+  .check-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  /* ── CANVAS WORKAREA ── */
+  .stage-wrap {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background: var(--bg);
+    position: relative;
+  }
+
+  .stats-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 14px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+
+  .stats-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+
+  .stat-val {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .editor-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 14px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+
+  .toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .viewport {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    touch-action: none;
+    cursor: grab;
+    background:
+      radial-gradient(circle at 1px 1px, var(--border) 1px, transparent 0);
+    background-size: 20px 20px;
+  }
+
+  .viewport.panning {
+    cursor: grabbing;
+  }
+
+  .canvas-holder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+    box-shadow: var(--sheet-shadow);
+  }
+
+  #previewCanvas {
+    display: block;
+    border-radius: 2px;
+  }
+
+  .sheet-pager {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ── SELECTION INSPECTOR BAR (BOTTOM) ── */
+  .inspector-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 14px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+
+  .inspector-info {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-family: var(--mono);
+  }
+
+  /* ── MOBILE NAVIGATION & RESPONSIVE ── */
+  .mobile-nav {
+    display: none;
+    grid-template-columns: repeat(3, 1fr);
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+    z-index: 30;
+  }
+
+  .mobile-nav-btn {
+    min-height: 50px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    border-top: 2px solid transparent;
+  }
+
+  .mobile-nav-btn.active {
+    color: var(--accent);
+    border-top-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 72px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--surface-3);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 13px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 100;
+    max-width: 92vw;
+    text-align: center;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .saved-preset-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 6px 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 12px;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  @media (max-width: 900px) {
+    .workspace {
+      grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+      display: none;
+      border-right: none;
+    }
+
+    .sidebar.mobile-open {
+      display: flex;
+    }
+
+    .stage-wrap.mobile-hidden {
+      display: none;
+    }
+
+    .mobile-nav {
+      display: grid;
+    }
+
+    .brand-sub {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">DTF</div>
+      <div>
+        <div class="brand-title">DTF Gang Sheet Studio</div>
+        <span class="brand-sub">300 DPI Auto-Layout &amp; Print Prep</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="btnAutoPack" class="btn btn-primary" title="Pack all requested designs">
+        <span>⚡ Auto-Fill / Pack</span>
+      </button>
+      <button id="btnFillSpace" class="btn" title="Fill leftover gaps with selected design">
+        <span>+ Fill Space</span>
+      </button>
+      <button id="btnExportCurrent" class="btn btn-success" title="Export current sheet as 300 DPI transparent PNG">
+        <span>⬇ Export PNG</span>
+      </button>
+      <button id="btnExportAll" class="btn btn-success hidden" title="Export all sheets">
+        <span>⬇ All (<span id="exportAllCount">1</span>)</span>
+      </button>
+      <button id="btnTheme" class="btn btn-icon" title="Toggle Dark/Light Mode" aria-label="Toggle theme">🌙</button>
+    </div>
+  </header>
+
+  <!-- WORKSPACE -->
+  <div class="workspace">
+    <!-- LEFT SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-tabs">
+        <button class="tab-btn active" data-tab="designs">Designs (<span id="designCountBadge">0</span>)</button>
+        <button class="tab-btn" data-tab="sheet">Sheet &amp; Presets</button>
+      </div>
+
+      <div class="sidebar-body">
+        <!-- DESIGNS TAB -->
+        <div id="tab-designs" class="tab-pane" style="display:flex;flex-direction:column;gap:12px;">
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload PNG or JPG artwork">
+            <div class="dropzone-title">+ Upload PNG / JPG Artwork</div>
+            <div class="dropzone-sub">Drag &amp; drop multiple files or tap to browse (alpha preserved)</div>
+            <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" multiple class="hidden">
+          </div>
+
+          <div class="panel-section" style="padding:8px 10px;">
+            <div class="toggle-row">
+              <span class="section-title" style="margin:0;">Size Unit</span>
+              <div style="display:flex;gap:6px;">
+                <button id="unitInBtn" class="btn btn-sm active" data-unit="in">Inches (in)</button>
+                <button id="unitCmBtn" class="btn btn-sm" data-unit="cm">Centimeters (cm)</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="designList" class="design-list"></div>
+          <div id="emptyDesignsHint" class="panel-section" style="text-align:center;color:var(--text-muted);font-size:12px;">
+            Upload transparent PNGs or JPGs above, set their print size &amp; quantity, then click <strong>⚡ Auto-Fill / Pack</strong>.
+          </div>
+        </div>
+
+        <!-- SHEET & PRESETS TAB -->
+        <div id="tab-sheet" class="tab-pane hidden" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="panel-section">
+            <div class="section-title">
+              <span>DTF Sheet / Roll Preset (300 DPI)</span>
+              <span id="sheetPxBadge" class="mono-badge">6600×11700 px</span>
+            </div>
+            <div class="field">
+              <label for="presetSelect">Preset</label>
+              <select id="presetSelect" class="select">
+                <option value="a4">A4 Sheet — 210 × 297 mm (2480 × 3508 px)</option>
+                <option value="a3">A3 Sheet — 297 × 420 mm (3508 × 4961 px)</option>
+                <option value="std_1m" selected>1m Standard Roll — 22" × 39" (6600 × 11700 px)</option>
+                <option value="wide_1m">1m Wide Roll — 60 × 100 cm (7087 × 11811 px)</option>
+                <option value="narrow_1m">1m Narrow Roll — 30 × 100 cm (3543 × 11811 px)</option>
+                <option value="custom">Custom Size</option>
+              </select>
+            </div>
+
+            <div id="customSizeBox" class="field-row-3 hidden">
+              <div class="field">
+                <label for="customW">Width</label>
+                <input id="customW" type="number" step="0.01" min="1" class="input" value="22">
+              </div>
+              <div class="field">
+                <label for="customH">Height</label>
+                <input id="customH" type="number" step="0.01" min="1" class="input" value="39">
+              </div>
+              <div class="field">
+                <label for="customUnit">Unit</label>
+                <select id="customUnit" class="select">
+                  <option value="in">in</option>
+                  <option value="cm">cm</option>
+                  <option value="mm">mm</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="marginInput">Safe Edge Margin</label>
+                <input id="marginInput" type="number" step="0.05" min="0" max="5" class="input" value="0.25">
+              </div>
+              <div class="field">
+                <label for="gapInput">Cut-Gap Spacing</label>
+                <input id="gapInput" type="number" step="0.025" min="0" max="5" class="input" value="0.15">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="spacingUnit">Margin &amp; Cut-Gap Unit</label>
+              <select id="spacingUnit" class="select">
+                <option value="in" selected>Inches (in) — e.g. 0.25" margin / 0.15" gap</option>
+                <option value="mm">Millimeters (mm) — e.g. 6mm margin / 4mm gap</option>
+                <option value="cm">Centimeters (cm)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="check-label">
+                <input id="exportMirrorChk" type="checkbox">
+                <span>Mirror final PNG export horizontally</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <div class="section-title">
+              <span>Saved Custom Presets</span>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <input id="savePresetName" type="text" class="input" placeholder="Preset name (e.g. 22x24 Half Roll)">
+              <button id="btnSavePreset" class="btn btn-primary btn-sm">Save</button>
+            </div>
+            <div id="savedPresetsList" style="display:flex;flex-direction:column;gap:6px;"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CANVAS STAGE -->
+    <main id="stageWrap" class="stage-wrap">
+      <!-- LIVE STATS BAR -->
+      <div class="stats-bar">
+        <div class="stats-group">
+          <div class="stat-item">
+            <span class="stat-label">Placed / Requested</span>
+            <span id="statCounts" class="stat-val">0 / 0 pcs</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Film Usage</span>
+            <span id="statUsage" class="stat-val">0.0%</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Remaining Length</span>
+            <span id="statRemaining" class="stat-val">39.00" (99.1 cm)</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Sheet Size @ 300 DPI</span>
+            <span id="statSheetInfo" class="stat-val">22.00" × 39.00"</span>
+          </div>
+        </div>
+
+        <div class="sheet-pager">
+          <button id="btnPrevSheet" class="btn btn-sm btn-icon" title="Previous Sheet">◀</button>
+          <span id="sheetPageLabel" class="mono-badge">Sheet 1 / 1</span>
+          <button id="btnNextSheet" class="btn btn-sm btn-icon" title="Next Sheet">▶</button>
+        </div>
+      </div>
+
+      <!-- EDITOR TOOLBAR -->
+      <div class="editor-toolbar">
+        <div class="toolbar-group">
+          <button id="btnToggleGuides" class="btn btn-sm active" title="Show/Hide Margin &amp; Cut-Gap Guides (always hidden in export)">Guides</button>
+          <button id="btnToggleMirror" class="btn btn-sm" title="Horizontal Mirror Preview (DTF Transfer Check)">⇄ Mirror Check</button>
+          <button id="btnClearSheet" class="btn btn-sm btn-danger" title="Clear items on current sheet">Clear</button>
+        </div>
+        <div class="toolbar-group">
+          <button id="btnZoomOut" class="btn btn-sm btn-icon" title="Zoom Out">−</button>
+          <span id="zoomLabel" class="mono-badge" style="min-width:56px;text-align:center;">100%</span>
+          <button id="btnZoomIn" class="btn btn-sm btn-icon" title="Zoom In">+</button>
+          <button id="btnZoomFit" class="btn btn-sm" title="Fit Sheet to Screen">Fit</button>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE VIEWPORT -->
+      <div id="viewport" class="viewport">
+        <div id="canvasHolder" class="canvas-holder">
+          <canvas id="previewCanvas"></canvas>
+        </div>
+      </div>
+
+      <!-- SELECTED ITEM INSPECTOR -->
+      <div class="inspector-bar">
+        <div id="inspectorInfo" class="inspector-info">Tap or click an item on the sheet to select, drag, rotate, duplicate, or delete.</div>
+        <div id="inspectorActions" class="toolbar-group">
+          <button id="btnSelRotate" class="btn btn-sm" disabled title="Rotate 90°">↻ 90°</button>
+          <button id="btnSelDup" class="btn btn-sm" disabled title="Duplicate item">⧉ Duplicate</button>
+          <button id="btnSelDelete" class="btn btn-sm btn-danger" disabled title="Delete item">🗑 Delete</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <nav class="mobile-nav" aria-label="Workspace sections">
+    <button class="mobile-nav-btn active" data-mobile-view="canvas">Canvas</button>
+    <button class="mobile-nav-btn" data-mobile-view="designs">Designs</button>
+    <button class="mobile-nav-btn" data-mobile-view="sheet">Sheet &amp; Presets</button>
+  </nav>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ============================================================================
+   * 1. CONSTANTS & EXACT UNIT-TO-PIXEL MATH (300 DPI)
+   * ========================================================================== */
+  const DPI = 300;
+  const MM_PER_INCH = 25.4;
+  const CM_PER_INCH = 2.54;
+  const PIXELS_PER_METER_300DPI = 11811; // Math.round(300 / 0.0254)
+
+  const BUILTIN_PRESETS = {
+    a4:        { name: 'A4 Sheet (210 × 297 mm)',          w: 210, h: 297, unit: 'mm', pxW: 2480, pxH: 3508 },
+    a3:        { name: 'A3 Sheet (297 × 420 mm)',          w: 297, h: 420, unit: 'mm', pxW: 3508, pxH: 4961 },
+    std_1m:    { name: '1m Standard Roll (22" × 39")',     w: 22,  h: 39,  unit: 'in', pxW: 6600, pxH: 11700 },
+    wide_1m:   { name: '1m Wide Roll (60 × 100 cm)',       w: 60,  h: 100, unit: 'cm', pxW: 7087, pxH: 11811 },
+    narrow_1m: { name: '1m Narrow Roll (30 × 100 cm)',     w: 30,  h: 100, unit: 'cm', pxW: 3543, pxH: 11811 }
+  };
+
+  function toInches(val, unit) {
+    const n = Number(val) || 0;
+    if (unit === 'in') return n;
+    if (unit === 'cm') return n / CM_PER_INCH;
+    if (unit === 'mm') return n / MM_PER_INCH;
+    return n;
+  }
+
+  function fromInches(inches, unit) {
+    if (unit === 'in') return inches;
+    if (unit === 'cm') return inches * CM_PER_INCH;
+    if (unit === 'mm') return inches * MM_PER_INCH;
+    return inches;
+  }
+
+  function toPixels(val, unit) {
+    return Math.round(toInches(val, unit) * DPI);
+  }
+
+  /* ============================================================================
+   * 2. STATE & PERSISTENCE (localStorage)
+   * ========================================================================== */
+  const STORAGE_KEY = 'dtf_gang_sheet_studio_v1';
+
+  const state = {
+    theme: 'dark',
+    presetKey: 'std_1m',
+    customW: 22,
+    customH: 39,
+    customUnit: 'in',
+    marginVal: 0.25,
+    gapVal: 0.15,
+    spacingUnit: 'in',
+    designUnit: 'in',
+    showGuides: true,
+    mirrorPreview: false,
+    exportMirror: false,
+    savedPresets: [],
+    designs: [],
+    selectedDesignId: null,
+    sheets: [[]],
+    currentSheetIdx: 0,
+    selectedItemUid: null,
+    zoom: 0.1,
+    panX: 20,
+    panY: 20,
+    lastRequestedTotal: 0
+  };
+
+  function loadStorage() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (saved.theme === 'light' || saved.theme === 'dark') state.theme = saved.theme;
+      if (saved.presetKey) state.presetKey = saved.presetKey;
+      if (typeof saved.customW === 'number') state.customW = saved.customW;
+      if (typeof saved.customH === 'number') state.customH = saved.customH;
+      if (saved.customUnit) state.customUnit = saved.customUnit;
+      if (typeof saved.marginVal === 'number') state.marginVal = saved.marginVal;
+      if (typeof saved.gapVal === 'number') state.gapVal = saved.gapVal;
+      if (saved.spacingUnit) state.spacingUnit = saved.spacingUnit;
+      if (saved.designUnit) state.designUnit = saved.designUnit;
+      if (typeof saved.showGuides === 'boolean') state.showGuides = saved.showGuides;
+      if (typeof saved.exportMirror === 'boolean') state.exportMirror = saved.exportMirror;
+      if (Array.isArray(saved.savedPresets)) state.savedPresets = saved.savedPresets;
+    } catch (_) {}
+  }
+
+  function saveStorage() {
+    try {
+      const payload = {
+        theme: state.theme,
+        presetKey: state.presetKey,
+        customW: state.customW,
+        customH: state.customH,
+        customUnit: state.customUnit,
+        marginVal: state.marginVal,
+        gapVal: state.gapVal,
+        spacingUnit: state.spacingUnit,
+        designUnit: state.designUnit,
+        showGuides: state.showGuides,
+        exportMirror: state.exportMirror,
+        savedPresets: state.savedPresets
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    } catch (_) {}
+  }
+
+  function getSheetSpec() {
+    let pxW, pxH, wIn, hIn;
+    if (state.presetKey !== 'custom' && BUILTIN_PRESETS[state.presetKey]) {
+      const p = BUILTIN_PRESETS[state.presetKey];
+      pxW = p.pxW;
+      pxH = p.pxH;
+      wIn = pxW / DPI;
+      hIn = pxH / DPI;
+    } else {
+      wIn = Math.max(1, toInches(state.customW, state.customUnit));
+      hIn = Math.max(1, toInches(state.customH, state.customUnit));
+      pxW = Math.max(300, Math.round(wIn * DPI));
+      pxH = Math.max(300, Math.round(hIn * DPI));
+    }
+    const marginPx = Math.max(0, Math.min(Math.floor(Math.min(pxW, pxH) / 3), toPixels(state.marginVal, state.spacingUnit)));
+    const gapPx = Math.max(0, toPixels(state.gapVal, state.spacingUnit));
+    return { pxW, pxH, wIn, hIn, marginPx, gapPx };
+  }
+
+  /* ============================================================================
+   * 3. DOM REFERENCES
+   * ========================================================================== */
+  const el = {
+    sidebar: document.getElementById('sidebar'),
+    stageWrap: document.getElementById('stageWrap'),
+    presetSelect: document.getElementById('presetSelect'),
+    customSizeBox: document.getElementById('customSizeBox'),
+    customW: document.getElementById('customW'),
+    customH: document.getElementById('customH'),
+    customUnit: document.getElementById('customUnit'),
+    marginInput: document.getElementById('marginInput'),
+    gapInput: document.getElementById('gapInput'),
+    spacingUnit: document.getElementById('spacingUnit'),
+    exportMirrorChk: document.getElementById('exportMirrorChk'),
+    sheetPxBadge: document.getElementById('sheetPxBadge'),
+    savePresetName: document.getElementById('savePresetName'),
+    btnSavePreset: document.getElementById('btnSavePreset'),
+    savedPresetsList: document.getElementById('savedPresetsList'),
+    dropzone: document.getElementById('dropzone'),
+    fileInput: document.getElementById('fileInput'),
+    unitInBtn: document.getElementById('unitInBtn'),
+    unitCmBtn: document.getElementById('unitCmBtn'),
+    designList: document.getElementById('designList'),
+    designCountBadge: document.getElementById('designCountBadge'),
+    emptyDesignsHint: document.getElementById('emptyDesignsHint'),
+    btnAutoPack: document.getElementById('btnAutoPack'),
+    btnFillSpace: document.getElementById('btnFillSpace'),
+    btnExportCurrent: document.getElementById('btnExportCurrent'),
+    btnExportAll: document.getElementById('btnExportAll'),
+    exportAllCount: document.getElementById('exportAllCount'),
+    btnTheme: document.getElementById('btnTheme'),
+    statCounts: document.getElementById('statCounts'),
+    statUsage: document.getElementById('statUsage'),
+    statRemaining: document.getElementById('statRemaining'),
+    statSheetInfo: document.getElementById('statSheetInfo'),
+    btnPrevSheet: document.getElementById('btnPrevSheet'),
+    btnNextSheet: document.getElementById('btnNextSheet'),
+    sheetPageLabel: document.getElementById('sheetPageLabel'),
+    btnToggleGuides: document.getElementById('btnToggleGuides'),
+    btnToggleMirror: document.getElementById('btnToggleMirror'),
+    btnClearSheet: document.getElementById('btnClearSheet'),
+    btnZoomOut: document.getElementById('btnZoomOut'),
+    btnZoomIn: document.getElementById('btnZoomIn'),
+    btnZoomFit: document.getElementById('btnZoomFit'),
+    zoomLabel: document.getElementById('zoomLabel'),
+    viewport: document.getElementById('viewport'),
+    canvasHolder: document.getElementById('canvasHolder'),
+    previewCanvas: document.getElementById('previewCanvas'),
+    inspectorInfo: document.getElementById('inspectorInfo'),
+    btnSelRotate: document.getElementById('btnSelRotate'),
+    btnSelDup: document.getElementById('btnSelDup'),
+    btnSelDelete: document.getElementById('btnSelDelete'),
+    toast: document.getElementById('toast')
+  };
+
+  let toastTimer = null;
+  function showToast(msg, duration = 2800) {
+    el.toast.textContent = msg;
+    el.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.toast.classList.remove('show'), duration);
+  }
+
+  let uidCounter = 1;
+  function nextUid(prefix = 'id') {
+    return `${prefix}_${Date.now().toString(36)}_${uidCounter++}`;
+  }
+
+  /* ============================================================================
+   * 4. MAXRECTS 2D BIN-PACKING ENGINE (WITH ROTATION & FREE-SPACE FILL)
+   * ========================================================================== */
+  class MaxRectsBin {
+    constructor(width, height) {
+      this.width = width;
+      this.height = height;
+      this.freeRects = [{ x: 0, y: 0, w: width, h: height }];
+      this.usedRects = [];
+    }
+
+    findBestPosition(w, h, allowRotate) {
+      let bestScore1 = Infinity;
+      let bestScore2 = Infinity;
+      let bestNode = null;
+
+      for (let i = 0; i < this.freeRects.length; i++) {
+        const fr = this.freeRects[i];
+        if (w <= fr.w && h <= fr.h) {
+          const leftoverH = Math.abs(fr.w - w);
+          const leftoverV = Math.abs(fr.h - h);
+          const shortSide = Math.min(leftoverH, leftoverV);
+          const longSide = Math.max(leftoverH, leftoverV);
+          if (shortSide < bestScore1 || (shortSide === bestScore1 && longSide < bestScore2)) {
+            bestScore1 = shortSide;
+            bestScore2 = longSide;
+            bestNode = { x: fr.x, y: fr.y, w, h, rotated: false };
+          }
+        }
+        if (allowRotate && w !== h && h <= fr.w && w <= fr.h) {
+          const leftoverH = Math.abs(fr.w - h);
+          const leftoverV = Math.abs(fr.h - w);
+          const shortSide = Math.min(leftoverH, leftoverV);
+          const longSide = Math.max(leftoverH, leftoverV);
+          if (shortSide < bestScore1 || (shortSide === bestScore1 && longSide < bestScore2)) {
+            bestScore1 = shortSide;
+            bestScore2 = longSide;
+            bestNode = { x: fr.x, y: fr.y, w: h, h: w, rotated: true };
+          }
+        }
+      }
+      return bestNode;
+    }
+
+    placeRect(node) {
+      let numRects = this.freeRects.length;
+      for (let i = 0; i < numRects; i++) {
+        if (this.splitFreeNode(this.freeRects[i], node)) {
+          this.freeRects.splice(i, 1);
+          i--;
+          numRects--;
+        }
+      }
+      this.pruneFreeList();
+      this.usedRects.push(node);
+    }
+
+    insert(w, h, allowRotate) {
+      const node = this.findBestPosition(w, h, allowRotate);
+      if (!node) return null;
+      this.placeRect(node);
+      return node;
+    }
+
+    splitFreeNode(freeNode, usedNode) {
+      if (
+        usedNode.x >= freeNode.x + freeNode.w ||
+        usedNode.x + usedNode.w <= freeNode.x ||
+        usedNode.y >= freeNode.y + freeNode.h ||
+        usedNode.y + usedNode.h <= freeNode.y
+      ) {
+        return false;
+      }
+
+      if (usedNode.x < freeNode.x + freeNode.w && usedNode.x + usedNode.w > freeNode.x) {
+        if (usedNode.y > freeNode.y && usedNode.y < freeNode.y + freeNode.h) {
+          this.freeRects.push({
+            x: freeNode.x,
+            y: freeNode.y,
+            w: freeNode.w,
+            h: usedNode.y - freeNode.y
+          });
+        }
+        if (usedNode.y + usedNode.h < freeNode.y + freeNode.h) {
+          this.freeRects.push({
+            x: freeNode.x,
+            y: usedNode.y + usedNode.h,
+            w: freeNode.w,
+            h: freeNode.y + freeNode.h - (usedNode.y + usedNode.h)
+          });
+        }
+      }
+
+      if (usedNode.y < freeNode.y + freeNode.h && usedNode.y + usedNode.h > freeNode.y) {
+        if (usedNode.x > freeNode.x && usedNode.x < freeNode.x + freeNode.w) {
+          this.freeRects.push({
+            x: freeNode.x,
+            y: freeNode.y,
+            w: usedNode.x - freeNode.x,
+            h: freeNode.h
+          });
+        }
+        if (usedNode.x + usedNode.w < freeNode.x + freeNode.w) {
+          this.freeRects.push({
+            x: usedNode.x + usedNode.w,
+            y: freeNode.y,
+            w: freeNode.x + freeNode.w - (usedNode.x + usedNode.w),
+            h: freeNode.h
+          });
+        }
+      }
+      return true;
+    }
+
+    pruneFreeList() {
+      for (let i = 0; i < this.freeRects.length; i++) {
+        for (let j = i + 1; j < this.freeRects.length; j++) {
+          const a = this.freeRects[i];
+          const b = this.freeRects[j];
+          if (a.x >= b.x && a.y >= b.y && a.x + a.w <= b.x + b.w && a.y + a.h <= b.y + b.h) {
+            this.freeRects.splice(i, 1);
+            i--;
+            break;
+          }
+          if (b.x >= a.x && b.y >= a.y && b.x + b.w <= a.x + a.w && b.y + b.h <= a.y + a.h) {
+            this.freeRects.splice(j, 1);
+            j--;
+          }
+        }
+      }
+    }
+  }
+
+  function autoPackAll() {
+    if (state.designs.length === 0) {
+      showToast('Upload at least one design first.');
+      return;
+    }
+
+    const spec = getSheetSpec();
+    const usableW = spec.pxW - spec.marginPx * 2;
+    const usableH = spec.pxH - spec.marginPx * 2;
+    if (usableW <= 0 || usableH <= 0) {
+      showToast('Safe margin is too large for the current sheet.');
+      return;
+    }
+
+    const jobs = [];
+    const oversized = [];
+
+    for (const d of state.designs) {
+      const qty = Math.max(0, Math.floor(d.qty || 0));
+      if (qty === 0) continue;
+      const wPx = Math.max(1, Math.round(d.wIn * DPI));
+      const hPx = Math.max(1, Math.round(d.hIn * DPI));
+
+      const fitsNormal = wPx <= usableW && hPx <= usableH;
+      const fitsRot = d.allowRotate && hPx <= usableW && wPx <= usableH;
+      if (!fitsNormal && !fitsRot) {
+        oversized.push(d.name);
+        continue;
+      }
+
+      for (let i = 0; i < qty; i++) {
+        jobs.push({
+          designId: d.id,
+          wPx,
+          hPx,
+          allowRotate: d.allowRotate
+        });
+      }
+    }
+
+    state.lastRequestedTotal = jobs.length + oversized.length;
+
+    if (jobs.length === 0) {
+      if (oversized.length > 0) {
+        showToast(`Skipped oversized design(s): ${oversized.join(', ')}`);
+      } else {
+        showToast('Set copy quantity >= 1 on at least one design.');
+      }
+      return;
+    }
+
+    jobs.sort((a, b) => {
+      const maxA = Math.max(a.wPx, a.hPx);
+      const maxB = Math.max(b.wPx, b.hPx);
+      if (maxB !== maxA) return maxB - maxA;
+      return b.wPx * b.hPx - a.wPx * a.hPx;
+    });
+
+    const binW = usableW + spec.gapPx;
+    const binH = usableH + spec.gapPx;
+    const bins = [new MaxRectsBin(binW, binH)];
+    const packedSheets = [[]];
+    const MAX_SHEETS = 50;
+
+    for (const job of jobs) {
+      const reqW = job.wPx + spec.gapPx;
+      const reqH = job.hPx + spec.gapPx;
+      let placed = null;
+      let targetIdx = -1;
+
+      for (let b = 0; b < bins.length; b++) {
+        const res = bins[b].insert(reqW, reqH, job.allowRotate);
+        if (res) {
+          placed = res;
+          targetIdx = b;
+          break;
+        }
+      }
+
+      if (!placed && bins.length < MAX_SHEETS) {
+        const newBin = new MaxRectsBin(binW, binH);
+        const res = newBin.insert(reqW, reqH, job.allowRotate);
+        if (res) {
+          bins.push(newBin);
+          packedSheets.push([]);
+          placed = res;
+          targetIdx = bins.length - 1;
+        }
+      }
+
+      if (placed) {
+        packedSheets[targetIdx].push({
+          uid: nextUid('item'),
+          designId: job.designId,
+          x: spec.marginPx + placed.x,
+          y: spec.marginPx + placed.y,
+          w: placed.w - spec.gapPx,
+          h: placed.h - spec.gapPx,
+          rotated: placed.rotated
+        });
+      }
+    }
+
+    state.sheets = packedSheets;
+    state.currentSheetIdx = 0;
+    state.selectedItemUid = null;
+    updateAllUI();
+    fitSheetToViewport();
+
+    const totalPlaced = packedSheets.reduce((s, sh) => s + sh.length, 0);
+    if (oversized.length > 0) {
+      showToast(`Packed ${totalPlaced} pcs across ${packedSheets.length} sheet(s). Oversized skipped: ${oversized.join(', ')}`);
+    } else if (packedSheets.length > 1) {
+      showToast(`Packed ${totalPlaced} pcs across ${packedSheets.length} sheets (overflow handled).`);
+    } else {
+      showToast(`Packed ${totalPlaced} pcs onto 1 sheet.`);
+    }
+  }
+
+  function fillRemainingSpace() {
+    let targetDesign = state.designs.find(d => d.id === state.selectedDesignId);
+    if (!targetDesign && state.selectedItemUid) {
+      const currentItems = state.sheets[state.currentSheetIdx] || [];
+      const selItem = currentItems.find(it => it.uid === state.selectedItemUid);
+      if (selItem) targetDesign = state.designs.find(d => d.id === selItem.designId);
+    }
+    if (!targetDesign && state.designs.length > 0) {
+      targetDesign = state.designs[0];
+    }
+    if (!targetDesign) {
+      showToast('Upload and select a design to fill remaining space.');
+      return;
+    }
+
+    const spec = getSheetSpec();
+    const usableW = spec.pxW - spec.marginPx * 2;
+    const usableH = spec.pxH - spec.marginPx * 2;
+    const bin = new MaxRectsBin(usableW + spec.gapPx, usableH + spec.gapPx);
+
+    const currentItems = state.sheets[state.currentSheetIdx] || [];
+    for (const it of currentItems) {
+      const rx = Math.max(0, it.x - spec.marginPx);
+      const ry = Math.max(0, it.y - spec.marginPx);
+      const rw = Math.min(bin.width - rx, it.w + spec.gapPx);
+      const rh = Math.min(bin.height - ry, it.h + spec.gapPx);
+      if (rw > 0 && rh > 0) {
+        bin.placeRect({ x: rx, y: ry, w: rw, h: rh });
+      }
+    }
+
+    const wPx = Math.max(1, Math.round(targetDesign.wIn * DPI));
+    const hPx = Math.max(1, Math.round(targetDesign.hIn * DPI));
+    const reqW = wPx + spec.gapPx;
+    const reqH = hPx + spec.gapPx;
+
+    let added = 0;
+    const MAX_FILL = 500;
+    while (added < MAX_FILL) {
+      const res = bin.insert(reqW, reqH, targetDesign.allowRotate);
+      if (!res) break;
+      currentItems.push({
+        uid: nextUid('item'),
+        designId: targetDesign.id,
+        x: spec.marginPx + res.x,
+        y: spec.marginPx + res.y,
+        w: res.w - spec.gapPx,
+        h: res.h - spec.gapPx,
+        rotated: res.rotated
+      });
+      added++;
+    }
+
+    if (added === 0) {
+      showToast(`No leftover space fits "${targetDesign.name}" on Sheet ${state.currentSheetIdx + 1}.`);
+    } else {
+      updateAllUI();
+      showToast(`Added ${added} extra copy(ies) of "${targetDesign.name}" into leftover space.`);
+    }
+  }
+
+  /* ============================================================================
+   * 5. PREVIEW RENDERING (WITH CHECKERBOARD, GUIDES, MIRROR, ZOOM/PAN)
+   * ========================================================================== */
+  function renderPreview() {
+    const spec = getSheetSpec();
+    const canvas = el.previewCanvas;
+    const ctx = canvas.getContext('2d');
+
+    const MAX_PREVIEW_DIM = 2400;
+    const previewScale = Math.min(1, MAX_PREVIEW_DIM / Math.max(spec.pxW, spec.pxH));
+    const cw = Math.max(1, Math.round(spec.pxW * previewScale));
+    const ch = Math.max(1, Math.round(spec.pxH * previewScale));
+
+    if (canvas.width !== cw || canvas.height !== ch) {
+      canvas.width = cw;
+      canvas.height = ch;
+    }
+
+    canvas.style.width = `${spec.pxW}px`;
+    canvas.style.height = `${spec.pxH}px`;
+
+    ctx.save();
+    ctx.clearRect(0, 0, cw, ch);
+
+    const tile = 16;
+    const isDark = state.theme === 'dark';
+    ctx.fillStyle = isDark ? '#1c212e' : '#f1f5f9';
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = isDark ? '#232938' : '#e2e8f0';
+    for (let y = 0; y < ch; y += tile) {
+      for (let x = ((y / tile) % 2) * tile; x < cw; x += tile * 2) {
+        ctx.fillRect(x, y, tile, tile);
+      }
+    }
+
+    ctx.scale(previewScale, previewScale);
+
+    if (state.mirrorPreview) {
+      ctx.translate(spec.pxW, 0);
+      ctx.scale(-1, 1);
+    }
+
+    if (state.showGuides && spec.marginPx > 0) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(59, 130, 246, 0.7)';
+      ctx.lineWidth = Math.max(2, 2 / previewScale);
+      ctx.setLineDash([Math.max(8, 10 / previewScale), Math.max(6, 8 / previewScale)]);
+      ctx.strokeRect(
+        spec.marginPx,
+        spec.marginPx,
+        spec.pxW - spec.marginPx * 2,
+        spec.pxH - spec.marginPx * 2
+      );
+      ctx.restore();
+    }
+
+    const designMap = new Map(state.designs.map(d => [d.id, d]));
+    const items = state.sheets[state.currentSheetIdx] || [];
+
+    for (const item of items) {
+      const design = designMap.get(item.designId);
+      if (!design || !design.img) continue;
+
+      if (state.showGuides && spec.gapPx > 0) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+        ctx.lineWidth = Math.max(1.5, 1.5 / previewScale);
+        ctx.setLineDash([Math.max(4, 6 / previewScale), Math.max(4, 6 / previewScale)]);
+        ctx.strokeRect(
+          item.x - spec.gapPx / 2,
+          item.y - spec.gapPx / 2,
+          item.w + spec.gapPx,
+          item.h + spec.gapPx
+        );
+        ctx.restore();
+      }
+
+      ctx.save();
+      if (item.rotated) {
+        ctx.translate(item.x + item.w / 2, item.y + item.h / 2);
+        ctx.rotate(Math.PI / 2);
+        ctx.drawImage(design.img, -item.h / 2, -item.w / 2, item.h, item.w);
+      } else {
+        ctx.drawImage(design.img, item.x, item.y, item.w, item.h);
+      }
+      ctx.restore();
+
+      if (item.uid === state.selectedItemUid) {
+        ctx.save();
+        ctx.strokeStyle = '#3b82f6';
+        ctx.lineWidth = Math.max(3, 3 / (state.zoom || 0.1));
+        ctx.strokeRect(item.x, item.y, item.w, item.h);
+        ctx.fillStyle = 'rgba(59, 130, 246, 0.14)';
+        ctx.fillRect(item.x, item.y, item.w, item.h);
+        ctx.restore();
+      }
+    }
+
+    ctx.restore();
+  }
+
+  function applyTransform() {
+    el.canvasHolder.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
+    el.zoomLabel.textContent = `${Math.round(state.zoom * 100)}%`;
+  }
+
+  function fitSheetToViewport() {
+    const spec = getSheetSpec();
+    const rect = el.viewport.getBoundingClientRect();
+    if (rect.width < 20 || rect.height < 20) return;
+    const pad = 28;
+    const scaleX = (rect.width - pad * 2) / spec.pxW;
+    const scaleY = (rect.height - pad * 2) / spec.pxH;
+    state.zoom = Math.max(0.02, Math.min(2, Math.min(scaleX, scaleY)));
+    state.panX = (rect.width - spec.pxW * state.zoom) / 2;
+    state.panY = (rect.height - spec.pxH * state.zoom) / 2;
+    applyTransform();
+  }
+
+  /* ============================================================================
+   * 6. MEMORY-SAFE 300 DPI TRANSPARENT PNG EXPORT (WITH pHYs CHUNK)
+   * ========================================================================== */
+  const CRC_TABLE = (() => {
+    const t = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) {
+        c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+      }
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+
+  function crc32(bytes) {
+    let c = 0xffffffff;
+    for (let i = 0; i < bytes.length; i++) {
+      c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+    }
+    return (c ^ 0xffffffff) >>> 0;
+  }
+
+  function makePngChunk(typeStr, dataBytes) {
+    const type = new TextEncoder().encode(typeStr);
+    const out = new Uint8Array(12 + dataBytes.length);
+    const view = new DataView(out.buffer);
+    view.setUint32(0, dataBytes.length, false);
+    out.set(type, 4);
+    out.set(dataBytes, 8);
+    const crcInput = new Uint8Array(4 + dataBytes.length);
+    crcInput.set(type, 0);
+    crcInput.set(dataBytes, 4);
+    view.setUint32(8 + dataBytes.length, crc32(crcInput), false);
+    return out;
+  }
+
+  function buildPhysChunk() {
+    const data = new Uint8Array(9);
+    const dv = new DataView(data.buffer);
+    dv.setUint32(0, PIXELS_PER_METER_300DPI, false);
+    dv.setUint32(4, PIXELS_PER_METER_300DPI, false);
+    data[8] = 1; // unit = meters
+    return makePngChunk('pHYs', data);
+  }
+
+  async function inject300DpiMetadata(pngBlob) {
+    try {
+      const buf = new Uint8Array(await pngBlob.arrayBuffer());
+      if (buf.length < 33 || buf[0] !== 137 || buf[1] !== 80 || buf[2] !== 78 || buf[3] !== 71) {
+        return pngBlob;
+      }
+      const phys = buildPhysChunk();
+      return new Blob([buf.slice(0, 33), phys, buf.slice(33)], { type: 'image/png' });
+    } catch (_) {
+      return pngBlob;
+    }
+  }
+
+  async function renderSheetToPngBlobTiled(sheetItems, spec) {
+    const width = spec.pxW;
+    const height = spec.pxH;
+    const stripHeight = 512;
+    const tileCanvas = document.createElement('canvas');
+    tileCanvas.width = width;
+    tileCanvas.height = stripHeight;
+    const tctx = tileCanvas.getContext('2d', { willReadFrequently: true });
+    if (!tctx) throw new Error('Unable to allocate 2D context for tiled export.');
+
+    const designMap = new Map(state.designs.map(d => [d.id, d]));
+    const rowStride = 1 + width * 4;
+    const rawScanlines = new Uint8Array(rowStride * height);
+
+    for (let sy = 0; sy < height; sy += stripHeight) {
+      const curH = Math.min(stripHeight, height - sy);
+      tctx.clearRect(0, 0, width, curH);
+      tctx.save();
+      if (state.exportMirror) {
+        tctx.translate(width, -sy);
+        tctx.scale(-1, 1);
+      } else {
+        tctx.translate(0, -sy);
+      }
+
+      for (const item of sheetItems) {
+        if (item.y + item.h <= sy || item.y >= sy + curH) continue;
+        const design = designMap.get(item.designId);
+        if (!design || !design.img) continue;
+        tctx.save();
+        if (item.rotated) {
+          tctx.translate(item.x + item.w / 2, item.y + item.h / 2);
+          tctx.rotate(Math.PI / 2);
+          tctx.drawImage(design.img, -item.h / 2, -item.w / 2, item.h, item.w);
+        } else {
+          tctx.drawImage(design.img, item.x, item.y, item.w, item.h);
+        }
+        tctx.restore();
+      }
+      tctx.restore();
+
+      const imgData = tctx.getImageData(0, 0, width, curH).data;
+      for (let r = 0; r < curH; r++) {
+        const dstOffset = (sy + r) * rowStride;
+        rawScanlines[dstOffset] = 0;
+        rawScanlines.set(imgData.subarray(r * width * 4, (r + 1) * width * 4), dstOffset + 1);
+      }
+    }
+
+    let compressed;
+    if (typeof CompressionStream !== 'undefined') {
+      const cs = new CompressionStream('deflate');
+      const writer = cs.writable.getWriter();
+      writer.write(rawScanlines);
+      writer.close();
+      compressed = new Uint8Array(await new Response(cs.readable).arrayBuffer());
+    } else {
+      throw new Error('Browser canvas limit exceeded and CompressionStream unavailable.');
+    }
+
+    const sig = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]);
+    const ihdr = new Uint8Array(13);
+    const ihdrView = new DataView(ihdr.buffer);
+    ihdrView.setUint32(0, width, false);
+    ihdrView.setUint32(4, height, false);
+    ihdr[8] = 8;
+    ihdr[9] = 6;
+    ihdr[10] = 0;
+    ihdr[11] = 0;
+    ihdr[12] = 0;
+
+    return new Blob(
+      [
+        sig,
+        makePngChunk('IHDR', ihdr),
+        buildPhysChunk(),
+        makePngChunk('IDAT', compressed),
+        makePngChunk('IEND', new Uint8Array(0))
+      ],
+      { type: 'image/png' }
+    );
+  }
+
+  async function renderSheetToPngBlob(sheetIdx) {
+    const spec = getSheetSpec();
+    const sheetItems = state.sheets[sheetIdx] || [];
+    const designMap = new Map(state.designs.map(d => [d.id, d]));
+
+    try {
+      const expCanvas = document.createElement('canvas');
+      expCanvas.width = spec.pxW;
+      expCanvas.height = spec.pxH;
+      const ctx = expCanvas.getContext('2d');
+      if (!ctx) throw new Error('No 2D context');
+
+      ctx.save();
+      if (state.exportMirror) {
+        ctx.translate(spec.pxW, 0);
+        ctx.scale(-1, 1);
+      }
+
+      for (const item of sheetItems) {
+        const design = designMap.get(item.designId);
+        if (!design || !design.img) continue;
+        ctx.save();
+        if (item.rotated) {
+          ctx.translate(item.x + item.w / 2, item.y + item.h / 2);
+          ctx.rotate(Math.PI / 2);
+          ctx.drawImage(design.img, -item.h / 2, -item.w / 2, item.h, item.w);
+        } else {
+          ctx.drawImage(design.img, item.x, item.y, item.w, item.h);
+        }
+        ctx.restore();
+      }
+      ctx.restore();
+
+      const blob = await new Promise((resolve) => {
+        expCanvas.toBlob((b) => resolve(b), 'image/png');
+      });
+
+      expCanvas.width = 1;
+      expCanvas.height = 1;
+
+      if (blob && blob.size > 0) {
+        return await inject300DpiMetadata(blob);
+      }
+    } catch (_) {}
+
+    return await renderSheetToPngBlobTiled(sheetItems, spec);
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  }
+
+  async function exportSheets(indices) {
+    const totalPlaced = state.sheets.reduce((s, sh) => s + sh.length, 0);
+    if (totalPlaced === 0) {
+      showToast('Place at least one design before exporting.');
+      return;
+    }
+
+    el.btnExportCurrent.disabled = true;
+    el.btnExportAll.disabled = true;
+    const spec = getSheetSpec();
+
+    try {
+      for (let i = 0; i < indices.length; i++) {
+        const idx = indices[i];
+        showToast(`Rendering Sheet ${idx + 1} (${spec.pxW}×${spec.pxH} px @ 300 DPI)...`, 10000);
+        await new Promise(r => setTimeout(r, 30));
+        const blob = await renderSheetToPngBlob(idx);
+        const suffix = indices.length > 1 ? `-sheet-${idx + 1}` : '';
+        const mirrorTag = state.exportMirror ? '-mirrored' : '';
+        downloadBlob(blob, `dtf-gang-sheet-${spec.pxW}x${spec.pxH}${mirrorTag}${suffix}.png`);
+        if (i < indices.length - 1) {
+          await new Promise(r => setTimeout(r, 350));
+        }
+      }
+      showToast(`Exported ${indices.length} print-ready 300 DPI PNG(s)!`);
+    } catch (err) {
+      showToast(`Export failed: ${err.message || 'Memory limit reached'}`);
+    } finally {
+      el.btnExportCurrent.disabled = false;
+      el.btnExportAll.disabled = false;
+    }
+  }
+
+  /* ============================================================================
+   * 7. UPLOAD & DESIGN LIBRARY MANAGEMENT
+   * ========================================================================== */
+  function handleFiles(fileList) {
+    const files = Array.from(fileList).filter(f => /^image\/(png|jpeg|webp)$/i.test(f.type));
+    if (files.length === 0) {
+      showToast('Please select PNG, JPG, or WEBP image files.');
+      return;
+    }
+
+    let loadedCount = 0;
+    for (const file of files) {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        const natW = img.naturalWidth;
+        const natH = img.naturalHeight;
+        let wIn = natW / DPI;
+        let hIn = natH / DPI;
+        if (wIn > 12) {
+          const ratio = 10 / wIn;
+          wIn = 10;
+          hIn = hIn * ratio;
+        }
+        const design = {
+          id: nextUid('dsn'),
+          name: file.name,
+          img,
+          srcUrl: url,
+          natW,
+          natH,
+          wIn: Number(wIn.toFixed(2)),
+          hIn: Number(hIn.toFixed(2)),
+          lockAspect: true,
+          qty: 1,
+          allowRotate: true
+        };
+        state.designs.push(design);
+        state.selectedDesignId = design.id;
+        loadedCount++;
+        if (loadedCount === files.length) {
+          updateAllUI();
+          showToast(`Loaded ${loadedCount} design(s).`);
+        }
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        showToast(`Failed to load ${file.name}`);
+      };
+      img.src = url;
+    }
+  }
+
+  function renderDesignsList() {
+    el.designCountBadge.textContent = String(state.designs.length);
+    el.emptyDesignsHint.classList.toggle('hidden', state.designs.length > 0);
+    el.designList.innerHTML = '';
+
+    const unit = state.designUnit;
+    for (const d of state.designs) {
+      const effDpiW = d.natW / Math.max(0.01, d.wIn);
+      const effDpiH = d.natH / Math.max(0.01, d.hIn);
+      const effDpi = Math.round(Math.min(effDpiW, effDpiH));
+
+      let dpiClass = 'dpi-ok';
+      let dpiText = `${effDpi} DPI (Print Ready)`;
+      if (effDpi < 200) {
+        dpiClass = 'dpi-bad';
+        dpiText = `⚠ ${effDpi} DPI (Scaled above 300 DPI limit — blurry)`;
+      } else if (effDpi < 300) {
+        dpiClass = 'dpi-warn';
+        dpiText = `⚠ ${effDpi} DPI (Scaled >100% @ 300 DPI)`;
+      }
+
+      const dispW = fromInches(d.wIn, unit).toFixed(2);
+      const dispH = fromInches(d.hIn, unit).toFixed(2);
+
+      const card = document.createElement('div');
+      card.className = `design-card${d.id === state.selectedDesignId ? ' selected' : ''}`;
+      card.innerHTML = `
+        <div class="design-head">
+          <img class="design-thumb" src="${d.srcUrl}" alt="">
+          <div class="design-meta">
+            <div class="design-name" title="${escapeHtml(d.name)}">${escapeHtml(d.name)}</div>
+            <div class="design-dims">${d.natW}×${d.natH} px native</div>
+            <div class="dpi-pill ${dpiClass}">${dpiText}</div>
+          </div>
+          <button class="btn btn-sm btn-icon btn-danger" data-action="remove" title="Remove design">✕</button>
+        </div>
+        <div class="design-controls">
+          <div class="field">
+            <label>Width (${unit})</label>
+            <input type="number" step="0.05" min="0.2" class="input" data-field="w" value="${dispW}">
+          </div>
+          <div class="field">
+            <label>Height (${unit})</label>
+            <input type="number" step="0.05" min="0.2" class="input" data-field="h" value="${dispH}">
+          </div>
+        </div>
+        <div class="design-controls">
+          <div class="field">
+            <label>Copy Qty</label>
+            <div class="qty-row">
+              <button class="btn btn-sm btn-icon" data-action="qty-dec" aria-label="Decrease quantity">−</button>
+              <input type="number" step="1" min="0" class="input" data-field="qty" value="${d.qty}">
+              <button class="btn btn-sm btn-icon" data-action="qty-inc" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+          <div class="field" style="justify-content:flex-end;">
+            <button class="btn btn-sm" data-action="native" title="Reset to native 300 DPI size">Native 300 DPI</button>
+          </div>
+        </div>
+        <div class="toggle-row">
+          <label class="check-label">
+            <input type="checkbox" data-field="lockAspect" ${d.lockAspect ? 'checked' : ''}>
+            <span>Lock Aspect</span>
+          </label>
+          <label class="check-label">
+            <input type="checkbox" data-field="allowRotate" ${d.allowRotate ? 'checked' : ''}>
+            <span>Allow 90° Rotate</span>
+          </label>
+        </div>
+      `;
+
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('button, input, label')) return;
+        state.selectedDesignId = d.id;
+        renderDesignsList();
+      });
+
+      const wInput = card.querySelector('[data-field="w"]');
+      const hInput = card.querySelector('[data-field="h"]');
+      const qtyInput = card.querySelector('[data-field="qty"]');
+      const lockChk = card.querySelector('[data-field="lockAspect"]');
+      const rotChk = card.querySelector('[data-field="allowRotate"]');
+
+      wInput.addEventListener('change', () => {
+        const val = Math.max(0.1, Number(wInput.value) || 0.1);
+        const newWIn = toInches(val, state.designUnit);
+        if (d.lockAspect) {
+          d.hIn = Number((newWIn * (d.natH / d.natW)).toFixed(3));
+        }
+        d.wIn = Number(newWIn.toFixed(3));
+        state.selectedDesignId = d.id;
+        renderDesignsList();
+      });
+
+      hInput.addEventListener('change', () => {
+        const val = Math.max(0.1, Number(hInput.value) || 0.1);
+        const newHIn = toInches(val, state.designUnit);
+        if (d.lockAspect) {
+          d.wIn = Number((newHIn * (d.natW / d.natH)).toFixed(3));
+        }
+        d.hIn = Number(newHIn.toFixed(3));
+        state.selectedDesignId = d.id;
+        renderDesignsList();
+      });
+
+      qtyInput.addEventListener('change', () => {
+        d.qty = Math.max(0, Math.floor(Number(qtyInput.value) || 0));
+        qtyInput.value = d.qty;
+      });
+
+      lockChk.addEventListener('change', () => {
+        d.lockAspect = lockChk.checked;
+      });
+
+      rotChk.addEventListener('change', () => {
+        d.allowRotate = rotChk.checked;
+      });
+
+      card.querySelector('[data-action="qty-dec"]').addEventListener('click', () => {
+        d.qty = Math.max(0, d.qty - 1);
+        qtyInput.value = d.qty;
+      });
+
+      card.querySelector('[data-action="qty-inc"]').addEventListener('click', () => {
+        d.qty = d.qty + 1;
+        qtyInput.value = d.qty;
+      });
+
+      card.querySelector('[data-action="native"]').addEventListener('click', () => {
+        d.wIn = Number((d.natW / DPI).toFixed(3));
+        d.hIn = Number((d.natH / DPI).toFixed(3));
+        renderDesignsList();
+      });
+
+      card.querySelector('[data-action="remove"]').addEventListener('click', () => {
+        URL.revokeObjectURL(d.srcUrl);
+        state.designs = state.designs.filter(x => x.id !== d.id);
+        for (let s = 0; s < state.sheets.length; s++) {
+          state.sheets[s] = state.sheets[s].filter(it => it.designId !== d.id);
+        }
+        if (state.selectedDesignId === d.id) {
+          state.selectedDesignId = state.designs[0]?.id || null;
+        }
+        updateAllUI();
+      });
+
+      el.designList.appendChild(card);
+    }
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+  }
+
+  /* ============================================================================
+   * 8. STATS, PRESETS & INSPECTOR UPDATES
+   * ========================================================================== */
+  function updateStatsAndHeader() {
+    const spec = getSheetSpec();
+    const curItems = state.sheets[state.currentSheetIdx] || [];
+    const totalPlaced = state.sheets.reduce((s, sh) => s + sh.length, 0);
+    const requested = state.designs.reduce((s, d) => s + Math.max(0, Math.floor(d.qty || 0)), 0);
+
+    el.sheetPxBadge.textContent = `${spec.pxW}×${spec.pxH} px`;
+    el.statSheetInfo.textContent = `${spec.wIn.toFixed(2)}" × ${spec.hIn.toFixed(2)}"`;
+    el.statCounts.textContent = `${totalPlaced} / ${Math.max(requested, state.lastRequestedTotal)} pcs`;
+
+    const sheetArea = spec.pxW * spec.pxH;
+    const usedArea = curItems.reduce((s, it) => s + it.w * it.h, 0);
+    const usagePct = sheetArea > 0 ? (usedArea / sheetArea) * 100 : 0;
+    el.statUsage.textContent = `${usagePct.toFixed(1)}%`;
+
+    let maxBottomPx = spec.marginPx;
+    for (const it of curItems) {
+      if (it.y + it.h > maxBottomPx) maxBottomPx = it.y + it.h;
+    }
+    const remainingPx = Math.max(0, spec.pxH - spec.marginPx - maxBottomPx);
+    const remIn = remainingPx / DPI;
+    const remCm = remIn * CM_PER_INCH;
+    el.statRemaining.textContent = `${remIn.toFixed(2)}" (${remCm.toFixed(1)} cm)`;
+
+    const numSheets = state.sheets.length;
+    el.sheetPageLabel.textContent = `Sheet ${state.currentSheetIdx + 1} / ${numSheets}`;
+    el.btnPrevSheet.disabled = state.currentSheetIdx <= 0;
+    el.btnNextSheet.disabled = state.currentSheetIdx >= numSheets - 1;
+    el.btnExportAll.classList.toggle('hidden', numSheets <= 1);
+    el.exportAllCount.textContent = String(numSheets);
+
+    const sel = curItems.find(it => it.uid === state.selectedItemUid);
+    if (sel) {
+      const d = state.designs.find(x => x.id === sel.designId);
+      const wIn = (sel.w / DPI).toFixed(2);
+      const hIn = (sel.h / DPI).toFixed(2);
+      const xIn = (sel.x / DPI).toFixed(2);
+      const yIn = (sel.y / DPI).toFixed(2);
+      el.inspectorInfo.textContent = `${d ? d.name : 'Item'} | ${wIn}"×${hIn}" @ (${xIn}", ${yIn}")${sel.rotated ? ' [90°]' : ''}`;
+      el.btnSelRotate.disabled = false;
+      el.btnSelDup.disabled = false;
+      el.btnSelDelete.disabled = false;
+    } else {
+      el.inspectorInfo.textContent = 'Click/tap an item to select, drag to nudge, rotate 90°, duplicate, or delete.';
+      el.btnSelRotate.disabled = true;
+      el.btnSelDup.disabled = true;
+      el.btnSelDelete.disabled = true;
+    }
+  }
+
+  function renderSavedPresets() {
+    el.savedPresetsList.innerHTML = '';
+    if (state.savedPresets.length === 0) {
+      el.savedPresetsList.innerHTML = '<div style="font-size:12px;color:var(--text-muted);">No custom presets saved yet.</div>';
+      return;
+    }
+
+    for (const p of state.savedPresets) {
+      const row = document.createElement('div');
+      row.className = 'saved-preset-item';
+      row.innerHTML = `
+        <span style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(p.name)} (${p.w}×${p.h} ${p.unit})</span>
+        <div style="display:flex;gap:4px;">
+          <button class="btn btn-sm" data-act="load" style="min-height:36px;">Load</button>
+          <button class="btn btn-sm btn-danger" data-act="del" style="min-height:36px;">✕</button>
+        </div>
+      `;
+      row.querySelector('[data-act="load"]').addEventListener('click', () => {
+        state.presetKey = 'custom';
+        state.customW = p.w;
+        state.customH = p.h;
+        state.customUnit = p.unit;
+        state.marginVal = p.marginVal;
+        state.gapVal = p.gapVal;
+        state.spacingUnit = p.spacingUnit;
+        syncSheetInputs();
+        saveStorage();
+        updateAllUI();
+        fitSheetToViewport();
+        showToast(`Loaded preset "${p.name}"`);
+      });
+      row.querySelector('[data-act="del"]').addEventListener('click', () => {
+        state.savedPresets = state.savedPresets.filter(x => x.id !== p.id);
+        saveStorage();
+        renderSavedPresets();
+      });
+      el.savedPresetsList.appendChild(row);
+    }
+  }
+
+  function syncSheetInputs() {
+    el.presetSelect.value = state.presetKey;
+    el.customSizeBox.classList.toggle('hidden', state.presetKey !== 'custom');
+    el.customW.value = state.customW;
+    el.customH.value = state.customH;
+    el.customUnit.value = state.customUnit;
+    el.marginInput.value = state.marginVal;
+    el.gapInput.value = state.gapVal;
+    el.spacingUnit.value = state.spacingUnit;
+    el.exportMirrorChk.checked = state.exportMirror;
+  }
+
+  function updateAllUI() {
+    renderDesignsList();
+    updateStatsAndHeader();
+    renderPreview();
+  }
+
+  /* ============================================================================
+   * 9. INTERACTIVE CANVAS: SELECT, DRAG NUDGE, PAN & ZOOM
+   * ========================================================================== */
+  let pointerMode = null;
+  let dragItem = null;
+  let startClientX = 0;
+  let startClientY = 0;
+  let itemStartX = 0;
+  let itemStartY = 0;
+  let panStartX = 0;
+  let panStartY = 0;
+
+  function clientToSheetCoords(clientX, clientY) {
+    const spec = getSheetSpec();
+    const rect = el.viewport.getBoundingClientRect();
+    let sx = (clientX - rect.left - state.panX) / state.zoom;
+    const sy = (clientY - rect.top - state.panY) / state.zoom;
+    if (state.mirrorPreview) {
+      sx = spec.pxW - sx;
+    }
+    return { x: sx, y: sy };
+  }
+
+  el.viewport.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    el.viewport.setPointerCapture(e.pointerId);
+    startClientX = e.clientX;
+    startClientY = e.clientY;
+
+    const pt = clientToSheetCoords(e.clientX, e.clientY);
+    const items = state.sheets[state.currentSheetIdx] || [];
+    let hit = null;
+    for (let i = items.length - 1; i >= 0; i--) {
+      const it = items[i];
+      if (pt.x >= it.x && pt.x <= it.x + it.w && pt.y >= it.y && pt.y <= it.y + it.h) {
+        hit = it;
+        break;
+      }
+    }
+
+    if (hit) {
+      pointerMode = 'drag-item';
+      dragItem = hit;
+      itemStartX = hit.x;
+      itemStartY = hit.y;
+      state.selectedItemUid = hit.uid;
+      updateStatsAndHeader();
+      renderPreview();
+    } else {
+      pointerMode = 'pan';
+      dragItem = null;
+      panStartX = state.panX;
+      panStartY = state.panY;
+      el.viewport.classList.add('panning');
+      if (state.selectedItemUid) {
+        state.selectedItemUid = null;
+        updateStatsAndHeader();
+        renderPreview();
+      }
+    }
+  });
+
+  el.viewport.addEventListener('pointermove', (e) => {
+    if (!pointerMode) return;
+    const dx = e.clientX - startClientX;
+    const dy = e.clientY - startClientY;
+
+    if (pointerMode === 'drag-item' && dragItem) {
+      const spec = getSheetSpec();
+      const signX = state.mirrorPreview ? -1 : 1;
+      const nx = itemStartX + (dx * signX) / state.zoom;
+      const ny = itemStartY + dy / state.zoom;
+      dragItem.x = Math.max(0, Math.min(spec.pxW - dragItem.w, Math.round(nx)));
+      dragItem.y = Math.max(0, Math.min(spec.pxH - dragItem.h, Math.round(ny)));
+      updateStatsAndHeader();
+      renderPreview();
+    } else if (pointerMode === 'pan') {
+      state.panX = panStartX + dx;
+      state.panY = panStartY + dy;
+      applyTransform();
+    }
+  });
+
+  function endPointer(e) {
+    if (pointerMode) {
+      pointerMode = null;
+      dragItem = null;
+      el.viewport.classList.remove('panning');
+      try { el.viewport.releasePointerCapture(e.pointerId); } catch (_) {}
+    }
+  }
+
+  el.viewport.addEventListener('pointerup', endPointer);
+  el.viewport.addEventListener('pointercancel', endPointer);
+
+  el.viewport.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const rect = el.viewport.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    const factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+    const nextZoom = Math.max(0.02, Math.min(3, state.zoom * factor));
+    const ratio = nextZoom / state.zoom;
+    state.panX = mx - (mx - state.panX) * ratio;
+    state.panY = my - (my - state.panY) * ratio;
+    state.zoom = nextZoom;
+    applyTransform();
+  }, { passive: false });
+
+  function zoomBy(factor) {
+    const rect = el.viewport.getBoundingClientRect();
+    const cx = rect.width / 2;
+    const cy = rect.height / 2;
+    const nextZoom = Math.max(0.02, Math.min(3, state.zoom * factor));
+    const ratio = nextZoom / state.zoom;
+    state.panX = cx - (cx - state.panX) * ratio;
+    state.panY = cy - (cy - state.panY) * ratio;
+    state.zoom = nextZoom;
+    applyTransform();
+  }
+
+  /* ============================================================================
+   * 10. EVENT WIRING
+   * ========================================================================== */
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const tab = btn.dataset.tab;
+      document.getElementById('tab-designs').classList.toggle('hidden', tab !== 'designs');
+      document.getElementById('tab-sheet').classList.toggle('hidden', tab !== 'sheet');
+    });
+  });
+
+  document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.mobile-nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const v = btn.dataset.mobileView;
+      if (v === 'canvas') {
+        el.sidebar.classList.remove('mobile-open');
+        el.stageWrap.classList.remove('mobile-hidden');
+        setTimeout(fitSheetToViewport, 30);
+      } else {
+        el.sidebar.classList.add('mobile-open');
+        el.stageWrap.classList.add('mobile-hidden');
+        document.querySelector(`.tab-btn[data-tab="${v}"]`)?.click();
+      }
+    });
+  });
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', state.theme);
+    el.btnTheme.textContent = state.theme === 'dark' ? '☀️' : '🌙';
+  }
+  el.btnTheme.addEventListener('click', () => {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    applyTheme();
+    saveStorage();
+    renderPreview();
+  });
+
+  el.dropzone.addEventListener('click', () => el.fileInput.click());
+  el.dropzone.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      el.fileInput.click();
+    }
+  });
+  el.fileInput.addEventListener('change', (e) => {
+    if (e.target.files?.length) handleFiles(e.target.files);
+    e.target.value = '';
+  });
+  el.dropzone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    el.dropzone.classList.add('dragover');
+  });
+  el.dropzone.addEventListener('dragleave', () => el.dropzone.classList.remove('dragover'));
+  el.dropzone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    el.dropzone.classList.remove('dragover');
+    if (e.dataTransfer?.files?.length) handleFiles(e.dataTransfer.files);
+  });
+
+  function setDesignUnit(u) {
+    state.designUnit = u;
+    el.unitInBtn.classList.toggle('active', u === 'in');
+    el.unitCmBtn.classList.toggle('active', u === 'cm');
+    saveStorage();
+    renderDesignsList();
+  }
+  el.unitInBtn.addEventListener('click', () => setDesignUnit('in'));
+  el.unitCmBtn.addEventListener('click', () => setDesignUnit('cm'));
+
+  el.presetSelect.addEventListener('change', () => {
+    state.presetKey = el.presetSelect.value;
+    el.customSizeBox.classList.toggle('hidden', state.presetKey !== 'custom');
+    saveStorage();
+    updateAllUI();
+    fitSheetToViewport();
+  });
+
+  function onCustomDimChange() {
+    state.customW = Math.max(1, Number(el.customW.value) || 1);
+    state.customH = Math.max(1, Number(el.customH.value) || 1);
+    state.customUnit = el.customUnit.value;
+    saveStorage();
+    updateAllUI();
+    fitSheetToViewport();
+  }
+  el.customW.addEventListener('change', onCustomDimChange);
+  el.customH.addEventListener('change', onCustomDimChange);
+  el.customUnit.addEventListener('change', onCustomDimChange);
+
+  function onSpacingChange() {
+    state.marginVal = Math.max(0, Number(el.marginInput.value) || 0);
+    state.gapVal = Math.max(0, Number(el.gapInput.value) || 0);
+    state.spacingUnit = el.spacingUnit.value;
+    saveStorage();
+    updateAllUI();
+  }
+  el.marginInput.addEventListener('change', onSpacingChange);
+  el.gapInput.addEventListener('change', onSpacingChange);
+  el.spacingUnit.addEventListener('change', onSpacingChange);
+
+  el.exportMirrorChk.addEventListener('change', () => {
+    state.exportMirror = el.exportMirrorChk.checked;
+    saveStorage();
+  });
+
+  el.btnSavePreset.addEventListener('click', () => {
+    const name = el.savePresetName.value.trim();
+    if (!name) {
+      showToast('Enter a preset name first.');
+      return;
+    }
+    const spec = getSheetSpec();
+    const wVal = state.presetKey === 'custom' ? state.customW : Number(spec.wIn.toFixed(2));
+    const hVal = state.presetKey === 'custom' ? state.customH : Number(spec.hIn.toFixed(2));
+    const uVal = state.presetKey === 'custom' ? state.customUnit : 'in';
+
+    state.savedPresets.push({
+      id: nextUid('pre'),
+      name,
+      w: wVal,
+      h: hVal,
+      unit: uVal,
+      marginVal: state.marginVal,
+      gapVal: state.gapVal,
+      spacingUnit: state.spacingUnit
+    });
+    el.savePresetName.value = '';
+    saveStorage();
+    renderSavedPresets();
+    showToast(`Saved preset "${name}"`);
+  });
+
+  el.btnAutoPack.addEventListener('click', autoPackAll);
+  el.btnFillSpace.addEventListener('click', fillRemainingSpace);
+  el.btnExportCurrent.addEventListener('click', () => exportSheets([state.currentSheetIdx]));
+  el.btnExportAll.addEventListener('click', () => exportSheets(state.sheets.map((_, i) => i)));
+
+  el.btnPrevSheet.addEventListener('click', () => {
+    if (state.currentSheetIdx > 0) {
+      state.currentSheetIdx--;
+      state.selectedItemUid = null;
+      updateAllUI();
+    }
+  });
+  el.btnNextSheet.addEventListener('click', () => {
+    if (state.currentSheetIdx < state.sheets.length - 1) {
+      state.currentSheetIdx++;
+      state.selectedItemUid = null;
+      updateAllUI();
+    }
+  });
+
+  el.btnToggleGuides.addEventListener('click', () => {
+    state.showGuides = !state.showGuides;
+    el.btnToggleGuides.classList.toggle('active', state.showGuides);
+    saveStorage();
+    renderPreview();
+  });
+
+  el.btnToggleMirror.addEventListener('click', () => {
+    state.mirrorPreview = !state.mirrorPreview;
+    el.btnToggleMirror.classList.toggle('active', state.mirrorPreview);
+    renderPreview();
+  });
+
+  el.btnClearSheet.addEventListener('click', () => {
+    state.sheets[state.currentSheetIdx] = [];
+    state.selectedItemUid = null;
+    updateAllUI();
+  });
+
+  el.btnZoomIn.addEventListener('click', () => zoomBy(1.25));
+  el.btnZoomOut.addEventListener('click', () => zoomBy(0.8));
+  el.btnZoomFit.addEventListener('click', fitSheetToViewport);
+
+  el.btnSelRotate.addEventListener('click', () => {
+    const items = state.sheets[state.currentSheetIdx] || [];
+    const it = items.find(x => x.uid === state.selectedItemUid);
+    if (!it) return;
+    const spec = getSheetSpec();
+    const cx = it.x + it.w / 2;
+    const cy = it.y + it.h / 2;
+    const nw = it.h;
+    const nh = it.w;
+    it.w = nw;
+    it.h = nh;
+    it.rotated = !it.rotated;
+    it.x = Math.max(0, Math.min(spec.pxW - it.w, Math.round(cx - nw / 2)));
+    it.y = Math.max(0, Math.min(spec.pxH - it.h, Math.round(cy - nh / 2)));
+    updateStatsAndHeader();
+    renderPreview();
+  });
+
+  el.btnSelDup.addEventListener('click', () => {
+    const items = state.sheets[state.currentSheetIdx] || [];
+    const it = items.find(x => x.uid === state.selectedItemUid);
+    if (!it) return;
+    const spec = getSheetSpec();
+    const copy = {
+      ...it,
+      uid: nextUid('item'),
+      x: Math.min(spec.pxW - it.w, it.x + Math.max(30, spec.gapPx)),
+      y: Math.min(spec.pxH - it.h, it.y + Math.max(30, spec.gapPx))
+    };
+    items.push(copy);
+    state.selectedItemUid = copy.uid;
+    updateStatsAndHeader();
+    renderPreview();
+  });
+
+  el.btnSelDelete.addEventListener('click', () => {
+    const items = state.sheets[state.currentSheetIdx] || [];
+    state.sheets[state.currentSheetIdx] = items.filter(x => x.uid !== state.selectedItemUid);
+    state.selectedItemUid = null;
+    updateStatsAndHeader();
+    renderPreview();
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+    if (!state.selectedItemUid) return;
+    const items = state.sheets[state.currentSheetIdx] || [];
+    const it = items.find(x => x.uid === state.selectedItemUid);
+    if (!it) return;
+    const spec = getSheetSpec();
+    const step = e.shiftKey ? 75 : 15;
+
+    if (e.key === 'Delete' || e.key === 'Backspace') {
+      e.preventDefault();
+      el.btnSelDelete.click();
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      it.x = Math.max(0, it.x - (state.mirrorPreview ? -step : step));
+      updateStatsAndHeader();
+      renderPreview();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      it.x = Math.min(spec.pxW - it.w, it.x + (state.mirrorPreview ? -step : step));
+      updateStatsAndHeader();
+      renderPreview();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      it.y = Math.max(0, it.y - step);
+      updateStatsAndHeader();
+      renderPreview();
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      it.y = Math.min(spec.pxH - it.h, it.y + step);
+      updateStatsAndHeader();
+      renderPreview();
+    }
+  });
+
+  window.addEventListener('resize', () => fitSheetToViewport());
+
+  /* ============================================================================
+   * 11. INITIALIZATION
+   * ========================================================================== */
+  loadStorage();
+  applyTheme();
+  syncSheetInputs();
+  setDesignUnit(state.designUnit);
+  el.btnToggleGuides.classList.toggle('active', state.showGuides);
+  renderSavedPresets();
+  updateAllUI();
+  requestAnimationFrame(() => fitSheetToViewport());
+})();
+</script>
+</body>
+</html>
