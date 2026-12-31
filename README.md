@@ -4,30 +4,25 @@
 
 ## Status
 
-- **Phase:** alpha
-- **Version:** 0.1.0 (see [CHANGELOG.md](./CHANGELOG.md))
-- **Last updated:** 2026-12-27
+- **Phase:** beta
+- **Version:** 0.2.0 (see [CHANGELOG.md](./CHANGELOG.md))
+- **Last updated:** 2026-12-31
 - **Deployed?** Ready for GitHub Pages (`index.html` at repo root).
 
 ## How Work Happens Here
 
-- Edits via Claude Code (GitHub integration) or the GitHub web editor on Safari.
-- No local dev, no terminal, no package managers — never assume them.
-- Push directly to `main` by default. Branch only for destructive or high-risk changes.
-- Deploy is auto-triggered on push to `main` (GitHub Pages).
-- Verification happens on the deployed preview, not on a localhost.
+- Single-file `index.html` at repo root — zero build step, zero external dependencies.
+- Push to `main` auto-deploys via GitHub Pages (or open `index.html` locally).
 
 See [docs/workflow.md](./docs/workflow.md) for the full working model.
 
 ## What Works
 
-- Single-file `index.html` (HTML + CSS + JS, zero external dependencies).
-- Exact 300 DPI DTF presets (`A4`, `A3`, `1m Standard 22"×39"`, `1m Wide 60×100cm`, `1m Narrow 30×100cm`, `Custom`) with safe edge margin & cut-gap spacing.
-- Multi-image PNG/JPG/WEBP upload preserving alpha transparency, with effective DPI warnings when scaled above 300 DPI.
-- MaxRects 2D bin-packing (`Auto-Fill / Pack`), leftover gap filling (`+ Fill Space`), and automatic multi-sheet overflow.
-- Interactive zoom/pan canvas editor (select, drag nudge, 90° rotate, duplicate, delete, horizontal mirror check, toggleable guides).
-- Memory-safe 300 DPI transparent PNG export with `pHYs` metadata and tiled fallback for large canvases.
-- Dark/light theme, mobile bottom navigation (`>=44px` tap targets), and `localStorage` preset persistence.
+- **True-Shape Alpha-Mask Nesting** (plus Straight-Cut Box mode): packs concave/irregular transparent PNGs tightly into transparent pockets using 0°/90°/180°/270° (and optional 45° diagonal) bitset nesting with exact cut-gap clearance.
+- **Lossless Transparency & Extraction**: auto-trims empty transparent borders on upload, extracts separated graphics from multi-sticker transparent PNGs (`Split`), removes solid backgrounds on opaque images (`Remove BG`), downloads individual transparent PNGs, and guarantees 300 DPI RGBA transparent PNG sheet export with clean `pHYs` metadata and low-memory streaming tiled fallback.
+- **Maximize Space Automation**: one-click `Auto-Pack`, `Smart Tuck Fillers`, `Fill with Selected`, `Repeat Whole Set to Fill Roll`, `Trim Sheet Height to Content`, `+ Small Size` variant cloning, quick DTF size chips, clipboard paste (`Ctrl/Cmd+V`), and drop-anywhere upload.
+- **Interactive Canvas Editor**: alpha-aware click selection (picks graphics tucked inside transparent corners), on-canvas corner resize & rotation handles, magnetic edge/cut-gap snapping with live alignment lines, real-time alpha overlap detection, item pinning (`Pin`), 40-step Undo/Redo, pinch-to-zoom, and preview backdrop switcher (`Mid Checker` shows both white and black ink clearly).
+- Exact 300 DPI DTF presets (`A4`, `A3`, `1m Standard 22"×39"`, `1m Wide 60×100cm`, `1m Narrow 30×100cm`, `Custom`), optional trimmed-roll export, dark/light theme, mobile bottom navigation (`>=44px` tap targets), and `localStorage` persistence.
 
 ## What's Next
 

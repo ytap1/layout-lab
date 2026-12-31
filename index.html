@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Layout Studio — Auto-Layout &amp; 300 DPI Print Prep</title>
+<title>Layout Studio — True-Shape DTF Auto-Layout &amp; 300 DPI Print Prep</title>
 <style>
   /* ── CSS VARIABLES & THEME ── */
   :root {
@@ -19,12 +19,14 @@
     --accent-soft: rgba(59, 130, 246, 0.16);
     --success: #10b981;
     --success-soft: rgba(16, 185, 129, 0.16);
+    --teal: #14b8a6;
+    --teal-soft: rgba(20, 184, 166, 0.16);
     --warn: #f59e0b;
     --warn-soft: rgba(245, 158, 11, 0.16);
     --danger: #ef4444;
     --danger-soft: rgba(239, 68, 68, 0.16);
-    --checker-a: #1e2330;
-    --checker-b: #252b3b;
+    --checker-a: #64748b;
+    --checker-b: #94a3b8;
     --sheet-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     --radius: 10px;
     --radius-sm: 7px;
@@ -46,12 +48,14 @@
     --accent-soft: rgba(37, 99, 235, 0.12);
     --success: #059669;
     --success-soft: rgba(5, 150, 105, 0.12);
+    --teal: #0d9488;
+    --teal-soft: rgba(13, 148, 136, 0.12);
     --warn: #d97706;
     --warn-soft: rgba(217, 119, 6, 0.14);
     --danger: #dc2626;
     --danger-soft: rgba(220, 38, 38, 0.12);
-    --checker-a: #e2e8f0;
-    --checker-b: #f8fafc;
+    --checker-a: #94a3b8;
+    --checker-b: #cbd5e1;
     --sheet-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
   }
 
@@ -97,7 +101,7 @@
     background: var(--surface);
     border-bottom: 1px solid var(--border);
     flex-shrink: 0;
-    z-index: 20;
+    z-index: 30;
   }
 
   .brand {
@@ -150,7 +154,7 @@
     gap: 6px;
     min-height: var(--tap);
     min-width: var(--tap);
-    padding: 0 14px;
+    padding: 0 13px;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border);
     background: var(--surface-2);
@@ -160,6 +164,7 @@
     transition: background 0.15s, border-color 0.15s, transform 0.08s;
     user-select: none;
     white-space: nowrap;
+    position: relative;
   }
 
   .btn:hover:not(:disabled) {
@@ -171,7 +176,7 @@
   }
 
   .btn:disabled {
-    opacity: 0.45;
+    opacity: 0.42;
     cursor: not-allowed;
   }
 
@@ -202,11 +207,24 @@
     color: var(--danger);
   }
 
+  .btn-teal {
+    background: var(--teal-soft);
+    border-color: rgba(20, 184, 166, 0.45);
+    color: var(--teal);
+  }
+
   .btn-sm {
     min-height: 44px;
     min-width: 44px;
     padding: 0 10px;
     font-size: 13px;
+  }
+
+  .btn-xs {
+    min-height: 34px;
+    min-width: 34px;
+    padding: 0 8px;
+    font-size: 12px;
   }
 
   .btn-icon {
@@ -220,6 +238,18 @@
     color: var(--accent);
   }
 
+  .btn.needs-pack::after {
+    content: "";
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fbbf24;
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+
   .input, .select {
     min-height: var(--tap);
     padding: 0 10px;
@@ -231,14 +261,102 @@
     outline: none;
   }
 
+  .select-compact {
+    min-height: 44px;
+    width: auto;
+    padding: 0 10px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
   .input:focus, .select:focus {
     border-color: var(--accent);
+  }
+
+  /* ── DROPDOWN MENU ── */
+  .menu-wrap {
+    position: relative;
+  }
+
+  .menu-popover {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    min-width: 265px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 60;
+  }
+
+  .menu-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .menu-item:hover {
+    background: var(--surface-2);
+    border-color: var(--border);
+  }
+
+  .menu-item-title {
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .menu-item-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+
+  /* ── SEGMENTED CONTROL ── */
+  .seg-group {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 2px;
+    gap: 2px;
+  }
+
+  .seg-btn {
+    min-height: 38px;
+    padding: 0 10px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .seg-btn.active {
+    background: var(--accent);
+    color: #fff;
   }
 
   /* ── MAIN WORKSPACE ── */
   .workspace {
     display: grid;
-    grid-template-columns: 350px 1fr;
+    grid-template-columns: 370px 1fr;
     flex: 1;
     min-height: 0;
     overflow: hidden;
@@ -281,10 +399,10 @@
   .sidebar-body {
     flex: 1;
     overflow-y: auto;
-    padding: 14px;
+    padding: 12px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
   }
 
   .panel-section {
@@ -306,6 +424,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 6px;
   }
 
   .field-row {
@@ -345,12 +464,12 @@
   .dropzone {
     border: 2px dashed var(--border);
     border-radius: var(--radius);
-    padding: 16px 12px;
+    padding: 14px 12px;
     text-align: center;
     cursor: pointer;
     background: var(--surface-2);
     transition: border-color 0.15s, background 0.15s;
-    min-height: 82px;
+    min-height: 78px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -364,13 +483,34 @@
   }
 
   .dropzone-title {
-    font-weight: 600;
+    font-weight: 700;
     font-size: 13px;
   }
 
   .dropzone-sub {
     font-size: 11px;
     color: var(--text-muted);
+  }
+
+  /* ── GLOBAL DROP OVERLAY ── */
+  .drop-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(4px);
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+  }
+
+  .drop-overlay-box {
+    border: 3px dashed var(--accent);
+    background: var(--surface);
+    padding: 32px 44px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
   }
 
   /* ── DESIGN CARDS ── */
@@ -387,7 +527,7 @@
     padding: 10px;
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 8px;
     transition: border-color 0.15s;
   }
 
@@ -398,13 +538,13 @@
 
   .design-head {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 10px;
   }
 
   .design-thumb {
-    width: 48px;
-    height: 48px;
+    width: 52px;
+    height: 52px;
     border-radius: 6px;
     border: 1px solid var(--border);
     background-image:
@@ -425,7 +565,7 @@
   }
 
   .design-name {
-    font-weight: 600;
+    font-weight: 700;
     font-size: 13px;
     white-space: nowrap;
     overflow: hidden;
@@ -438,15 +578,30 @@
     font-family: var(--mono);
   }
 
-  .dpi-pill {
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  .pill {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
     padding: 2px 7px;
     border-radius: 999px;
-    margin-top: 3px;
+    border: none;
+  }
+
+  .pill-clickable {
+    cursor: pointer;
+  }
+
+  .pill-clickable:hover {
+    filter: brightness(1.12);
   }
 
   .dpi-ok {
@@ -464,6 +619,40 @@
     color: var(--danger);
   }
 
+  .pill-alpha {
+    background: var(--teal-soft);
+    color: var(--teal);
+  }
+
+  .pill-muted {
+    background: var(--surface-3);
+    color: var(--text-muted);
+  }
+
+  .size-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .size-chip {
+    min-height: 28px;
+    padding: 0 8px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .size-chip:hover {
+    border-color: var(--accent);
+    color: var(--text);
+    background: var(--accent-soft);
+  }
+
   .design-controls {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -473,12 +662,27 @@
   .qty-row {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
   }
 
   .qty-row .input {
     text-align: center;
     font-weight: 700;
+    padding: 0 4px;
+  }
+
+  .card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .card-actions .btn {
+    flex: 1;
+    min-width: auto;
+    min-height: 36px;
+    padding: 0 8px;
+    font-size: 12px;
   }
 
   .toggle-row {
@@ -493,7 +697,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    min-height: 44px;
+    min-height: 36px;
     cursor: pointer;
     font-size: 12px;
     font-weight: 600;
@@ -501,8 +705,8 @@
   }
 
   .check-label input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
+    width: 17px;
+    height: 17px;
     accent-color: var(--accent);
     cursor: pointer;
   }
@@ -522,7 +726,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 8px 14px;
+    padding: 7px 14px;
     background: var(--surface);
     border-bottom: 1px solid var(--border);
     flex-wrap: wrap;
@@ -532,7 +736,7 @@
   .stats-group {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
     flex-wrap: wrap;
   }
 
@@ -551,7 +755,7 @@
 
   .stat-val {
     font-family: var(--mono);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
   }
 
@@ -589,6 +793,10 @@
     cursor: grabbing;
   }
 
+  .viewport.dragging-item {
+    cursor: move;
+  }
+
   .canvas-holder {
     position: absolute;
     top: 0;
@@ -608,13 +816,25 @@
     gap: 6px;
   }
 
+  .export-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: var(--teal-soft);
+    color: var(--teal);
+  }
+
   /* ── SELECTION INSPECTOR BAR (BOTTOM) ── */
   .inspector-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding: 8px 14px;
+    padding: 7px 14px;
     background: var(--surface);
     border-top: 1px solid var(--border);
     flex-wrap: wrap;
@@ -625,6 +845,15 @@
     font-size: 12px;
     color: var(--text-muted);
     font-family: var(--mono);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .overlap-warn {
+    color: var(--danger);
+    font-weight: 700;
   }
 
   /* ── MOBILE NAVIGATION & RESPONSIVE ── */
@@ -696,7 +925,7 @@
     display: none !important;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 940px) {
     .workspace {
       grid-template-columns: 1fr;
     }
@@ -729,26 +958,48 @@
   <!-- TOP HEADER -->
   <header class="topbar">
     <div class="brand">
-      <div class="brand-logo">DTF</div>
+      <div class="brand-logo">LL</div>
       <div>
-        <div class="brand-title">DTF Gang Sheet Studio</div>
-        <span class="brand-sub">300 DPI Auto-Layout &amp; Print Prep</span>
+        <div class="brand-title">Layout Studio</div>
+        <span class="brand-sub">True-Shape DTF Auto-Nesting &amp; 300 DPI Transparent Export</span>
       </div>
     </div>
     <div class="topbar-actions">
-      <button id="btnAutoPack" class="btn btn-primary" title="Pack all requested designs">
-        <span>⚡ Auto-Fill / Pack</span>
+      <button id="btnAutoPack" class="btn btn-primary" title="Auto-nest all designs tightly onto sheet">
+        <span>⚡ Auto-Pack</span>
       </button>
-      <button id="btnFillSpace" class="btn" title="Fill leftover gaps with selected design">
-        <span>+ Fill Space</span>
-      </button>
-      <button id="btnExportCurrent" class="btn btn-success" title="Export current sheet as 300 DPI transparent PNG">
+
+      <div class="menu-wrap">
+        <button id="btnFillMenu" class="btn" title="Fill leftover pockets and roll space">
+          <span>✨ Maximize Space ▾</span>
+        </button>
+        <div id="fillMenuPopover" class="menu-popover hidden" role="menu">
+          <button class="menu-item" data-fill-mode="smart">
+            <span class="menu-item-title">✨ Smart Tuck Fillers</span>
+            <span class="menu-item-sub">Tuck extra copies of filler designs into empty pockets</span>
+          </button>
+          <button class="menu-item" data-fill-mode="selected">
+            <span class="menu-item-title">+ Fill with Selected Design</span>
+            <span class="menu-item-sub">Pack max copies of the selected design into gaps</span>
+          </button>
+          <button class="menu-item" data-fill-mode="repeat">
+            <span class="menu-item-title">🔁 Repeat Whole Set to Fill Roll</span>
+            <span class="menu-item-sub">Duplicate all designs proportionally until sheet is full, then tuck fillers</span>
+          </button>
+          <button class="menu-item" data-fill-mode="trim-roll">
+            <span class="menu-item-title">✂ Trim Sheet Height to Content</span>
+            <span class="menu-item-sub">Shrink roll height to exact used length so zero film is wasted</span>
+          </button>
+        </div>
+      </div>
+
+      <button id="btnExportCurrent" class="btn btn-success" title="Export current sheet as 300 DPI transparent RGBA PNG">
         <span>⬇ Export PNG</span>
       </button>
-      <button id="btnExportAll" class="btn btn-success hidden" title="Export all sheets">
+      <button id="btnExportAll" class="btn btn-success hidden" title="Export all sheets as 300 DPI transparent PNGs">
         <span>⬇ All (<span id="exportAllCount">1</span>)</span>
       </button>
-      <button id="btnTheme" class="btn btn-icon" title="Toggle Dark/Light Mode" aria-label="Toggle theme">🌙</button>
+      <button id="btnTheme" class="btn btn-icon" title="Toggle Dark/Light Theme" aria-label="Toggle theme">☀️</button>
     </div>
   </header>
 
@@ -758,36 +1009,64 @@
     <aside id="sidebar" class="sidebar">
       <div class="sidebar-tabs">
         <button class="tab-btn active" data-tab="designs">Designs (<span id="designCountBadge">0</span>)</button>
-        <button class="tab-btn" data-tab="sheet">Sheet &amp; Presets</button>
+        <button class="tab-btn" data-tab="sheet">Sheet &amp; Packing</button>
       </div>
 
       <div class="sidebar-body">
         <!-- DESIGNS TAB -->
-        <div id="tab-designs" class="tab-pane" style="display:flex;flex-direction:column;gap:12px;">
-          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload PNG or JPG artwork">
-            <div class="dropzone-title">+ Upload PNG / JPG Artwork</div>
-            <div class="dropzone-sub">Drag &amp; drop multiple files or tap to browse (alpha preserved)</div>
-            <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" multiple class="hidden">
+        <div id="tab-designs" class="tab-pane" style="display:flex;flex-direction:column;gap:10px;">
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload PNG, JPG or WEBP artwork">
+            <div class="dropzone-title">+ Upload PNG / JPG / WEBP (or Paste Ctrl+V)</div>
+            <div class="dropzone-sub">Transparent PNGs auto-trim &amp; export lossless transparent RGBA</div>
+            <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" multiple class="hidden">
           </div>
 
-          <div class="panel-section" style="padding:8px 10px;">
+          <div class="panel-section" style="padding:8px 10px;gap:8px;">
             <div class="toggle-row">
               <span class="section-title" style="margin:0;">Size Unit</span>
-              <div style="display:flex;gap:6px;">
-                <button id="unitInBtn" class="btn btn-sm active" data-unit="in">Inches (in)</button>
-                <button id="unitCmBtn" class="btn btn-sm" data-unit="cm">Centimeters (cm)</button>
+              <div class="seg-group">
+                <button id="unitInBtn" class="seg-btn active" data-unit="in">Inches</button>
+                <button id="unitCmBtn" class="seg-btn" data-unit="cm">cm</button>
               </div>
+            </div>
+            <div class="toggle-row">
+              <label class="check-label" style="min-height:28px;">
+                <input id="autoTrimChk" type="checkbox" checked>
+                <span>Auto-trim empty transparent margins</span>
+              </label>
             </div>
           </div>
 
           <div id="designList" class="design-list"></div>
           <div id="emptyDesignsHint" class="panel-section" style="text-align:center;color:var(--text-muted);font-size:12px;">
-            Upload transparent PNGs or JPGs above, set their print size &amp; quantity, then click <strong>⚡ Auto-Fill / Pack</strong>.
+            Drop transparent PNGs anywhere (or paste with <strong>Ctrl/Cmd+V</strong>).<br>
+            True-Shape Nesting automatically tucks small logos into transparent corners &amp; dead space!
           </div>
         </div>
 
-        <!-- SHEET & PRESETS TAB -->
+        <!-- SHEET & PACKING TAB -->
         <div id="tab-sheet" class="tab-pane hidden" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="panel-section">
+            <div class="section-title">
+              <span>Packing Strategy</span>
+            </div>
+            <div class="field">
+              <label for="packModeSelect">Nesting Algorithm</label>
+              <select id="packModeSelect" class="select">
+                <option value="true-shape" selected>True-Shape Nesting (Tightest — tucks into transparent pockets)</option>
+                <option value="box">Box Packing (Fast — straight guillotine cuts)</option>
+              </select>
+            </div>
+            <label class="check-label">
+              <input id="allowDiagChk" type="checkbox">
+              <span>Allow 45° diagonal angles in True-Shape nesting</span>
+            </label>
+            <label class="check-label">
+              <input id="autoRepackChk" type="checkbox">
+              <span>Auto-repack immediately when changing sizes/qty</span>
+            </label>
+          </div>
+
           <div class="panel-section">
             <div class="section-title">
               <span>DTF Sheet / Roll Preset (300 DPI)</span>
@@ -849,6 +1128,10 @@
                 <input id="exportMirrorChk" type="checkbox">
                 <span>Mirror final PNG export horizontally</span>
               </label>
+              <label class="check-label">
+                <input id="exportTrimRollChk" type="checkbox">
+                <span>Trim unused bottom roll height on PNG export</span>
+              </label>
             </div>
           </div>
 
@@ -876,17 +1159,18 @@
             <span id="statCounts" class="stat-val">0 / 0 pcs</span>
           </div>
           <div class="stat-item">
-            <span class="stat-label">Film Usage</span>
-            <span id="statUsage" class="stat-val">0.0%</span>
+            <span class="stat-label">Used Height</span>
+            <span id="statUsedHeight" class="stat-val">0.00" / 39.00"</span>
           </div>
           <div class="stat-item">
-            <span class="stat-label">Remaining Length</span>
+            <span class="stat-label">Remaining Roll</span>
             <span id="statRemaining" class="stat-val">39.00" (99.1 cm)</span>
           </div>
           <div class="stat-item">
-            <span class="stat-label">Sheet Size @ 300 DPI</span>
-            <span id="statSheetInfo" class="stat-val">22.00" × 39.00"</span>
+            <span class="stat-label">Ink / Sheet Density</span>
+            <span id="statUsage" class="stat-val">0.0%</span>
           </div>
+          <span class="export-badge" title="Preview backdrop is never exported; PNG export is always 300 DPI RGBA transparent">⬚ Transparent PNG Export</span>
         </div>
 
         <div class="sheet-pager">
@@ -899,15 +1183,29 @@
       <!-- EDITOR TOOLBAR -->
       <div class="editor-toolbar">
         <div class="toolbar-group">
-          <button id="btnToggleGuides" class="btn btn-sm active" title="Show/Hide Margin &amp; Cut-Gap Guides (always hidden in export)">Guides</button>
-          <button id="btnToggleMirror" class="btn btn-sm" title="Horizontal Mirror Preview (DTF Transfer Check)">⇄ Mirror Check</button>
-          <button id="btnClearSheet" class="btn btn-sm btn-danger" title="Clear items on current sheet">Clear</button>
+          <div class="seg-group" title="Packing algorithm">
+            <button id="btnModeTrueShape" class="seg-btn active" data-pack-mode="true-shape">True-Shape</button>
+            <button id="btnModeBox" class="seg-btn" data-pack-mode="box">Box</button>
+          </div>
+          <select id="backdropSelect" class="select select-compact" title="Preview backdrop only (export is always transparent PNG)">
+            <option value="mid-checker" selected>BG: Mid Checker (Best)</option>
+            <option value="dark-checker">BG: Dark Checker</option>
+            <option value="light-checker">BG: Light Checker</option>
+            <option value="dark-solid">BG: Black Shirt</option>
+            <option value="light-solid">BG: White Shirt</option>
+          </select>
+          <button id="btnToggleGuides" class="btn btn-sm active" title="Show/Hide Margin &amp; Cut-Gap Guides">Guides</button>
+          <button id="btnToggleSnap" class="btn btn-sm active" title="Magnetic snapping to edges &amp; cut-gaps (hold Alt to bypass)">Snap</button>
+          <button id="btnToggleMirror" class="btn btn-sm" title="Horizontal Mirror Preview (DTF Transfer Check)">⇄ Mirror</button>
+          <button id="btnUndo" class="btn btn-sm btn-icon" disabled title="Undo (Ctrl/Cmd+Z)">↩</button>
+          <button id="btnRedo" class="btn btn-sm btn-icon" disabled title="Redo (Ctrl/Cmd+Shift+Z)">↪</button>
+          <button id="btnClearSheet" class="btn btn-sm btn-danger" title="Clear items on current sheet (Undoable)">Clear</button>
         </div>
         <div class="toolbar-group">
           <button id="btnZoomOut" class="btn btn-sm btn-icon" title="Zoom Out">−</button>
-          <span id="zoomLabel" class="mono-badge" style="min-width:56px;text-align:center;">100%</span>
+          <span id="zoomLabel" class="mono-badge" style="min-width:54px;text-align:center;">100%</span>
           <button id="btnZoomIn" class="btn btn-sm btn-icon" title="Zoom In">+</button>
-          <button id="btnZoomFit" class="btn btn-sm" title="Fit Sheet to Screen">Fit</button>
+          <button id="btnZoomFit" class="btn btn-sm" title="Fit Sheet to Screen (0)">Fit</button>
         </div>
       </div>
 
@@ -920,11 +1218,13 @@
 
       <!-- SELECTED ITEM INSPECTOR -->
       <div class="inspector-bar">
-        <div id="inspectorInfo" class="inspector-info">Tap or click an item on the sheet to select, drag, rotate, duplicate, or delete.</div>
+        <div id="inspectorInfo" class="inspector-info">Click an item to select, drag to move (with snap), pull corners to resize, or pull top handle to rotate.</div>
         <div id="inspectorActions" class="toolbar-group">
-          <button id="btnSelRotate" class="btn btn-sm" disabled title="Rotate 90°">↻ 90°</button>
-          <button id="btnSelDup" class="btn btn-sm" disabled title="Duplicate item">⧉ Duplicate</button>
-          <button id="btnSelDelete" class="btn btn-sm btn-danger" disabled title="Delete item">🗑 Delete</button>
+          <button id="btnSelRotCCW" class="btn btn-sm" disabled title="Rotate -90°">↺</button>
+          <button id="btnSelRotate" class="btn btn-sm" disabled title="Rotate +90° (R)">↻ 90°</button>
+          <button id="btnSelLock" class="btn btn-sm" disabled title="Pin item so Auto-Pack keeps it in place">📌 Pin</button>
+          <button id="btnSelDup" class="btn btn-sm" disabled title="Duplicate item (D)">⧉ Dup</button>
+          <button id="btnSelDelete" class="btn btn-sm btn-danger" disabled title="Delete item (Del)">🗑 Del</button>
         </div>
       </div>
     </main>
@@ -934,8 +1234,15 @@
   <nav class="mobile-nav" aria-label="Workspace sections">
     <button class="mobile-nav-btn active" data-mobile-view="canvas">Canvas</button>
     <button class="mobile-nav-btn" data-mobile-view="designs">Designs</button>
-    <button class="mobile-nav-btn" data-mobile-view="sheet">Sheet &amp; Presets</button>
+    <button class="mobile-nav-btn" data-mobile-view="sheet">Sheet &amp; Packing</button>
   </nav>
+</div>
+
+<div id="dropOverlay" class="drop-overlay hidden">
+  <div class="drop-overlay-box">
+    <div style="font-size:22px;font-weight:800;margin-bottom:6px;">Drop Artwork Anywhere</div>
+    <div style="color:var(--text-muted);font-size:13px;">PNG, JPG, WEBP — transparent backgrounds preserved &amp; auto-trimmed</div>
+  </div>
 </div>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -945,19 +1252,20 @@
   'use strict';
 
   /* ============================================================================
-   * 1. CONSTANTS & EXACT UNIT-TO-PIXEL MATH (300 DPI)
+   * 1. CONSTANTS, UNIT MATH & ROTATION GEOMETRY
    * ========================================================================== */
   const DPI = 300;
   const MM_PER_INCH = 25.4;
   const CM_PER_INCH = 2.54;
   const PIXELS_PER_METER_300DPI = 11811; // Math.round(300 / 0.0254)
+  const ALPHA_THRESHOLD = 10;
 
   const BUILTIN_PRESETS = {
-    a4:        { name: 'A4 Sheet (210 × 297 mm)',          w: 210, h: 297, unit: 'mm', pxW: 2480, pxH: 3508 },
-    a3:        { name: 'A3 Sheet (297 × 420 mm)',          w: 297, h: 420, unit: 'mm', pxW: 3508, pxH: 4961 },
-    std_1m:    { name: '1m Standard Roll (22" × 39")',     w: 22,  h: 39,  unit: 'in', pxW: 6600, pxH: 11700 },
-    wide_1m:   { name: '1m Wide Roll (60 × 100 cm)',       w: 60,  h: 100, unit: 'cm', pxW: 7087, pxH: 11811 },
-    narrow_1m: { name: '1m Narrow Roll (30 × 100 cm)',     w: 30,  h: 100, unit: 'cm', pxW: 3543, pxH: 11811 }
+    a4:        { name: 'A4 Sheet (210 × 297 mm)',      w: 210, h: 297, unit: 'mm', pxW: 2480, pxH: 3508 },
+    a3:        { name: 'A3 Sheet (297 × 420 mm)',      w: 297, h: 420, unit: 'mm', pxW: 3508, pxH: 4961 },
+    std_1m:    { name: '1m Standard Roll (22" × 39")', w: 22,  h: 39,  unit: 'in', pxW: 6600, pxH: 11700 },
+    wide_1m:   { name: '1m Wide Roll (60 × 100 cm)',   w: 60,  h: 100, unit: 'cm', pxW: 7087, pxH: 11811 },
+    narrow_1m: { name: '1m Narrow Roll (30 × 100 cm)', w: 30,  h: 100, unit: 'cm', pxW: 3543, pxH: 11811 }
   };
 
   function toInches(val, unit) {
@@ -979,10 +1287,29 @@
     return Math.round(toInches(val, unit) * DPI);
   }
 
+  function normalizeAngle(deg) {
+    let a = ((Number(deg) || 0) % 360 + 360) % 360;
+    if (Math.abs(a - Math.round(a)) < 1e-4) a = Math.round(a) % 360;
+    return a;
+  }
+
+  function rotatedAABB(baseW, baseH, angleDeg) {
+    const a = normalizeAngle(angleDeg);
+    if (a === 0 || a === 180) return { w: Math.round(baseW), h: Math.round(baseH) };
+    if (a === 90 || a === 270) return { w: Math.round(baseH), h: Math.round(baseW) };
+    const rad = (a * Math.PI) / 180;
+    const c = Math.abs(Math.cos(rad));
+    const s = Math.abs(Math.sin(rad));
+    return {
+      w: Math.max(1, Math.round(baseW * c + baseH * s)),
+      h: Math.max(1, Math.round(baseW * s + baseH * c))
+    };
+  }
+
   /* ============================================================================
-   * 2. STATE & PERSISTENCE (localStorage)
+   * 2. STATE, UNDO/REDO HISTORY & PERSISTENCE (localStorage)
    * ========================================================================== */
-  const STORAGE_KEY = 'dtf_gang_sheet_studio_v1';
+  const STORAGE_KEY = 'dtf_gang_sheet_studio_v2';
 
   const state = {
     theme: 'dark',
@@ -994,9 +1321,16 @@
     gapVal: 0.15,
     spacingUnit: 'in',
     designUnit: 'in',
+    packMode: 'true-shape', // 'true-shape' | 'box'
+    allowDiagonal: false,
+    autoTrim: true,
+    autoRepack: false,
+    backdrop: 'mid-checker',
     showGuides: true,
+    snapEnabled: true,
     mirrorPreview: false,
     exportMirror: false,
+    exportTrimRoll: false,
     savedPresets: [],
     designs: [],
     selectedDesignId: null,
@@ -1006,12 +1340,63 @@
     zoom: 0.1,
     panX: 20,
     panY: 20,
-    lastRequestedTotal: 0
+    dirtySincePack: false,
+    activeSnapLines: [], // { axis: 'x'|'y', pos: number }
+    collidingUids: new Set()
   };
+
+  const MAX_HISTORY = 40;
+  const history = { undo: [], redo: [] };
+
+  function snapshotSheets() {
+    return {
+      sheets: state.sheets.map(sh => sh.map(it => ({ ...it }))),
+      currentSheetIdx: state.currentSheetIdx,
+      selectedItemUid: state.selectedItemUid
+    };
+  }
+
+  function pushUndo() {
+    history.undo.push(snapshotSheets());
+    if (history.undo.length > MAX_HISTORY) history.undo.shift();
+    history.redo.length = 0;
+    updateUndoButtons();
+  }
+
+  function performUndo() {
+    if (history.undo.length === 0) return;
+    history.redo.push(snapshotSheets());
+    const prev = history.undo.pop();
+    state.sheets = prev.sheets;
+    state.currentSheetIdx = Math.min(prev.currentSheetIdx, Math.max(0, state.sheets.length - 1));
+    state.selectedItemUid = prev.selectedItemUid;
+    recomputeCollisions();
+    updateUndoButtons();
+    updateAllUI();
+    showToast('Undid last change');
+  }
+
+  function performRedo() {
+    if (history.redo.length === 0) return;
+    history.undo.push(snapshotSheets());
+    const next = history.redo.pop();
+    state.sheets = next.sheets;
+    state.currentSheetIdx = Math.min(next.currentSheetIdx, Math.max(0, state.sheets.length - 1));
+    state.selectedItemUid = next.selectedItemUid;
+    recomputeCollisions();
+    updateUndoButtons();
+    updateAllUI();
+    showToast('Redid change');
+  }
+
+  function updateUndoButtons() {
+    el.btnUndo.disabled = history.undo.length === 0;
+    el.btnRedo.disabled = history.redo.length === 0;
+  }
 
   function loadStorage() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('dtf_gang_sheet_studio_v1');
       if (!raw) return;
       const saved = JSON.parse(raw);
       if (saved.theme === 'light' || saved.theme === 'dark') state.theme = saved.theme;
@@ -1023,8 +1408,15 @@
       if (typeof saved.gapVal === 'number') state.gapVal = saved.gapVal;
       if (saved.spacingUnit) state.spacingUnit = saved.spacingUnit;
       if (saved.designUnit) state.designUnit = saved.designUnit;
+      if (saved.packMode === 'true-shape' || saved.packMode === 'box') state.packMode = saved.packMode;
+      if (typeof saved.allowDiagonal === 'boolean') state.allowDiagonal = saved.allowDiagonal;
+      if (typeof saved.autoTrim === 'boolean') state.autoTrim = saved.autoTrim;
+      if (typeof saved.autoRepack === 'boolean') state.autoRepack = saved.autoRepack;
+      if (saved.backdrop) state.backdrop = saved.backdrop;
       if (typeof saved.showGuides === 'boolean') state.showGuides = saved.showGuides;
+      if (typeof saved.snapEnabled === 'boolean') state.snapEnabled = saved.snapEnabled;
       if (typeof saved.exportMirror === 'boolean') state.exportMirror = saved.exportMirror;
+      if (typeof saved.exportTrimRoll === 'boolean') state.exportTrimRoll = saved.exportTrimRoll;
       if (Array.isArray(saved.savedPresets)) state.savedPresets = saved.savedPresets;
     } catch (_) {}
   }
@@ -1041,8 +1433,15 @@
         gapVal: state.gapVal,
         spacingUnit: state.spacingUnit,
         designUnit: state.designUnit,
+        packMode: state.packMode,
+        allowDiagonal: state.allowDiagonal,
+        autoTrim: state.autoTrim,
+        autoRepack: state.autoRepack,
+        backdrop: state.backdrop,
         showGuides: state.showGuides,
+        snapEnabled: state.snapEnabled,
         exportMirror: state.exportMirror,
+        exportTrimRoll: state.exportTrimRoll,
         savedPresets: state.savedPresets
       };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
@@ -1069,11 +1468,15 @@
   }
 
   /* ============================================================================
-   * 3. DOM REFERENCES
+   * 3. DOM REFERENCES & UTILITIES
    * ========================================================================== */
   const el = {
     sidebar: document.getElementById('sidebar'),
     stageWrap: document.getElementById('stageWrap'),
+    packModeSelect: document.getElementById('packModeSelect'),
+    allowDiagChk: document.getElementById('allowDiagChk'),
+    autoTrimChk: document.getElementById('autoTrimChk'),
+    autoRepackChk: document.getElementById('autoRepackChk'),
     presetSelect: document.getElementById('presetSelect'),
     customSizeBox: document.getElementById('customSizeBox'),
     customW: document.getElementById('customW'),
@@ -1083,11 +1486,13 @@
     gapInput: document.getElementById('gapInput'),
     spacingUnit: document.getElementById('spacingUnit'),
     exportMirrorChk: document.getElementById('exportMirrorChk'),
+    exportTrimRollChk: document.getElementById('exportTrimRollChk'),
     sheetPxBadge: document.getElementById('sheetPxBadge'),
     savePresetName: document.getElementById('savePresetName'),
     btnSavePreset: document.getElementById('btnSavePreset'),
     savedPresetsList: document.getElementById('savedPresetsList'),
     dropzone: document.getElementById('dropzone'),
+    dropOverlay: document.getElementById('dropOverlay'),
     fileInput: document.getElementById('fileInput'),
     unitInBtn: document.getElementById('unitInBtn'),
     unitCmBtn: document.getElementById('unitCmBtn'),
@@ -1095,20 +1500,27 @@
     designCountBadge: document.getElementById('designCountBadge'),
     emptyDesignsHint: document.getElementById('emptyDesignsHint'),
     btnAutoPack: document.getElementById('btnAutoPack'),
-    btnFillSpace: document.getElementById('btnFillSpace'),
+    btnFillMenu: document.getElementById('btnFillMenu'),
+    fillMenuPopover: document.getElementById('fillMenuPopover'),
     btnExportCurrent: document.getElementById('btnExportCurrent'),
     btnExportAll: document.getElementById('btnExportAll'),
     exportAllCount: document.getElementById('exportAllCount'),
     btnTheme: document.getElementById('btnTheme'),
     statCounts: document.getElementById('statCounts'),
+    statUsedHeight: document.getElementById('statUsedHeight'),
     statUsage: document.getElementById('statUsage'),
     statRemaining: document.getElementById('statRemaining'),
-    statSheetInfo: document.getElementById('statSheetInfo'),
     btnPrevSheet: document.getElementById('btnPrevSheet'),
     btnNextSheet: document.getElementById('btnNextSheet'),
     sheetPageLabel: document.getElementById('sheetPageLabel'),
+    btnModeTrueShape: document.getElementById('btnModeTrueShape'),
+    btnModeBox: document.getElementById('btnModeBox'),
+    backdropSelect: document.getElementById('backdropSelect'),
     btnToggleGuides: document.getElementById('btnToggleGuides'),
+    btnToggleSnap: document.getElementById('btnToggleSnap'),
     btnToggleMirror: document.getElementById('btnToggleMirror'),
+    btnUndo: document.getElementById('btnUndo'),
+    btnRedo: document.getElementById('btnRedo'),
     btnClearSheet: document.getElementById('btnClearSheet'),
     btnZoomOut: document.getElementById('btnZoomOut'),
     btnZoomIn: document.getElementById('btnZoomIn'),
@@ -1118,14 +1530,16 @@
     canvasHolder: document.getElementById('canvasHolder'),
     previewCanvas: document.getElementById('previewCanvas'),
     inspectorInfo: document.getElementById('inspectorInfo'),
+    btnSelRotCCW: document.getElementById('btnSelRotCCW'),
     btnSelRotate: document.getElementById('btnSelRotate'),
+    btnSelLock: document.getElementById('btnSelLock'),
     btnSelDup: document.getElementById('btnSelDup'),
     btnSelDelete: document.getElementById('btnSelDelete'),
     toast: document.getElementById('toast')
   };
 
   let toastTimer = null;
-  function showToast(msg, duration = 2800) {
+  function showToast(msg, duration = 3000) {
     el.toast.textContent = msg;
     el.toast.classList.add('show');
     clearTimeout(toastTimer);
@@ -1137,9 +1551,672 @@
     return `${prefix}_${Date.now().toString(36)}_${uidCounter++}`;
   }
 
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+  }
+
   /* ============================================================================
-   * 4. MAXRECTS 2D BIN-PACKING ENGINE (WITH ROTATION & FREE-SPACE FILL)
+   * 4. ALPHA ANALYSIS, AUTO-TRIM, BG REMOVAL & MULTI-GRAPHIC SPLIT
    * ========================================================================== */
+  function buildHitMask(sourceImg) {
+    const sw = sourceImg.naturalWidth || sourceImg.width;
+    const sh = sourceImg.naturalHeight || sourceImg.height;
+    const MAX_DIM = 96;
+    const scale = Math.min(1, MAX_DIM / Math.max(sw, sh));
+    const mw = Math.max(1, Math.round(sw * scale));
+    const mh = Math.max(1, Math.round(sh * scale));
+
+    const c = document.createElement('canvas');
+    c.width = mw;
+    c.height = mh;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.clearRect(0, 0, mw, mh);
+    ctx.drawImage(sourceImg, 0, 0, mw, mh);
+    const data = ctx.getImageData(0, 0, mw, mh).data;
+    const bits = new Uint8Array(mw * mh);
+    let opaqueCount = 0;
+    for (let i = 0; i < bits.length; i++) {
+      if (data[i * 4 + 3] > ALPHA_THRESHOLD) {
+        bits[i] = 1;
+        opaqueCount++;
+      }
+    }
+    return {
+      w: mw,
+      h: mh,
+      data: bits,
+      fillRatio: opaqueCount / Math.max(1, bits.length)
+    };
+  }
+
+  function analyzeSourceImage(sourceImg) {
+    const sw = sourceImg.naturalWidth || sourceImg.width;
+    const sh = sourceImg.naturalHeight || sourceImg.height;
+
+    const c = document.createElement('canvas');
+    c.width = sw;
+    c.height = sh;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.clearRect(0, 0, sw, sh);
+    ctx.drawImage(sourceImg, 0, 0, sw, sh);
+    const imgData = ctx.getImageData(0, 0, sw, sh).data;
+
+    let hasTransparency = false;
+    let minX = sw, minY = sh, maxX = -1, maxY = -1;
+
+    for (let y = 0; y < sh; y++) {
+      const rowOff = y * sw * 4;
+      for (let x = 0; x < sw; x++) {
+        const a = imgData[rowOff + x * 4 + 3];
+        if (a < 250) hasTransparency = true;
+        if (a > 4) {
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+        }
+      }
+    }
+
+    let trimRect = { x: 0, y: 0, w: sw, h: sh };
+    let trimmedPct = 0;
+    if (maxX >= minX && maxY >= minY) {
+      const tw = maxX - minX + 1;
+      const th = maxY - minY + 1;
+      trimRect = { x: minX, y: minY, w: tw, h: th };
+      trimmedPct = Math.max(0, Math.round((1 - (tw * th) / (sw * sh)) * 100));
+    }
+
+    return { hasTransparency, trimRect, trimmedPct };
+  }
+
+  function cropTransparentCanvas(sourceImg, rect) {
+    const out = document.createElement('canvas');
+    out.width = Math.max(1, rect.w);
+    out.height = Math.max(1, rect.h);
+    const ctx = out.getContext('2d');
+    ctx.clearRect(0, 0, out.width, out.height);
+    ctx.drawImage(sourceImg, rect.x, rect.y, rect.w, rect.h, 0, 0, rect.w, rect.h);
+    return out;
+  }
+
+  function makeThumbDataUrl(sourceImg) {
+    const sw = sourceImg.naturalWidth || sourceImg.width;
+    const sh = sourceImg.naturalHeight || sourceImg.height;
+    const maxDim = 128;
+    const scale = Math.min(1, maxDim / Math.max(sw, sh));
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(sw * scale));
+    c.height = Math.max(1, Math.round(sh * scale));
+    const ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.drawImage(sourceImg, 0, 0, c.width, c.height);
+    return c.toDataURL('image/png');
+  }
+
+  // Edge flood-fill solid background remover (ONLY offered on opaque images!)
+  function removeSolidBackgroundCanvas(sourceImg, tolerance = 28) {
+    const sw = sourceImg.naturalWidth || sourceImg.width;
+    const sh = sourceImg.naturalHeight || sourceImg.height;
+    const c = document.createElement('canvas');
+    c.width = sw;
+    c.height = sh;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.clearRect(0, 0, sw, sh);
+    ctx.drawImage(sourceImg, 0, 0, sw, sh);
+    const imgData = ctx.getImageData(0, 0, sw, sh);
+    const d = imgData.data;
+
+    // Sample corner pixel average as background color
+    const corners = [
+      0,
+      (sw - 1) * 4,
+      (sh - 1) * sw * 4,
+      ((sh - 1) * sw + (sw - 1)) * 4
+    ];
+    let br = 0, bg = 0, bb = 0;
+    for (const idx of corners) {
+      br += d[idx];
+      bg += d[idx + 1];
+      bb += d[idx + 2];
+    }
+    br /= 4; bg /= 4; bb /= 4;
+
+    const tolSq = tolerance * tolerance * 3;
+    const softSq = (tolerance + 18) * (tolerance + 18) * 3;
+    const visited = new Uint8Array(sw * sh);
+    const queue = new Int32Array(sw * sh);
+    let qHead = 0, qTail = 0;
+
+    function colorDistSq(pIdx) {
+      const i = pIdx * 4;
+      const dr = d[i] - br;
+      const dg = d[i + 1] - bg;
+      const db = d[i + 2] - bb;
+      return dr * dr + dg * dg + db * db;
+    }
+
+    function enqueueBorder(x, y) {
+      const idx = y * sw + x;
+      if (visited[idx]) return;
+      if (colorDistSq(idx) <= tolSq) {
+        visited[idx] = 1;
+        queue[qTail++] = idx;
+      }
+    }
+
+    for (let x = 0; x < sw; x++) {
+      enqueueBorder(x, 0);
+      enqueueBorder(x, sh - 1);
+    }
+    for (let y = 0; y < sh; y++) {
+      enqueueBorder(0, y);
+      enqueueBorder(sw - 1, y);
+    }
+
+    while (qHead < qTail) {
+      const cur = queue[qHead++];
+      d[cur * 4 + 3] = 0;
+      const cx = cur % sw;
+      const cy = (cur - cx) / sw;
+      const neighbors = [
+        cx > 0 ? cur - 1 : -1,
+        cx + 1 < sw ? cur + 1 : -1,
+        cy > 0 ? cur - sw : -1,
+        cy + 1 < sh ? cur + sw : -1
+      ];
+      for (const n of neighbors) {
+        if (n < 0 || visited[n]) continue;
+        const dist = colorDistSq(n);
+        if (dist <= tolSq) {
+          visited[n] = 1;
+          queue[qTail++] = n;
+        } else if (dist <= softSq) {
+          // Soft anti-aliased edge feathering
+          const frac = (dist - tolSq) / Math.max(1, softSq - tolSq);
+          d[n * 4 + 3] = Math.min(d[n * 4 + 3], Math.round(255 * frac));
+        }
+      }
+    }
+
+    ctx.putImageData(imgData, 0, 0);
+    return c;
+  }
+
+  // Detect separated transparent graphics (for multi-sticker transparent sheets)
+  function detectGraphicClusters(sourceImg) {
+    const sw = sourceImg.naturalWidth || sourceImg.width;
+    const sh = sourceImg.naturalHeight || sourceImg.height;
+    const MAX_WORK = 260;
+    const scale = Math.min(1, MAX_WORK / Math.max(sw, sh));
+    const ww = Math.max(1, Math.round(sw * scale));
+    const wh = Math.max(1, Math.round(sh * scale));
+
+    const c = document.createElement('canvas');
+    c.width = ww;
+    c.height = wh;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.clearRect(0, 0, ww, wh);
+    ctx.drawImage(sourceImg, 0, 0, ww, wh);
+    const data = ctx.getImageData(0, 0, ww, wh).data;
+
+    const mask = new Uint8Array(ww * wh);
+    for (let i = 0; i < mask.length; i++) {
+      if (data[i * 4 + 3] > ALPHA_THRESHOLD) mask[i] = 1;
+    }
+
+    // Small morphological dilation (2px in work space) so nearby letters stay with their sticker
+    const dil = new Uint8Array(ww * wh);
+    const r = 2;
+    for (let y = 0; y < wh; y++) {
+      for (let x = 0; x < ww; x++) {
+        if (!mask[y * ww + x]) continue;
+        const y0 = Math.max(0, y - r), y1 = Math.min(wh - 1, y + r);
+        const x0 = Math.max(0, x - r), x1 = Math.min(ww - 1, x + r);
+        for (let yy = y0; yy <= y1; yy++) {
+          for (let xx = x0; xx <= x1; xx++) {
+            dil[yy * ww + xx] = 1;
+          }
+        }
+      }
+    }
+
+    const visited = new Uint8Array(ww * wh);
+    const queue = new Int32Array(ww * wh);
+    const rawBoxes = [];
+
+    for (let i = 0; i < dil.length; i++) {
+      if (!dil[i] || visited[i]) continue;
+      let qHead = 0, qTail = 0;
+      visited[i] = 1;
+      queue[qTail++] = i;
+      let minX = ww, minY = wh, maxX = 0, maxY = 0, count = 0;
+
+      while (qHead < qTail) {
+        const cur = queue[qHead++];
+        const cx = cur % ww;
+        const cy = (cur - cx) / ww;
+        if (mask[cur]) {
+          if (cx < minX) minX = cx;
+          if (cx > maxX) maxX = cx;
+          if (cy < minY) minY = cy;
+          if (cy > maxY) maxY = cy;
+          count++;
+        }
+        const nbs = [
+          cx > 0 ? cur - 1 : -1,
+          cx + 1 < ww ? cur + 1 : -1,
+          cy > 0 ? cur - ww : -1,
+          cy + 1 < wh ? cur + ww : -1
+        ];
+        for (const n of nbs) {
+          if (n >= 0 && dil[n] && !visited[n]) {
+            visited[n] = 1;
+            queue[qTail++] = n;
+          }
+        }
+      }
+
+      if (count >= Math.max(12, Math.round(ww * wh * 0.0015)) && maxX >= minX && maxY >= minY) {
+        const pad = 2;
+        const rx = Math.max(0, Math.floor((minX - pad) / scale));
+        const ry = Math.max(0, Math.floor((minY - pad) / scale));
+        const rw = Math.min(sw - rx, Math.ceil((maxX - minX + 1 + pad * 2) / scale));
+        const rh = Math.min(sh - ry, Math.ceil((maxY - minY + 1 + pad * 2) / scale));
+        rawBoxes.push({ x: rx, y: ry, w: rw, h: rh });
+      }
+    }
+
+    return rawBoxes;
+  }
+
+  function refreshDesignActiveImage(design, preservePhysicalScale = true) {
+    const oldNatW = design.natW || design.origW;
+    const oldWIn = design.wIn;
+
+    const baseSource = (design.bgRemoved && design.bgRemovedCanvas) ? design.bgRemovedCanvas : design.origImg;
+    const analysis = analyzeSourceImage(baseSource);
+    design.hasTransparency = analysis.hasTransparency;
+    design.trimRect = analysis.trimRect;
+    design.trimmedPct = analysis.trimmedPct;
+
+    if (design.trimEnabled && design.hasTransparency && design.trimmedPct > 0) {
+      design.img = cropTransparentCanvas(baseSource, design.trimRect);
+    } else {
+      design.img = baseSource;
+    }
+
+    design.natW = design.img.naturalWidth || design.img.width;
+    design.natH = design.img.naturalHeight || design.img.height;
+    design.thumbUrl = makeThumbDataUrl(design.img);
+    design.hitMask = buildHitMask(design.img);
+    design.splitCount = design.hasTransparency ? detectGraphicClusters(design.img).length : 0;
+
+    if (preservePhysicalScale && oldNatW > 0 && oldWIn > 0) {
+      // Keep the same effective DPI so trimming empty borders shrinks the box, NOT stretches the art!
+      const effDpi = oldNatW / oldWIn;
+      design.wIn = Number(Math.max(0.2, design.natW / effDpi).toFixed(2));
+      design.hIn = Number(Math.max(0.2, design.natH / effDpi).toFixed(2));
+    }
+  }
+
+  function splitDesignIntoSeparateGraphics(design) {
+    const clusters = detectGraphicClusters(design.img);
+    if (clusters.length <= 1) {
+      showToast('Only 1 graphic detected in this image.');
+      return;
+    }
+
+    const baseName = design.name.replace(/\.[^.]+$/, '');
+    const effDpi = design.natW / Math.max(0.1, design.wIn);
+    let created = 0;
+
+    for (let i = 0; i < clusters.length; i++) {
+      const cropped = cropTransparentCanvas(design.img, clusters[i]);
+      const analysis = analyzeSourceImage(cropped);
+      const tight = (analysis.trimmedPct > 0) ? cropTransparentCanvas(cropped, analysis.trimRect) : cropped;
+      const nw = tight.width;
+      const nh = tight.height;
+      const newDesign = {
+        id: nextUid('dsn'),
+        name: `${baseName}_part${i + 1}.png`,
+        origImg: tight,
+        origUrl: null,
+        origW: nw,
+        origH: nh,
+        hasTransparency: true,
+        trimRect: { x: 0, y: 0, w: nw, h: nh },
+        trimmedPct: 0,
+        trimEnabled: true,
+        bgRemovedCanvas: null,
+        bgRemoved: false,
+        img: tight,
+        thumbUrl: makeThumbDataUrl(tight),
+        natW: nw,
+        natH: nh,
+        wIn: Number(Math.max(0.3, nw / effDpi).toFixed(2)),
+        hIn: Number(Math.max(0.3, nh / effDpi).toFixed(2)),
+        lockAspect: true,
+        qty: design.qty || 1,
+        allowRotate: true,
+        isFiller: true,
+        hitMask: buildHitMask(tight),
+        splitCount: 1
+      };
+      state.designs.push(newDesign);
+      created++;
+    }
+
+    // Set original composite sheet qty to 0 so Auto-Pack packs the extracted pieces
+    design.qty = 0;
+    design.isFiller = false;
+    state.dirtySincePack = true;
+    updateAllUI();
+    showToast(`Extracted ${created} transparent graphics from "${design.name}"!`);
+  }
+
+  function exportSingleDesignPng(design) {
+    const sw = design.natW;
+    const sh = design.natH;
+    const c = document.createElement('canvas');
+    c.width = sw;
+    c.height = sh;
+    const ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, sw, sh);
+    ctx.drawImage(design.img, 0, 0, sw, sh);
+    c.toBlob(async (blob) => {
+      if (!blob) return;
+      const withDpi = await inject300DpiMetadata(blob);
+      const baseName = design.name.replace(/\.[^.]+$/, '');
+      downloadBlob(withDpi, `${baseName}-transparent.png`);
+      showToast(`Extracted "${baseName}-transparent.png"`);
+    }, 'image/png');
+  }
+
+  /* ============================================================================
+   * 5. PACKING ENGINES: TRUE-SHAPE BITSET NESTER + MAXRECTS BOX PACKER
+   * ========================================================================== */
+
+  // ── 5A. TRUE-SHAPE ALPHA-MASK BITSET PACKER ──
+  function buildItemGridMask(sourceImg, baseW, baseH, angleDeg, cellPx, gapPx) {
+    const aabb = rotatedAABB(baseW, baseH, angleDeg);
+    const maskW = Math.max(1, Math.ceil(aabb.w / cellPx));
+    const maskH = Math.max(1, Math.ceil(aabb.h / cellPx));
+
+    // 2x supersampled rasterization so thin strokes/text are never missed
+    const ss = 2;
+    const cw = Math.max(2, maskW * ss);
+    const ch = Math.max(2, maskH * ss);
+    const c = document.createElement('canvas');
+    c.width = cw;
+    c.height = ch;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.clearRect(0, 0, cw, ch);
+
+    const scale = ss / cellPx;
+    ctx.save();
+    ctx.translate((aabb.w * scale) / 2, (aabb.h * scale) / 2);
+    if (angleDeg) ctx.rotate((angleDeg * Math.PI) / 180);
+    ctx.drawImage(
+      sourceImg,
+      (-baseW * scale) / 2,
+      (-baseH * scale) / 2,
+      baseW * scale,
+      baseH * scale
+    );
+    ctx.restore();
+
+    const rgba = ctx.getImageData(0, 0, cw, ch).data;
+    const solid = new Uint8Array(maskW * maskH);
+    let solidCount = 0;
+
+    for (let gy = 0; gy < maskH; gy++) {
+      for (let gx = 0; gx < maskW; gx++) {
+        let hit = false;
+        const y0 = gy * ss;
+        const x0 = gx * ss;
+        for (let dy = 0; dy < ss && !hit; dy++) {
+          const rowOff = (y0 + dy) * cw * 4;
+          for (let dx = 0; dx < ss; dx++) {
+            if (rgba[rowOff + (x0 + dx) * 4 + 3] > ALPHA_THRESHOLD) {
+              hit = true;
+              break;
+            }
+          }
+        }
+        if (hit) {
+          solid[gy * maskW + gx] = 1;
+          solidCount++;
+        }
+      }
+    }
+
+    // Fallback: if completely empty image, mark center cell
+    if (solidCount === 0) {
+      solid[0] = 1;
+      solidCount = 1;
+    }
+
+    // Build 32 pre-shifted bitset variants for zero-shift collision testing
+    const wordsPerRow = Math.ceil(maskW / 32) + 1;
+    const shifted = new Array(32);
+    const rowDensities = new Int32Array(maskH);
+
+    for (let y = 0; y < maskH; y++) {
+      let cnt = 0;
+      const off = y * maskW;
+      for (let x = 0; x < maskW; x++) if (solid[off + x]) cnt++;
+      rowDensities[y] = cnt;
+    }
+
+    // Sort non-empty rows by density descending so collisions fail on row 0
+    const checkRows = [];
+    for (let y = 0; y < maskH; y++) {
+      if (rowDensities[y] > 0) checkRows.push(y);
+    }
+    checkRows.sort((a, b) => rowDensities[b] - rowDensities[a]);
+
+    for (let shift = 0; shift < 32; shift++) {
+      const bits = new Uint32Array(maskH * wordsPerRow);
+      for (let y = 0; y < maskH; y++) {
+        const srcOff = y * maskW;
+        const dstOff = y * wordsPerRow;
+        for (let x = 0; x < maskW; x++) {
+          if (!solid[srcOff + x]) continue;
+          const bitPos = x + shift;
+          bits[dstOff + (bitPos >>> 5)] |= (1 << (bitPos & 31)) >>> 0;
+        }
+      }
+      shifted[shift] = bits;
+    }
+
+    // Precompute circular dilated stamp offsets for stamping onto sheet occupancy grid
+    const dilR = gapPx > 0 ? Math.max(1, Math.ceil(gapPx / cellPx)) : 0;
+    const dilW = maskW + dilR * 2;
+    const dilH = maskH + dilR * 2;
+    const dil = new Uint8Array(dilW * dilH);
+
+    if (dilR === 0) {
+      dil.set(solid);
+    } else {
+      // Precompute disk offsets
+      const disk = [];
+      const rSq = dilR * dilR + 0.25;
+      for (let dy = -dilR; dy <= dilR; dy++) {
+        for (let dx = -dilR; dx <= dilR; dx++) {
+          if (dx * dx + dy * dy <= rSq) disk.push([dx, dy]);
+        }
+      }
+      for (let y = 0; y < maskH; y++) {
+        const rowOff = y * maskW;
+        for (let x = 0; x < maskW; x++) {
+          if (!solid[rowOff + x]) continue;
+          for (let k = 0; k < disk.length; k++) {
+            const nx = x + dilR + disk[k][0];
+            const ny = y + dilR + disk[k][1];
+            dil[ny * dilW + nx] = 1;
+          }
+        }
+      }
+    }
+
+    // Compact list of horizontal spans in dilated mask for super-fast stamping
+    const dilSpans = [];
+    for (let y = 0; y < dilH; y++) {
+      const off = y * dilW;
+      let x = 0;
+      while (x < dilW) {
+        while (x < dilW && !dil[off + x]) x++;
+        if (x >= dilW) break;
+        const x0 = x;
+        while (x < dilW && dil[off + x]) x++;
+        dilSpans.push(y - dilR, x0 - dilR, x - 1 - dilR);
+      }
+    }
+
+    return {
+      bbW: aabb.w,
+      bbH: aabb.h,
+      baseW,
+      baseH,
+      angle: normalizeAngle(angleDeg),
+      maskW,
+      maskH,
+      wordsPerRow,
+      shifted,
+      checkRows,
+      dilSpans,
+      solidCount
+    };
+  }
+
+  class AlphaOccupancySheet {
+    constructor(usableW, usableH, cellPx, gapPx) {
+      this.usableW = usableW;
+      this.usableH = usableH;
+      this.cellPx = cellPx;
+      this.gapPx = gapPx;
+      this.gridW = Math.max(1, Math.ceil(usableW / cellPx));
+      this.gridH = Math.max(1, Math.ceil(usableH / cellPx));
+      this.wordsPerRow = Math.ceil(this.gridW / 32) + 2;
+      this.bits = new Uint32Array(this.gridH * this.wordsPerRow);
+      this.maxOccupiedY = 0;
+    }
+
+    canPlace(mask, gx, gy) {
+      const wpr = this.wordsPerRow;
+      const mWpr = mask.wordsPerRow;
+      const shift = gx & 31;
+      const wordOff = gx >>> 5;
+      const mBits = mask.shifted[shift];
+      const sBits = this.bits;
+      const checkRows = mask.checkRows;
+
+      for (let i = 0; i < checkRows.length; i++) {
+        const ry = checkRows[i];
+        const sRow = (gy + ry) * wpr + wordOff;
+        const mRow = ry * mWpr;
+        for (let w = 0; w < mWpr; w++) {
+          if ((sBits[sRow + w] & mBits[mRow + w]) !== 0) return false;
+        }
+      }
+      return true;
+    }
+
+    stamp(mask, gx, gy) {
+      const spans = mask.dilSpans;
+      const gW = this.gridW;
+      const gH = this.gridH;
+      const wpr = this.wordsPerRow;
+      const bits = this.bits;
+
+      for (let i = 0; i < spans.length; i += 3) {
+        const sy = gy + spans[i];
+        if (sy < 0 || sy >= gH) continue;
+        const sx0 = Math.max(0, gx + spans[i + 1]);
+        const sx1 = Math.min(gW - 1, gx + spans[i + 2]);
+        if (sx0 > sx1) continue;
+        const rowOff = sy * wpr;
+        const w0 = sx0 >>> 5;
+        const w1 = sx1 >>> 5;
+        if (w0 === w1) {
+          const b0 = sx0 & 31;
+          const b1 = sx1 & 31;
+          const m = (b1 === 31 ? 0xffffffff : ((1 << (b1 + 1)) - 1)) & (~((1 << b0) - 1));
+          bits[rowOff + w0] = (bits[rowOff + w0] | m) >>> 0;
+        } else {
+          const b0 = sx0 & 31;
+          const b1 = sx1 & 31;
+          bits[rowOff + w0] = (bits[rowOff + w0] | (~((1 << b0) - 1))) >>> 0;
+          for (let w = w0 + 1; w < w1; w++) bits[rowOff + w] = 0xffffffff;
+          const endM = b1 === 31 ? 0xffffffff : ((1 << (b1 + 1)) - 1);
+          bits[rowOff + w1] = (bits[rowOff + w1] | endM) >>> 0;
+        }
+      }
+
+      if (gy + mask.maskH > this.maxOccupiedY) {
+        this.maxOccupiedY = Math.min(gH, gy + mask.maskH);
+      }
+    }
+
+    // Find best placement for a list of rotated masks (minimizing roll height, then top-left pocket tuck)
+    findBest(masks) {
+      let best = null;
+      let bestScore = Infinity;
+      const curMaxY = this.maxOccupiedY;
+
+      for (let mIdx = 0; mIdx < masks.length; mIdx++) {
+        const mask = masks[mIdx];
+        const maxGx = Math.floor((this.usableW - mask.bbW) / this.cellPx);
+        const maxGy = Math.floor((this.usableH - mask.bbH) / this.cellPx);
+        if (maxGx < 0 || maxGy < 0) continue;
+
+        let foundInThisOrient = false;
+        for (let gy = 0; gy <= maxGy; gy++) {
+          const newBottom = Math.max(curMaxY, gy + mask.maskH);
+          // Branch-and-bound: cannot beat current best newBottom!
+          const minPossibleScore = newBottom * 100000 + gy * 100;
+          if (minPossibleScore >= bestScore) break;
+
+          for (let gx = 0; gx <= maxGx; gx++) {
+            if (!this.canPlace(mask, gx, gy)) continue;
+
+            // Prefer hugging left/right walls or existing ink to leave cleaner open space
+            const edgeBonus = (gx === 0 || gx === maxGx) ? -12 : 0;
+            // Slight tie-breaker favoring 0°/90° over 180°/270°/45° when tied
+            const orientPenalty = mIdx * 2;
+            const score = newBottom * 100000 + gy * 100 + gx + edgeBonus + orientPenalty;
+
+            if (score < bestScore) {
+              bestScore = score;
+              best = { mask, gx, gy };
+            }
+            foundInThisOrient = true;
+            // Check right-edge mirror candidate in same row too (great for symmetric left/right columns!)
+            if (gx < maxGx && this.canPlace(mask, maxGx, gy)) {
+              const rScore = newBottom * 100000 + gy * 100 + maxGx - 12 + orientPenalty;
+              if (rScore < bestScore) {
+                bestScore = rScore;
+                best = { mask, gx: maxGx, gy };
+              }
+            }
+            break; // Found leftmost fit on this row
+          }
+
+          if (foundInThisOrient && gy + mask.maskH >= curMaxY) {
+            // Past existing bottom: first fitting row is strictly optimal for this orientation
+            break;
+          }
+        }
+      }
+
+      return best;
+    }
+  }
+
+  // ── 5B. MAXRECTS 2D BIN-PACKING ENGINE (STRAIGHT-CUT BOX MODE) ──
   class MaxRectsBin {
     constructor(width, height) {
       this.width = width;
@@ -1156,25 +2233,21 @@
       for (let i = 0; i < this.freeRects.length; i++) {
         const fr = this.freeRects[i];
         if (w <= fr.w && h <= fr.h) {
-          const leftoverH = Math.abs(fr.w - w);
-          const leftoverV = Math.abs(fr.h - h);
-          const shortSide = Math.min(leftoverH, leftoverV);
-          const longSide = Math.max(leftoverH, leftoverV);
-          if (shortSide < bestScore1 || (shortSide === bestScore1 && longSide < bestScore2)) {
-            bestScore1 = shortSide;
-            bestScore2 = longSide;
-            bestNode = { x: fr.x, y: fr.y, w, h, rotated: false };
+          const score1 = fr.y + h; // bottom-left gravity for roll efficiency
+          const score2 = Math.min(fr.w - w, fr.h - h);
+          if (score1 < bestScore1 || (score1 === bestScore1 && score2 < bestScore2)) {
+            bestScore1 = score1;
+            bestScore2 = score2;
+            bestNode = { x: fr.x, y: fr.y, w, h, angle: 0 };
           }
         }
         if (allowRotate && w !== h && h <= fr.w && w <= fr.h) {
-          const leftoverH = Math.abs(fr.w - h);
-          const leftoverV = Math.abs(fr.h - w);
-          const shortSide = Math.min(leftoverH, leftoverV);
-          const longSide = Math.max(leftoverH, leftoverV);
-          if (shortSide < bestScore1 || (shortSide === bestScore1 && longSide < bestScore2)) {
-            bestScore1 = shortSide;
-            bestScore2 = longSide;
-            bestNode = { x: fr.x, y: fr.y, w: h, h: w, rotated: true };
+          const score1 = fr.y + w;
+          const score2 = Math.min(fr.w - h, fr.h - w);
+          if (score1 < bestScore1 || (score1 === bestScore1 && score2 < bestScore2)) {
+            bestScore1 = score1;
+            bestScore2 = score2;
+            bestNode = { x: fr.x, y: fr.y, w: h, h: w, angle: 90 };
           }
         }
       }
@@ -1210,42 +2283,20 @@
       ) {
         return false;
       }
-
       if (usedNode.x < freeNode.x + freeNode.w && usedNode.x + usedNode.w > freeNode.x) {
         if (usedNode.y > freeNode.y && usedNode.y < freeNode.y + freeNode.h) {
-          this.freeRects.push({
-            x: freeNode.x,
-            y: freeNode.y,
-            w: freeNode.w,
-            h: usedNode.y - freeNode.y
-          });
+          this.freeRects.push({ x: freeNode.x, y: freeNode.y, w: freeNode.w, h: usedNode.y - freeNode.y });
         }
         if (usedNode.y + usedNode.h < freeNode.y + freeNode.h) {
-          this.freeRects.push({
-            x: freeNode.x,
-            y: usedNode.y + usedNode.h,
-            w: freeNode.w,
-            h: freeNode.y + freeNode.h - (usedNode.y + usedNode.h)
-          });
+          this.freeRects.push({ x: freeNode.x, y: usedNode.y + usedNode.h, w: freeNode.w, h: freeNode.y + freeNode.h - (usedNode.y + usedNode.h) });
         }
       }
-
       if (usedNode.y < freeNode.y + freeNode.h && usedNode.y + usedNode.h > freeNode.y) {
         if (usedNode.x > freeNode.x && usedNode.x < freeNode.x + freeNode.w) {
-          this.freeRects.push({
-            x: freeNode.x,
-            y: freeNode.y,
-            w: usedNode.x - freeNode.x,
-            h: freeNode.h
-          });
+          this.freeRects.push({ x: freeNode.x, y: freeNode.y, w: usedNode.x - freeNode.x, h: freeNode.h });
         }
         if (usedNode.x + usedNode.w < freeNode.x + freeNode.w) {
-          this.freeRects.push({
-            x: usedNode.x + usedNode.w,
-            y: freeNode.y,
-            w: freeNode.x + freeNode.w - (usedNode.x + usedNode.w),
-            h: freeNode.h
-          });
+          this.freeRects.push({ x: usedNode.x + usedNode.w, y: freeNode.y, w: freeNode.x + freeNode.w - (usedNode.x + usedNode.w), h: freeNode.h });
         }
       }
       return true;
@@ -1270,9 +2321,61 @@
     }
   }
 
-  function autoPackAll() {
+  // ── 5C. PACKING ORCHESTRATION (TRUE-SHAPE & BOX, LOCKED ITEMS, FILL & REPEAT) ──
+  function getAnglesForDesign(design) {
+    if (!design.allowRotate) return [0];
+    if (state.packMode === 'box') return [0, 90];
+    if (state.allowDiagonal) return [0, 90, 180, 270, 45, 135, 225, 315];
+    return [0, 90, 180, 270];
+  }
+
+  function computeCellPx(usableW, usableH) {
+    return Math.max(8, Math.ceil(Math.max(usableW, usableH) / 340));
+  }
+
+  function makeMaskCache(cellPx, gapPx) {
+    const cache = new Map();
+    return function getMasks(design, baseW, baseH, angles) {
+      const key = `${design.id}_${baseW}x${baseH}_${angles.join(',')}`;
+      if (!cache.has(key)) {
+        const list = angles.map(ang => buildItemGridMask(design.img, baseW, baseH, ang, cellPx, gapPx));
+        cache.set(key, list);
+      }
+      return cache.get(key);
+    };
+  }
+
+  function createPlacedItem(designId, x, y, baseW, baseH, angle, locked = false) {
+    const aabb = rotatedAABB(baseW, baseH, angle);
+    return {
+      uid: nextUid('item'),
+      designId,
+      x: Math.round(x),
+      y: Math.round(y),
+      baseW: Math.round(baseW),
+      baseH: Math.round(baseH),
+      w: aabb.w,
+      h: aabb.h,
+      angle: normalizeAngle(angle),
+      locked
+    };
+  }
+
+  function stampExistingItemsOnAlphaSheet(sheetGrid, items, spec, designMap) {
+    for (const it of items) {
+      const d = designMap.get(it.designId);
+      if (!d || !d.img) continue;
+      const mask = buildItemGridMask(d.img, it.baseW, it.baseH, it.angle, sheetGrid.cellPx, spec.gapPx);
+      const gx = Math.max(0, Math.round((it.x - spec.marginPx) / sheetGrid.cellPx));
+      const gy = Math.max(0, Math.round((it.y - spec.marginPx) / sheetGrid.cellPx));
+      sheetGrid.stamp(mask, gx, gy);
+    }
+  }
+
+  function autoPackAll(options = {}) {
+    const { silent = false, recordUndo = true } = options;
     if (state.designs.length === 0) {
-      showToast('Upload at least one design first.');
+      if (!silent) showToast('Upload at least one design first.');
       return;
     }
 
@@ -1284,15 +2387,26 @@
       return;
     }
 
+    const designMap = new Map(state.designs.map(d => [d.id, d]));
+
+    // Preserve pinned/locked items on Sheet 1 (and subtract their count from jobs)
+    const lockedItems = (state.sheets[0] || []).filter(it => it.locked && designMap.has(it.designId));
+    const lockedCounts = new Map();
+    for (const it of lockedItems) {
+      lockedCounts.set(it.designId, (lockedCounts.get(it.designId) || 0) + 1);
+    }
+
     const jobs = [];
     const oversized = [];
 
     for (const d of state.designs) {
       const qty = Math.max(0, Math.floor(d.qty || 0));
-      if (qty === 0) continue;
+      const alreadyLocked = lockedCounts.get(d.id) || 0;
+      const remainingQty = Math.max(0, qty - alreadyLocked);
+      if (remainingQty === 0) continue;
+
       const wPx = Math.max(1, Math.round(d.wIn * DPI));
       const hPx = Math.max(1, Math.round(d.hIn * DPI));
-
       const fitsNormal = wPx <= usableW && hPx <= usableH;
       const fitsRot = d.allowRotate && hPx <= usableW && wPx <= usableH;
       if (!fitsNormal && !fitsRot) {
@@ -1300,159 +2414,556 @@
         continue;
       }
 
-      for (let i = 0; i < qty; i++) {
+      for (let i = 0; i < remainingQty; i++) {
         jobs.push({
+          design: d,
           designId: d.id,
           wPx,
           hPx,
+          area: wPx * hPx * (d.hitMask?.fillRatio || 0.7),
           allowRotate: d.allowRotate
         });
       }
     }
 
-    state.lastRequestedTotal = jobs.length + oversized.length;
-
-    if (jobs.length === 0) {
+    if (jobs.length === 0 && lockedItems.length === 0) {
       if (oversized.length > 0) {
         showToast(`Skipped oversized design(s): ${oversized.join(', ')}`);
-      } else {
+      } else if (!silent) {
         showToast('Set copy quantity >= 1 on at least one design.');
       }
       return;
     }
 
+    if (recordUndo) pushUndo();
+
+    // Sort large items first so big concave graphics create pockets for smaller ones to tuck into
     jobs.sort((a, b) => {
       const maxA = Math.max(a.wPx, a.hPx);
       const maxB = Math.max(b.wPx, b.hPx);
-      if (maxB !== maxA) return maxB - maxA;
-      return b.wPx * b.hPx - a.wPx * a.hPx;
+      if (Math.abs(maxB - maxA) > 40) return maxB - maxA;
+      return b.area - a.area;
     });
 
-    const binW = usableW + spec.gapPx;
-    const binH = usableH + spec.gapPx;
-    const bins = [new MaxRectsBin(binW, binH)];
-    const packedSheets = [[]];
     const MAX_SHEETS = 50;
+    const packedSheets = [lockedItems.map(it => ({ ...it }))];
 
-    for (const job of jobs) {
-      const reqW = job.wPx + spec.gapPx;
-      const reqH = job.hPx + spec.gapPx;
-      let placed = null;
-      let targetIdx = -1;
-
-      for (let b = 0; b < bins.length; b++) {
-        const res = bins[b].insert(reqW, reqH, job.allowRotate);
-        if (res) {
-          placed = res;
-          targetIdx = b;
-          break;
-        }
+    if (state.packMode === 'true-shape') {
+      const cellPx = computeCellPx(usableW, usableH);
+      const getMasks = makeMaskCache(cellPx, spec.gapPx);
+      const grids = [new AlphaOccupancySheet(usableW, usableH, cellPx, spec.gapPx)];
+      if (lockedItems.length > 0) {
+        stampExistingItemsOnAlphaSheet(grids[0], lockedItems, spec, designMap);
       }
 
-      if (!placed && bins.length < MAX_SHEETS) {
-        const newBin = new MaxRectsBin(binW, binH);
-        const res = newBin.insert(reqW, reqH, job.allowRotate);
-        if (res) {
-          bins.push(newBin);
-          packedSheets.push([]);
-          placed = res;
-          targetIdx = bins.length - 1;
+      for (const job of jobs) {
+        const angles = getAnglesForDesign(job.design);
+        const masks = getMasks(job.design, job.wPx, job.hPx, angles);
+        let placed = null;
+        let targetIdx = -1;
+
+        for (let b = 0; b < grids.length; b++) {
+          const hit = grids[b].findBest(masks);
+          if (hit) {
+            placed = hit;
+            targetIdx = b;
+            break;
+          }
+        }
+
+        if (!placed && grids.length < MAX_SHEETS) {
+          const nextGrid = new AlphaOccupancySheet(usableW, usableH, cellPx, spec.gapPx);
+          const hit = nextGrid.findBest(masks);
+          if (hit) {
+            grids.push(nextGrid);
+            packedSheets.push([]);
+            placed = hit;
+            targetIdx = grids.length - 1;
+          }
+        }
+
+        if (placed) {
+          grids[targetIdx].stamp(placed.mask, placed.gx, placed.gy);
+          const px = Math.min(spec.pxW - spec.marginPx - placed.mask.bbW, spec.marginPx + placed.gx * cellPx);
+          const py = Math.min(spec.pxH - spec.marginPx - placed.mask.bbH, spec.marginPx + placed.gy * cellPx);
+          packedSheets[targetIdx].push(
+            createPlacedItem(job.designId, px, py, job.wPx, job.hPx, placed.mask.angle, false)
+          );
         }
       }
+    } else {
+      // Box Mode (MaxRects)
+      const binW = usableW + spec.gapPx;
+      const binH = usableH + spec.gapPx;
+      const bins = [new MaxRectsBin(binW, binH)];
+      for (const it of lockedItems) {
+        const rx = Math.max(0, it.x - spec.marginPx);
+        const ry = Math.max(0, it.y - spec.marginPx);
+        bins[0].placeRect({ x: rx, y: ry, w: Math.min(binW - rx, it.w + spec.gapPx), h: Math.min(binH - ry, it.h + spec.gapPx) });
+      }
 
-      if (placed) {
-        packedSheets[targetIdx].push({
-          uid: nextUid('item'),
-          designId: job.designId,
-          x: spec.marginPx + placed.x,
-          y: spec.marginPx + placed.y,
-          w: placed.w - spec.gapPx,
-          h: placed.h - spec.gapPx,
-          rotated: placed.rotated
-        });
+      for (const job of jobs) {
+        const reqW = job.wPx + spec.gapPx;
+        const reqH = job.hPx + spec.gapPx;
+        let placed = null;
+        let targetIdx = -1;
+
+        for (let b = 0; b < bins.length; b++) {
+          const res = bins[b].insert(reqW, reqH, job.allowRotate);
+          if (res) {
+            placed = res;
+            targetIdx = b;
+            break;
+          }
+        }
+
+        if (!placed && bins.length < MAX_SHEETS) {
+          const newBin = new MaxRectsBin(binW, binH);
+          const res = newBin.insert(reqW, reqH, job.allowRotate);
+          if (res) {
+            bins.push(newBin);
+            packedSheets.push([]);
+            placed = res;
+            targetIdx = bins.length - 1;
+          }
+        }
+
+        if (placed) {
+          packedSheets[targetIdx].push(
+            createPlacedItem(job.designId, spec.marginPx + placed.x, spec.marginPx + placed.y, job.wPx, job.hPx, placed.angle, false)
+          );
+        }
       }
     }
 
     state.sheets = packedSheets;
     state.currentSheetIdx = 0;
     state.selectedItemUid = null;
+    state.dirtySincePack = false;
+    recomputeCollisions();
     updateAllUI();
     fitSheetToViewport();
 
-    const totalPlaced = packedSheets.reduce((s, sh) => s + sh.length, 0);
-    if (oversized.length > 0) {
-      showToast(`Packed ${totalPlaced} pcs across ${packedSheets.length} sheet(s). Oversized skipped: ${oversized.join(', ')}`);
-    } else if (packedSheets.length > 1) {
-      showToast(`Packed ${totalPlaced} pcs across ${packedSheets.length} sheets (overflow handled).`);
-    } else {
-      showToast(`Packed ${totalPlaced} pcs onto 1 sheet.`);
+    if (!silent) {
+      const totalPlaced = packedSheets.reduce((s, sh) => s + sh.length, 0);
+      const modeTag = state.packMode === 'true-shape' ? 'True-Shape nested' : 'Box packed';
+      if (oversized.length > 0) {
+        showToast(`${modeTag} ${totalPlaced} pcs. Oversized skipped: ${oversized.join(', ')}`);
+      } else if (packedSheets.length > 1) {
+        showToast(`${modeTag} ${totalPlaced} pcs across ${packedSheets.length} sheets.`);
+      } else {
+        showToast(`${modeTag} ${totalPlaced} pcs onto 1 sheet.`);
+      }
     }
   }
 
-  function fillRemainingSpace() {
-    let targetDesign = state.designs.find(d => d.id === state.selectedDesignId);
-    if (!targetDesign && state.selectedItemUid) {
-      const currentItems = state.sheets[state.currentSheetIdx] || [];
-      const selItem = currentItems.find(it => it.uid === state.selectedItemUid);
-      if (selItem) targetDesign = state.designs.find(d => d.id === selItem.designId);
+  // Tuck copies of candidate designs into every leftover pocket on current sheet
+  function fillGapsWithDesigns(candidateDesigns, label) {
+    if (!candidateDesigns || candidateDesigns.length === 0) {
+      showToast('Upload at least one design to fill space.');
+      return 0;
     }
-    if (!targetDesign && state.designs.length > 0) {
-      targetDesign = state.designs[0];
+
+    const spec = getSheetSpec();
+    const usableW = spec.pxW - spec.marginPx * 2;
+    const usableH = spec.pxH - spec.marginPx * 2;
+    const curItems = state.sheets[state.currentSheetIdx] || [];
+    const designMap = new Map(state.designs.map(d => [d.id, d]));
+
+    // Sort candidates medium-to-small so larger gaps get filled before tiny corners
+    const ordered = [...candidateDesigns].sort((a, b) => (b.wIn * b.hIn) - (a.wIn * a.hIn));
+    let added = 0;
+    const MAX_FILL = 300;
+
+    pushUndo();
+
+    if (state.packMode === 'true-shape') {
+      const cellPx = computeCellPx(usableW, usableH);
+      const getMasks = makeMaskCache(cellPx, spec.gapPx);
+      const grid = new AlphaOccupancySheet(usableW, usableH, cellPx, spec.gapPx);
+      stampExistingItemsOnAlphaSheet(grid, curItems, spec, designMap);
+
+      // Round-robin through candidate designs from largest to smallest until nothing fits
+      for (const d of ordered) {
+        const wPx = Math.max(1, Math.round(d.wIn * DPI));
+        const hPx = Math.max(1, Math.round(d.hIn * DPI));
+        const masks = getMasks(d, wPx, hPx, getAnglesForDesign(d));
+
+        while (added < MAX_FILL) {
+          const hit = grid.findBest(masks);
+          if (!hit) break;
+          grid.stamp(hit.mask, hit.gx, hit.gy);
+          const px = Math.min(spec.pxW - spec.marginPx - hit.mask.bbW, spec.marginPx + hit.gx * cellPx);
+          const py = Math.min(spec.pxH - spec.marginPx - hit.mask.bbH, spec.marginPx + hit.gy * cellPx);
+          curItems.push(createPlacedItem(d.id, px, py, wPx, hPx, hit.mask.angle, false));
+          added++;
+        }
+      }
+    } else {
+      const binW = usableW + spec.gapPx;
+      const binH = usableH + spec.gapPx;
+      const bin = new MaxRectsBin(binW, binH);
+      for (const it of curItems) {
+        const rx = Math.max(0, it.x - spec.marginPx);
+        const ry = Math.max(0, it.y - spec.marginPx);
+        bin.placeRect({ x: rx, y: ry, w: Math.min(binW - rx, it.w + spec.gapPx), h: Math.min(binH - ry, it.h + spec.gapPx) });
+      }
+      for (const d of ordered) {
+        const wPx = Math.max(1, Math.round(d.wIn * DPI));
+        const hPx = Math.max(1, Math.round(d.hIn * DPI));
+        const reqW = wPx + spec.gapPx;
+        const reqH = hPx + spec.gapPx;
+        while (added < MAX_FILL) {
+          const res = bin.insert(reqW, reqH, d.allowRotate);
+          if (!res) break;
+          curItems.push(createPlacedItem(d.id, spec.marginPx + res.x, spec.marginPx + res.y, wPx, hPx, res.angle, false));
+          added++;
+        }
+      }
     }
-    if (!targetDesign) {
-      showToast('Upload and select a design to fill remaining space.');
+
+    if (added === 0) {
+      history.undo.pop();
+      updateUndoButtons();
+      showToast(`No remaining pocket fits ${label} on Sheet ${state.currentSheetIdx + 1}.`);
+    } else {
+      recomputeCollisions();
+      updateAllUI();
+      showToast(`Tucked ${added} extra piece(s) (${label}) into leftover space!`);
+    }
+    return added;
+  }
+
+  // Repeat entire design set proportionally until the current sheet is maximized, then tuck fillers!
+  function repeatWholeSetToFillSheet() {
+    const activeDesigns = state.designs.filter(d => (d.qty || 0) > 0);
+    if (activeDesigns.length === 0) {
+      showToast('Set qty >= 1 on at least one design first.');
       return;
     }
 
     const spec = getSheetSpec();
     const usableW = spec.pxW - spec.marginPx * 2;
     const usableH = spec.pxH - spec.marginPx * 2;
-    const bin = new MaxRectsBin(usableW + spec.gapPx, usableH + spec.gapPx);
+    const cellPx = computeCellPx(usableW, usableH);
+    const getMasks = makeMaskCache(cellPx, spec.gapPx);
 
-    const currentItems = state.sheets[state.currentSheetIdx] || [];
-    for (const it of currentItems) {
-      const rx = Math.max(0, it.x - spec.marginPx);
-      const ry = Math.max(0, it.y - spec.marginPx);
-      const rw = Math.min(bin.width - rx, it.w + spec.gapPx);
-      const rh = Math.min(bin.height - ry, it.h + spec.gapPx);
-      if (rw > 0 && rh > 0) {
-        bin.placeRect({ x: rx, y: ry, w: rw, h: rh });
+    // Build one cycle of jobs
+    const cycleJobs = [];
+    for (const d of activeDesigns) {
+      const wPx = Math.max(1, Math.round(d.wIn * DPI));
+      const hPx = Math.max(1, Math.round(d.hIn * DPI));
+      for (let i = 0; i < d.qty; i++) {
+        cycleJobs.push({ design: d, wPx, hPx, area: wPx * hPx * (d.hitMask?.fillRatio || 0.7) });
+      }
+    }
+    cycleJobs.sort((a, b) => Math.max(b.wPx, b.hPx) - Math.max(a.wPx, a.hPx) || b.area - a.area);
+
+    pushUndo();
+
+    const grid = new AlphaOccupancySheet(usableW, usableH, cellPx, spec.gapPx);
+    const placedItems = [];
+    let fullCycles = 0;
+    const MAX_CYCLES = 25;
+
+    for (let cyc = 0; cyc < MAX_CYCLES; cyc++) {
+      // Try packing a full cycle on a cloned grid so we only commit complete cycles
+      const trialBits = new Uint32Array(grid.bits);
+      const trialMaxY = grid.maxOccupiedY;
+      const trialPlaced = [];
+      let allFit = true;
+
+      for (const job of cycleJobs) {
+        const masks = getMasks(job.design, job.wPx, job.hPx, getAnglesForDesign(job.design));
+        const hit = grid.findBest(masks);
+        if (!hit) {
+          allFit = false;
+          break;
+        }
+        grid.stamp(hit.mask, hit.gx, hit.gy);
+        const px = Math.min(spec.pxW - spec.marginPx - hit.mask.bbW, spec.marginPx + hit.gx * cellPx);
+        const py = Math.min(spec.pxH - spec.marginPx - hit.mask.bbH, spec.marginPx + hit.gy * cellPx);
+        trialPlaced.push(createPlacedItem(job.design.id, px, py, job.wPx, job.hPx, hit.mask.angle, false));
+      }
+
+      if (allFit) {
+        placedItems.push(...trialPlaced);
+        fullCycles++;
+      } else {
+        // Restore grid to before the partial cycle
+        grid.bits.set(trialBits);
+        grid.maxOccupiedY = trialMaxY;
+        break;
       }
     }
 
-    const wPx = Math.max(1, Math.round(targetDesign.wIn * DPI));
-    const hPx = Math.max(1, Math.round(targetDesign.hIn * DPI));
-    const reqW = wPx + spec.gapPx;
-    const reqH = hPx + spec.gapPx;
-
-    let added = 0;
-    const MAX_FILL = 500;
-    while (added < MAX_FILL) {
-      const res = bin.insert(reqW, reqH, targetDesign.allowRotate);
-      if (!res) break;
-      currentItems.push({
-        uid: nextUid('item'),
-        designId: targetDesign.id,
-        x: spec.marginPx + res.x,
-        y: spec.marginPx + res.y,
-        w: res.w - spec.gapPx,
-        h: res.h - spec.gapPx,
-        rotated: res.rotated
-      });
-      added++;
+    // Now tuck filler designs into any leftover pockets!
+    const fillers = state.designs.filter(d => d.isFiller).sort((a, b) => (a.wIn * a.hIn) - (b.wIn * b.hIn));
+    let fillerCount = 0;
+    for (const d of fillers) {
+      const wPx = Math.max(1, Math.round(d.wIn * DPI));
+      const hPx = Math.max(1, Math.round(d.hIn * DPI));
+      const masks = getMasks(d, wPx, hPx, getAnglesForDesign(d));
+      while (fillerCount < 200) {
+        const hit = grid.findBest(masks);
+        if (!hit) break;
+        grid.stamp(hit.mask, hit.gx, hit.gy);
+        const px = Math.min(spec.pxW - spec.marginPx - hit.mask.bbW, spec.marginPx + hit.gx * cellPx);
+        const py = Math.min(spec.pxH - spec.marginPx - hit.mask.bbH, spec.marginPx + hit.gy * cellPx);
+        placedItems.push(createPlacedItem(d.id, px, py, wPx, hPx, hit.mask.angle, false));
+        fillerCount++;
+      }
     }
 
-    if (added === 0) {
-      showToast(`No leftover space fits "${targetDesign.name}" on Sheet ${state.currentSheetIdx + 1}.`);
+    if (placedItems.length === 0) {
+      history.undo.pop();
+      updateUndoButtons();
+      showToast('Designs are too large to fit on the current sheet.');
+      return;
+    }
+
+    state.sheets[state.currentSheetIdx] = placedItems;
+    state.selectedItemUid = null;
+    state.dirtySincePack = false;
+    recomputeCollisions();
+    updateAllUI();
+    fitSheetToViewport();
+    showToast(`Repeated set ${fullCycles}× + tucked ${fillerCount} filler(s) (${placedItems.length} total pcs)!`);
+  }
+
+  function placeSingleCopyOnSheet(design) {
+    const spec = getSheetSpec();
+    const usableW = spec.pxW - spec.marginPx * 2;
+    const usableH = spec.pxH - spec.marginPx * 2;
+    const curItems = state.sheets[state.currentSheetIdx] || [];
+    const designMap = new Map(state.designs.map(d => [d.id, d]));
+
+    const wPx = Math.max(1, Math.round(design.wIn * DPI));
+    const hPx = Math.max(1, Math.round(design.hIn * DPI));
+    const cellPx = computeCellPx(usableW, usableH);
+    const grid = new AlphaOccupancySheet(usableW, usableH, cellPx, spec.gapPx);
+    stampExistingItemsOnAlphaSheet(grid, curItems, spec, designMap);
+
+    const masks = getAnglesForDesign(design).map(ang => buildItemGridMask(design.img, wPx, hPx, ang, cellPx, spec.gapPx));
+    const hit = grid.findBest(masks);
+
+    pushUndo();
+    let newItem;
+    if (hit) {
+      const px = Math.min(spec.pxW - spec.marginPx - hit.mask.bbW, spec.marginPx + hit.gx * cellPx);
+      const py = Math.min(spec.pxH - spec.marginPx - hit.mask.bbH, spec.marginPx + hit.gy * cellPx);
+      newItem = createPlacedItem(design.id, px, py, wPx, hPx, hit.mask.angle, false);
     } else {
-      updateAllUI();
-      showToast(`Added ${added} extra copy(ies) of "${targetDesign.name}" into leftover space.`);
+      // Place centered if sheet is full so user can still resize/nudge
+      newItem = createPlacedItem(
+        design.id,
+        Math.max(0, Math.round((spec.pxW - wPx) / 2)),
+        Math.max(0, Math.round((spec.pxH - hPx) / 2)),
+        wPx, hPx, 0, false
+      );
     }
+    curItems.push(newItem);
+    state.selectedItemUid = newItem.uid;
+    recomputeCollisions();
+    updateAllUI();
+    showToast(hit ? `Placed "${design.name}" into open pocket.` : `Sheet full — placed "${design.name}" at center.`);
+  }
+
+  function trimSheetHeightToContent() {
+    const spec = getSheetSpec();
+    const curItems = state.sheets[state.currentSheetIdx] || [];
+    if (curItems.length === 0) {
+      showToast('Place designs on the sheet before trimming height.');
+      return;
+    }
+    let maxBottomPx = spec.marginPx;
+    for (const it of curItems) {
+      if (it.y + it.h > maxBottomPx) maxBottomPx = it.y + it.h;
+    }
+    const targetPxH = Math.min(spec.pxH, Math.max(300, Math.ceil(maxBottomPx + spec.marginPx)));
+    const newHIn = Number((targetPxH / DPI).toFixed(2));
+    const newWIn = Number((spec.pxW / DPI).toFixed(2));
+
+    state.presetKey = 'custom';
+    state.customW = newWIn;
+    state.customH = newHIn;
+    state.customUnit = 'in';
+    syncSheetInputs();
+    saveStorage();
+    updateAllUI();
+    fitSheetToViewport();
+    showToast(`Trimmed roll height to ${newHIn}" (${targetPxH} px @ 300 DPI).`);
   }
 
   /* ============================================================================
-   * 5. PREVIEW RENDERING (WITH CHECKERBOARD, GUIDES, MIRROR, ZOOM/PAN)
+   * 6. ALPHA-AWARE HIT TESTING, COLLISION CHECK & MAGNETIC SNAPPING
    * ========================================================================== */
+  function isPointOpaqueInItem(pt, item, design) {
+    if (!design || !design.hitMask) return true;
+    const cx = item.x + item.w / 2;
+    const cy = item.y + item.h / 2;
+    const dx = pt.x - cx;
+    const dy = pt.y - cy;
+    const rad = -(item.angle || 0) * Math.PI / 180;
+    const cos = Math.cos(rad);
+    const sin = Math.sin(rad);
+    const lx = dx * cos - dy * sin + item.baseW / 2;
+    const ly = dx * sin + dy * cos + item.baseH / 2;
+    if (lx < 0 || ly < 0 || lx >= item.baseW || ly >= item.baseH) return false;
+    const hm = design.hitMask;
+    const mx = Math.min(hm.w - 1, Math.max(0, Math.floor((lx / item.baseW) * hm.w)));
+    const my = Math.min(hm.h - 1, Math.max(0, Math.floor((ly / item.baseH) * hm.h)));
+    return hm.data[my * hm.w + mx] === 1;
+  }
+
+  function itemsAlphaOverlap(a, dA, b, dB) {
+    const ix0 = Math.max(a.x, b.x);
+    const iy0 = Math.max(a.y, b.y);
+    const ix1 = Math.min(a.x + a.w, b.x + b.w);
+    const iy1 = Math.min(a.y + a.h, b.y + b.h);
+    if (ix1 - ix0 < 4 || iy1 - iy0 < 4) return false;
+
+    const samples = 28;
+    const stepX = Math.max(2, (ix1 - ix0) / samples);
+    const stepY = Math.max(2, (iy1 - iy0) / samples);
+    for (let y = iy0 + stepY * 0.5; y < iy1; y += stepY) {
+      for (let x = ix0 + stepX * 0.5; x < ix1; x += stepX) {
+        const pt = { x, y };
+        if (isPointOpaqueInItem(pt, a, dA) && isPointOpaqueInItem(pt, b, dB)) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  function recomputeCollisions() {
+    const set = new Set();
+    const items = state.sheets[state.currentSheetIdx] || [];
+    const designMap = new Map(state.designs.map(d => [d.id, d]));
+
+    for (let i = 0; i < items.length; i++) {
+      const a = items[i];
+      const dA = designMap.get(a.designId);
+      if (!dA) continue;
+      for (let j = i + 1; j < items.length; j++) {
+        const b = items[j];
+        const dB = designMap.get(b.designId);
+        if (!dB) continue;
+        if (itemsAlphaOverlap(a, dA, b, dB)) {
+          set.add(a.uid);
+          set.add(b.uid);
+        }
+      }
+    }
+    state.collidingUids = set;
+  }
+
+  function computeSnappedPosition(dragItem, rawX, rawY, spec, bypassSnap) {
+    state.activeSnapLines = [];
+    let x = Math.max(0, Math.min(spec.pxW - dragItem.w, Math.round(rawX)));
+    let y = Math.max(0, Math.min(spec.pxH - dragItem.h, Math.round(rawY)));
+
+    if (!state.snapEnabled || bypassSnap) return { x, y };
+
+    const thresh = Math.max(12, Math.round(10 / Math.max(0.05, state.zoom)));
+    const items = state.sheets[state.currentSheetIdx] || [];
+    const gap = spec.gapPx;
+
+    let bestDx = thresh + 1;
+    let snapX = null;
+    let snapXLine = null;
+    let bestDy = thresh + 1;
+    let snapY = null;
+    let snapYLine = null;
+
+    const tryX = (targetX, linePos) => {
+      const d = Math.abs(x - targetX);
+      if (d < bestDx) {
+        bestDx = d;
+        snapX = targetX;
+        snapXLine = linePos;
+      }
+    };
+    const tryY = (targetY, linePos) => {
+      const d = Math.abs(y - targetY);
+      if (d < bestDy) {
+        bestDy = d;
+        snapY = targetY;
+        snapYLine = linePos;
+      }
+    };
+
+    // Sheet margin & center snaps
+    tryX(spec.marginPx, spec.marginPx);
+    tryX(spec.pxW - spec.marginPx - dragItem.w, spec.pxW - spec.marginPx);
+    tryX(Math.round((spec.pxW - dragItem.w) / 2), Math.round(spec.pxW / 2));
+
+    tryY(spec.marginPx, spec.marginPx);
+    tryY(spec.pxH - spec.marginPx - dragItem.h, spec.pxH - spec.marginPx);
+
+    // Neighbor item edges & cut-gap snaps
+    for (const other of items) {
+      if (other.uid === dragItem.uid) continue;
+      // Same-edge alignment
+      tryX(other.x, other.x);
+      tryX(other.x + other.w - dragItem.w, other.x + other.w);
+      // Cut-gap abutment left/right
+      tryX(other.x + other.w + gap, other.x + other.w + gap);
+      tryX(other.x - gap - dragItem.w, other.x - gap);
+
+      tryY(other.y, other.y);
+      tryY(other.y + other.h - dragItem.h, other.y + other.h);
+      // Cut-gap abutment top/bottom
+      tryY(other.y + other.h + gap, other.y + other.h + gap);
+      tryY(other.y - gap - dragItem.h, other.y - gap);
+    }
+
+    if (snapX !== null) {
+      x = Math.max(0, Math.min(spec.pxW - dragItem.w, Math.round(snapX)));
+      state.activeSnapLines.push({ axis: 'x', pos: snapXLine });
+    }
+    if (snapY !== null) {
+      y = Math.max(0, Math.min(spec.pxH - dragItem.h, Math.round(snapY)));
+      state.activeSnapLines.push({ axis: 'y', pos: snapYLine });
+    }
+
+    return { x, y };
+  }
+
+  /* ============================================================================
+   * 7. PREVIEW RENDERING (BACKDROPS, GUIDES, HANDLES, SNAP LINES, OVERLAPS)
+   * ========================================================================== */
+  function getSelectionHandles(item) {
+    // Handle size & rotation stem in sheet pixels, scaled so they look crisp at any zoom
+    const invZoom = 1 / Math.max(0.03, state.zoom);
+    const r = 7 * invZoom;
+    const stem = 26 * invZoom;
+    const cx = item.x + item.w / 2;
+    return {
+      r,
+      corners: [
+        { id: 'nw', x: item.x, y: item.y },
+        { id: 'ne', x: item.x + item.w, y: item.y },
+        { id: 'se', x: item.x + item.w, y: item.y + item.h },
+        { id: 'sw', x: item.x, y: item.y + item.h }
+      ],
+      rotate: { id: 'rotate', x: cx, y: item.y - stem, stemY: item.y }
+    };
+  }
+
+  function drawItemToContext(ctx, item, design) {
+    ctx.save();
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    const cx = item.x + item.w / 2;
+    const cy = item.y + item.h / 2;
+    ctx.translate(cx, cy);
+    if (item.angle) ctx.rotate((item.angle * Math.PI) / 180);
+    ctx.drawImage(design.img, -item.baseW / 2, -item.baseH / 2, item.baseW, item.baseH);
+    ctx.restore();
+  }
+
   function renderPreview() {
     const spec = getSheetSpec();
     const canvas = el.previewCanvas;
@@ -1474,14 +2985,26 @@
     ctx.save();
     ctx.clearRect(0, 0, cw, ch);
 
+    // Draw preview-only backdrop (Mid-checker default shows BOTH white & black artwork!)
     const tile = 16;
-    const isDark = state.theme === 'dark';
-    ctx.fillStyle = isDark ? '#1c212e' : '#f1f5f9';
-    ctx.fillRect(0, 0, cw, ch);
-    ctx.fillStyle = isDark ? '#232938' : '#e2e8f0';
-    for (let y = 0; y < ch; y += tile) {
-      for (let x = ((y / tile) % 2) * tile; x < cw; x += tile * 2) {
-        ctx.fillRect(x, y, tile, tile);
+    const bg = state.backdrop;
+    if (bg === 'dark-solid') {
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, cw, ch);
+    } else if (bg === 'light-solid') {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, cw, ch);
+    } else {
+      let c1 = '#64748b', c2 = '#7c8ba1'; // mid-checker
+      if (bg === 'dark-checker') { c1 = '#1c212e'; c2 = '#252c3d'; }
+      else if (bg === 'light-checker') { c1 = '#e2e8f0'; c2 = '#f8fafc'; }
+      ctx.fillStyle = c1;
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.fillStyle = c2;
+      for (let y = 0; y < ch; y += tile) {
+        for (let x = ((y / tile) % 2) * tile; x < cw; x += tile * 2) {
+          ctx.fillRect(x, y, tile, tile);
+        }
       }
     }
 
@@ -1492,11 +3015,14 @@
       ctx.scale(-1, 1);
     }
 
+    const invZoom = 1 / Math.max(0.03, state.zoom);
+
+    // Safe edge margin guide
     if (state.showGuides && spec.marginPx > 0) {
       ctx.save();
-      ctx.strokeStyle = 'rgba(59, 130, 246, 0.7)';
-      ctx.lineWidth = Math.max(2, 2 / previewScale);
-      ctx.setLineDash([Math.max(8, 10 / previewScale), Math.max(6, 8 / previewScale)]);
+      ctx.strokeStyle = 'rgba(59, 130, 246, 0.8)';
+      ctx.lineWidth = Math.max(2, 1.5 * invZoom);
+      ctx.setLineDash([8 * invZoom, 6 * invZoom]);
       ctx.strokeRect(
         spec.marginPx,
         spec.marginPx,
@@ -1508,6 +3034,7 @@
 
     const designMap = new Map(state.designs.map(d => [d.id, d]));
     const items = state.sheets[state.currentSheetIdx] || [];
+    let selectedItem = null;
 
     for (const item of items) {
       const design = designMap.get(item.designId);
@@ -1515,9 +3042,9 @@
 
       if (state.showGuides && spec.gapPx > 0) {
         ctx.save();
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
-        ctx.lineWidth = Math.max(1.5, 1.5 / previewScale);
-        ctx.setLineDash([Math.max(4, 6 / previewScale), Math.max(4, 6 / previewScale)]);
+        ctx.strokeStyle = 'rgba(226, 232, 240, 0.35)';
+        ctx.lineWidth = Math.max(1.2, 1 * invZoom);
+        ctx.setLineDash([4 * invZoom, 4 * invZoom]);
         ctx.strokeRect(
           item.x - spec.gapPx / 2,
           item.y - spec.gapPx / 2,
@@ -1527,25 +3054,81 @@
         ctx.restore();
       }
 
-      ctx.save();
-      if (item.rotated) {
-        ctx.translate(item.x + item.w / 2, item.y + item.h / 2);
-        ctx.rotate(Math.PI / 2);
-        ctx.drawImage(design.img, -item.h / 2, -item.w / 2, item.h, item.w);
-      } else {
-        ctx.drawImage(design.img, item.x, item.y, item.w, item.h);
-      }
-      ctx.restore();
+      drawItemToContext(ctx, item, design);
 
-      if (item.uid === state.selectedItemUid) {
+      // Highlight real alpha collisions in red
+      if (state.collidingUids.has(item.uid)) {
         ctx.save();
-        ctx.strokeStyle = '#3b82f6';
-        ctx.lineWidth = Math.max(3, 3 / (state.zoom || 0.1));
+        ctx.strokeStyle = '#ef4444';
+        ctx.lineWidth = Math.max(3, 2.5 * invZoom);
+        ctx.setLineDash([6 * invZoom, 4 * invZoom]);
         ctx.strokeRect(item.x, item.y, item.w, item.h);
-        ctx.fillStyle = 'rgba(59, 130, 246, 0.14)';
-        ctx.fillRect(item.x, item.y, item.w, item.h);
         ctx.restore();
       }
+
+      // Locked/pinned badge
+      if (item.locked) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.9)';
+        ctx.lineWidth = Math.max(2, 1.5 * invZoom);
+        ctx.strokeRect(item.x, item.y, item.w, item.h);
+        ctx.restore();
+      }
+
+      if (item.uid === state.selectedItemUid) {
+        selectedItem = item;
+      }
+    }
+
+    // Active smart snap lines while dragging
+    if (state.activeSnapLines.length > 0) {
+      ctx.save();
+      ctx.strokeStyle = '#f43f5e';
+      ctx.lineWidth = Math.max(2, 1.5 * invZoom);
+      ctx.setLineDash([6 * invZoom, 4 * invZoom]);
+      for (const line of state.activeSnapLines) {
+        ctx.beginPath();
+        if (line.axis === 'x') {
+          ctx.moveTo(line.pos, 0);
+          ctx.lineTo(line.pos, spec.pxH);
+        } else {
+          ctx.moveTo(0, line.pos);
+          ctx.lineTo(spec.pxW, line.pos);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Draw selection box + interactive resize & rotate handles on top
+    if (selectedItem) {
+      const h = getSelectionHandles(selectedItem);
+      ctx.save();
+      ctx.strokeStyle = '#3b82f6';
+      ctx.lineWidth = Math.max(2.5, 2 * invZoom);
+      ctx.strokeRect(selectedItem.x, selectedItem.y, selectedItem.w, selectedItem.h);
+
+      // Rotation stem & handle
+      ctx.beginPath();
+      ctx.moveTo(h.rotate.x, h.rotate.stemY);
+      ctx.lineTo(h.rotate.x, h.rotate.y);
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#3b82f6';
+      ctx.beginPath();
+      ctx.arc(h.rotate.x, h.rotate.y, h.r * 1.15, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Corner resize handles
+      for (const c of h.corners) {
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#3b82f6';
+        ctx.fillRect(c.x - h.r, c.y - h.r, h.r * 2, h.r * 2);
+        ctx.strokeRect(c.x - h.r, c.y - h.r, h.r * 2, h.r * 2);
+      }
+      ctx.restore();
     }
 
     ctx.restore();
@@ -1567,10 +3150,11 @@
     state.panX = (rect.width - spec.pxW * state.zoom) / 2;
     state.panY = (rect.height - spec.pxH * state.zoom) / 2;
     applyTransform();
+    renderPreview();
   }
 
   /* ============================================================================
-   * 6. MEMORY-SAFE 300 DPI TRANSPARENT PNG EXPORT (WITH pHYs CHUNK)
+   * 8. MEMORY-SAFE 300 DPI TRANSPARENT RGBA PNG EXPORT (CLEAN pHYs CHUNK)
    * ========================================================================== */
   const CRC_TABLE = (() => {
     const t = new Uint32Array(256);
@@ -1611,27 +3195,51 @@
     const dv = new DataView(data.buffer);
     dv.setUint32(0, PIXELS_PER_METER_300DPI, false);
     dv.setUint32(4, PIXELS_PER_METER_300DPI, false);
-    data[8] = 1; // unit = meters
+    data[8] = 1; // meters
     return makePngChunk('pHYs', data);
   }
 
+  // Safely strip any pre-existing pHYs chunk and insert an exact 300 DPI pHYs chunk right after IHDR
   async function inject300DpiMetadata(pngBlob) {
     try {
       const buf = new Uint8Array(await pngBlob.arrayBuffer());
       if (buf.length < 33 || buf[0] !== 137 || buf[1] !== 80 || buf[2] !== 78 || buf[3] !== 71) {
         return pngBlob;
       }
-      const phys = buildPhysChunk();
-      return new Blob([buf.slice(0, 33), phys, buf.slice(33)], { type: 'image/png' });
+      const view = new DataView(buf.buffer, buf.byteOffset, buf.byteLength);
+      const parts = [buf.slice(0, 8)]; // PNG signature
+      let pos = 8;
+      let physInserted = false;
+
+      while (pos + 12 <= buf.length) {
+        const len = view.getUint32(pos, false);
+        const total = 12 + len;
+        if (pos + total > buf.length) return pngBlob;
+        const type = String.fromCharCode(buf[pos + 4], buf[pos + 5], buf[pos + 6], buf[pos + 7]);
+
+        if (type !== 'pHYs') {
+          parts.push(buf.slice(pos, pos + total));
+        }
+        if (type === 'IHDR' && !physInserted) {
+          parts.push(buildPhysChunk());
+          physInserted = true;
+        }
+        pos += total;
+      }
+
+      return new Blob(parts, { type: 'image/png' });
     } catch (_) {
       return pngBlob;
     }
   }
 
-  async function renderSheetToPngBlobTiled(sheetItems, spec) {
-    const width = spec.pxW;
-    const height = spec.pxH;
-    const stripHeight = 512;
+  // Low-memory streaming tiled RGBA PNG encoder (never allocates a full-sheet raw buffer!)
+  async function renderSheetToPngBlobTiled(sheetItems, width, height) {
+    if (typeof CompressionStream === 'undefined') {
+      throw new Error('Browser canvas limit exceeded and CompressionStream unavailable.');
+    }
+
+    const stripHeight = 256;
     const tileCanvas = document.createElement('canvas');
     tileCanvas.width = width;
     tileCanvas.height = stripHeight;
@@ -1640,11 +3248,14 @@
 
     const designMap = new Map(state.designs.map(d => [d.id, d]));
     const rowStride = 1 + width * 4;
-    const rawScanlines = new Uint8Array(rowStride * height);
+
+    const cs = new CompressionStream('deflate');
+    const compressedPromise = new Response(cs.readable).arrayBuffer();
+    const writer = cs.writable.getWriter();
 
     for (let sy = 0; sy < height; sy += stripHeight) {
       const curH = Math.min(stripHeight, height - sy);
-      tctx.clearRect(0, 0, width, curH);
+      tctx.clearRect(0, 0, width, curH); // 100% transparent RGBA background
       tctx.save();
       if (state.exportMirror) {
         tctx.translate(width, -sy);
@@ -1657,47 +3268,32 @@
         if (item.y + item.h <= sy || item.y >= sy + curH) continue;
         const design = designMap.get(item.designId);
         if (!design || !design.img) continue;
-        tctx.save();
-        if (item.rotated) {
-          tctx.translate(item.x + item.w / 2, item.y + item.h / 2);
-          tctx.rotate(Math.PI / 2);
-          tctx.drawImage(design.img, -item.h / 2, -item.w / 2, item.h, item.w);
-        } else {
-          tctx.drawImage(design.img, item.x, item.y, item.w, item.h);
-        }
-        tctx.restore();
+        drawItemToContext(tctx, item, design);
       }
       tctx.restore();
 
       const imgData = tctx.getImageData(0, 0, width, curH).data;
+      const stripRaw = new Uint8Array(rowStride * curH);
       for (let r = 0; r < curH; r++) {
-        const dstOffset = (sy + r) * rowStride;
-        rawScanlines[dstOffset] = 0;
-        rawScanlines.set(imgData.subarray(r * width * 4, (r + 1) * width * 4), dstOffset + 1);
+        const dstOff = r * rowStride;
+        stripRaw[dstOff] = 0; // filter None
+        stripRaw.set(imgData.subarray(r * width * 4, (r + 1) * width * 4), dstOff + 1);
       }
+      await writer.write(stripRaw);
     }
 
-    let compressed;
-    if (typeof CompressionStream !== 'undefined') {
-      const cs = new CompressionStream('deflate');
-      const writer = cs.writable.getWriter();
-      writer.write(rawScanlines);
-      writer.close();
-      compressed = new Uint8Array(await new Response(cs.readable).arrayBuffer());
-    } else {
-      throw new Error('Browser canvas limit exceeded and CompressionStream unavailable.');
-    }
+    await writer.close();
+    tileCanvas.width = 1;
+    tileCanvas.height = 1;
 
+    const compressed = new Uint8Array(await compressedPromise);
     const sig = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]);
     const ihdr = new Uint8Array(13);
     const ihdrView = new DataView(ihdr.buffer);
     ihdrView.setUint32(0, width, false);
     ihdrView.setUint32(4, height, false);
-    ihdr[8] = 8;
-    ihdr[9] = 6;
-    ihdr[10] = 0;
-    ihdr[11] = 0;
-    ihdr[12] = 0;
+    ihdr[8] = 8; // 8-bit depth
+    ihdr[9] = 6; // RGBA color type (guaranteed transparent!)
 
     return new Blob(
       [
@@ -1716,47 +3312,48 @@
     const sheetItems = state.sheets[sheetIdx] || [];
     const designMap = new Map(state.designs.map(d => [d.id, d]));
 
-    try {
-      const expCanvas = document.createElement('canvas');
-      expCanvas.width = spec.pxW;
-      expCanvas.height = spec.pxH;
-      const ctx = expCanvas.getContext('2d');
-      if (!ctx) throw new Error('No 2D context');
+    let expW = spec.pxW;
+    let expH = spec.pxH;
+    if (state.exportTrimRoll && sheetItems.length > 0) {
+      let maxB = spec.marginPx;
+      for (const it of sheetItems) if (it.y + it.h > maxB) maxB = it.y + it.h;
+      expH = Math.min(spec.pxH, Math.max(300, Math.ceil(maxB + spec.marginPx)));
+    }
 
-      ctx.save();
-      if (state.exportMirror) {
-        ctx.translate(spec.pxW, 0);
-        ctx.scale(-1, 1);
-      }
+    // Try fast native canvas first when pixel area is comfortably within browser limits
+    if (expW * expH <= 64_000_000) {
+      try {
+        const expCanvas = document.createElement('canvas');
+        expCanvas.width = expW;
+        expCanvas.height = expH;
+        const ctx = expCanvas.getContext('2d');
+        if (!ctx) throw new Error('No 2D context');
 
-      for (const item of sheetItems) {
-        const design = designMap.get(item.designId);
-        if (!design || !design.img) continue;
+        ctx.clearRect(0, 0, expW, expH); // Guaranteed transparent RGBA background
         ctx.save();
-        if (item.rotated) {
-          ctx.translate(item.x + item.w / 2, item.y + item.h / 2);
-          ctx.rotate(Math.PI / 2);
-          ctx.drawImage(design.img, -item.h / 2, -item.w / 2, item.h, item.w);
-        } else {
-          ctx.drawImage(design.img, item.x, item.y, item.w, item.h);
+        if (state.exportMirror) {
+          ctx.translate(expW, 0);
+          ctx.scale(-1, 1);
+        }
+        for (const item of sheetItems) {
+          const design = designMap.get(item.designId);
+          if (!design || !design.img) continue;
+          drawItemToContext(ctx, item, design);
         }
         ctx.restore();
-      }
-      ctx.restore();
 
-      const blob = await new Promise((resolve) => {
-        expCanvas.toBlob((b) => resolve(b), 'image/png');
-      });
+        const blob = await new Promise((resolve) => expCanvas.toBlob(b => resolve(b), 'image/png'));
+        expCanvas.width = 1;
+        expCanvas.height = 1;
 
-      expCanvas.width = 1;
-      expCanvas.height = 1;
+        if (blob && blob.size > 0) {
+          return { blob: await inject300DpiMetadata(blob), width: expW, height: expH };
+        }
+      } catch (_) {}
+    }
 
-      if (blob && blob.size > 0) {
-        return await inject300DpiMetadata(blob);
-      }
-    } catch (_) {}
-
-    return await renderSheetToPngBlobTiled(sheetItems, spec);
+    const blob = await renderSheetToPngBlobTiled(sheetItems, expW, expH);
+    return { blob, width: expW, height: expH };
   }
 
   function downloadBlob(blob, filename) {
@@ -1779,22 +3376,19 @@
 
     el.btnExportCurrent.disabled = true;
     el.btnExportAll.disabled = true;
-    const spec = getSheetSpec();
 
     try {
       for (let i = 0; i < indices.length; i++) {
         const idx = indices[i];
-        showToast(`Rendering Sheet ${idx + 1} (${spec.pxW}×${spec.pxH} px @ 300 DPI)...`, 10000);
+        showToast(`Rendering Sheet ${idx + 1} (300 DPI Transparent PNG)...`, 15000);
         await new Promise(r => setTimeout(r, 30));
-        const blob = await renderSheetToPngBlob(idx);
+        const { blob, width, height } = await renderSheetToPngBlob(idx);
         const suffix = indices.length > 1 ? `-sheet-${idx + 1}` : '';
         const mirrorTag = state.exportMirror ? '-mirrored' : '';
-        downloadBlob(blob, `dtf-gang-sheet-${spec.pxW}x${spec.pxH}${mirrorTag}${suffix}.png`);
-        if (i < indices.length - 1) {
-          await new Promise(r => setTimeout(r, 350));
-        }
+        downloadBlob(blob, `dtf-gang-sheet-${width}x${height}-transparent${mirrorTag}${suffix}.png`);
+        if (i < indices.length - 1) await new Promise(r => setTimeout(r, 350));
       }
-      showToast(`Exported ${indices.length} print-ready 300 DPI PNG(s)!`);
+      showToast(`Exported ${indices.length} print-ready 300 DPI transparent PNG(s)!`);
     } catch (err) {
       showToast(`Export failed: ${err.message || 'Memory limit reached'}`);
     } finally {
@@ -1804,55 +3398,132 @@
   }
 
   /* ============================================================================
-   * 7. UPLOAD & DESIGN LIBRARY MANAGEMENT
+   * 9. UPLOAD, PASTE, CLONE VARIANT & DESIGN LIBRARY UI
    * ========================================================================== */
+  function isSupportedImageFile(file) {
+    if (!file) return false;
+    if (/^image\/(png|jpeg|webp)$/i.test(file.type)) return true;
+    return /\.(png|jpe?g|webp)$/i.test(file.name || '');
+  }
+
   function handleFiles(fileList) {
-    const files = Array.from(fileList).filter(f => /^image\/(png|jpeg|webp)$/i.test(f.type));
+    const files = Array.from(fileList).filter(isSupportedImageFile);
     if (files.length === 0) {
       showToast('Please select PNG, JPG, or WEBP image files.');
       return;
     }
 
-    let loadedCount = 0;
+    const wasEmptySheet = state.sheets.every(sh => sh.length === 0);
+    let processed = 0;
+    let loaded = 0;
+
+    function onDoneOne() {
+      processed++;
+      if (processed === files.length) {
+        if (loaded > 0) {
+          state.dirtySincePack = true;
+          updateAllUI();
+          if (wasEmptySheet || state.autoRepack) {
+            autoPackAll({ silent: true, recordUndo: false });
+            showToast(`Loaded & auto-nested ${loaded} design(s) with transparent bounds!`);
+          } else {
+            showToast(`Loaded ${loaded} design(s). Click Auto-Pack or + Sheet.`);
+          }
+        }
+      }
+    }
+
     for (const file of files) {
       const url = URL.createObjectURL(file);
       const img = new Image();
       img.onload = () => {
-        const natW = img.naturalWidth;
-        const natH = img.naturalHeight;
+        const origW = img.naturalWidth;
+        const origH = img.naturalHeight;
+        const analysis = analyzeSourceImage(img);
+        const trimEnabled = state.autoTrim && analysis.hasTransparency && analysis.trimmedPct >= 2;
+        const activeImg = trimEnabled ? cropTransparentCanvas(img, analysis.trimRect) : img;
+        const natW = activeImg.naturalWidth || activeImg.width;
+        const natH = activeImg.naturalHeight || activeImg.height;
+
         let wIn = natW / DPI;
         let hIn = natH / DPI;
-        if (wIn > 12) {
-          const ratio = 10 / wIn;
-          wIn = 10;
-          hIn = hIn * ratio;
+        const maxInitIn = 11;
+        if (Math.max(wIn, hIn) > maxInitIn) {
+          const ratio = maxInitIn / Math.max(wIn, hIn);
+          wIn *= ratio;
+          hIn *= ratio;
         }
+
         const design = {
           id: nextUid('dsn'),
-          name: file.name,
-          img,
-          srcUrl: url,
+          name: file.name || `pasted-${Date.now().toString(36)}.png`,
+          origImg: img,
+          origUrl: url,
+          origW,
+          origH,
+          hasTransparency: analysis.hasTransparency,
+          trimRect: analysis.trimRect,
+          trimmedPct: analysis.trimmedPct,
+          trimEnabled,
+          bgRemovedCanvas: null,
+          bgRemoved: false,
+          img: activeImg,
+          thumbUrl: makeThumbDataUrl(activeImg),
           natW,
           natH,
-          wIn: Number(wIn.toFixed(2)),
-          hIn: Number(hIn.toFixed(2)),
+          wIn: Number(Math.max(0.25, wIn).toFixed(2)),
+          hIn: Number(Math.max(0.25, hIn).toFixed(2)),
           lockAspect: true,
           qty: 1,
-          allowRotate: true
+          allowRotate: true,
+          isFiller: true,
+          hitMask: buildHitMask(activeImg),
+          splitCount: analysis.hasTransparency ? detectGraphicClusters(activeImg).length : 0
         };
+
         state.designs.push(design);
         state.selectedDesignId = design.id;
-        loadedCount++;
-        if (loadedCount === files.length) {
-          updateAllUI();
-          showToast(`Loaded ${loadedCount} design(s).`);
-        }
+        loaded++;
+        onDoneOne();
       };
       img.onerror = () => {
         URL.revokeObjectURL(url);
         showToast(`Failed to load ${file.name}`);
+        onDoneOne();
       };
       img.src = url;
+    }
+  }
+
+  function cloneDesignVariant(sourceDesign) {
+    const scaleFactor = sourceDesign.wIn > 4 ? 0.45 : 0.65;
+    const newW = Number(Math.max(1.0, sourceDesign.wIn * scaleFactor).toFixed(2));
+    const newH = Number((newW * (sourceDesign.natH / sourceDesign.natW)).toFixed(2));
+    const baseName = sourceDesign.name.replace(/\.[^.]+$/, '');
+    const variant = {
+      ...sourceDesign,
+      id: nextUid('dsn'),
+      name: `${baseName} (Small)`,
+      origUrl: null, // shared image, don't revoke source URL on delete
+      wIn: newW,
+      hIn: newH,
+      qty: 2,
+      isFiller: true
+    };
+    const idx = state.designs.findIndex(d => d.id === sourceDesign.id);
+    state.designs.splice(idx + 1, 0, variant);
+    state.selectedDesignId = variant.id;
+    state.dirtySincePack = true;
+    updateAllUI();
+    showToast(`Added "${variant.name}" (${newW}" wide) — great for tucking into gaps!`);
+  }
+
+  function maybeAutoRepack() {
+    state.dirtySincePack = true;
+    if (state.autoRepack) {
+      autoPackAll({ silent: true, recordUndo: true });
+    } else {
+      updateStatsAndHeader();
     }
   }
 
@@ -1862,36 +3533,64 @@
     el.designList.innerHTML = '';
 
     const unit = state.designUnit;
-    for (const d of state.designs) {
-      const effDpiW = d.natW / Math.max(0.01, d.wIn);
-      const effDpiH = d.natH / Math.max(0.01, d.hIn);
-      const effDpi = Math.round(Math.min(effDpiW, effDpiH));
+    const quickSizesIn = unit === 'in'
+      ? [{ label: '2"', v: 2 }, { label: '3.5"', v: 3.5 }, { label: '5"', v: 5 }, { label: '9"', v: 9 }, { label: '11"', v: 11 }]
+      : [{ label: '5cm', v: 5 / CM_PER_INCH }, { label: '9cm', v: 9 / CM_PER_INCH }, { label: '13cm', v: 13 / CM_PER_INCH }, { label: '23cm', v: 23 / CM_PER_INCH }, { label: '28cm', v: 28 / CM_PER_INCH }];
 
+    for (const d of state.designs) {
+      const effDpi = Math.round(Math.min(d.natW / Math.max(0.01, d.wIn), d.natH / Math.max(0.01, d.hIn)));
       let dpiClass = 'dpi-ok';
-      let dpiText = `${effDpi} DPI (Print Ready)`;
+      let dpiText = `${effDpi} DPI`;
       if (effDpi < 200) {
         dpiClass = 'dpi-bad';
-        dpiText = `⚠ ${effDpi} DPI (Scaled above 300 DPI limit — blurry)`;
+        dpiText = `⚠ ${effDpi} DPI (Low)`;
       } else if (effDpi < 300) {
         dpiClass = 'dpi-warn';
-        dpiText = `⚠ ${effDpi} DPI (Scaled >100% @ 300 DPI)`;
+        dpiText = `⚠ ${effDpi} DPI`;
       }
 
       const dispW = fromInches(d.wIn, unit).toFixed(2);
       const dispH = fromInches(d.hIn, unit).toFixed(2);
 
+      const alphaPill = d.hasTransparency
+        ? `<span class="pill pill-alpha">⬚ Transparent</span>`
+        : `<button class="pill pill-muted pill-clickable" data-action="remove-bg" title="Remove solid corner background to make transparent">Opaque · Remove BG</button>`;
+
+      const trimPill = (d.hasTransparency && d.trimmedPct >= 2)
+        ? `<button class="pill ${d.trimEnabled ? 'pill-alpha' : 'pill-muted'} pill-clickable" data-action="toggle-trim" title="Toggle trimming empty transparent borders">${d.trimEnabled ? `Trimmed -${d.trimmedPct}%` : 'Untrimmed'}</button>`
+        : '';
+
+      const restoreBgPill = d.bgRemoved
+        ? `<button class="pill pill-muted pill-clickable" data-action="restore-bg" title="Restore original background">Undo BG Remove</button>`
+        : '';
+
+      const splitBtn = (d.hasTransparency && d.splitCount > 1)
+        ? `<button class="btn btn-teal" data-action="split" title="Extract ${d.splitCount} separate transparent graphics from this image">✂ Split (${d.splitCount})</button>`
+        : '';
+
       const card = document.createElement('div');
       card.className = `design-card${d.id === state.selectedDesignId ? ' selected' : ''}`;
       card.innerHTML = `
         <div class="design-head">
-          <img class="design-thumb" src="${d.srcUrl}" alt="">
+          <img class="design-thumb" src="${d.thumbUrl}" alt="">
           <div class="design-meta">
             <div class="design-name" title="${escapeHtml(d.name)}">${escapeHtml(d.name)}</div>
-            <div class="design-dims">${d.natW}×${d.natH} px native</div>
-            <div class="dpi-pill ${dpiClass}">${dpiText}</div>
+            <div class="design-dims">${d.natW}×${d.natH} px</div>
+            <div class="pill-row">
+              <span class="pill ${dpiClass}">${dpiText}</span>
+              ${alphaPill}
+              ${trimPill}
+              ${restoreBgPill}
+            </div>
           </div>
-          <button class="btn btn-sm btn-icon btn-danger" data-action="remove" title="Remove design">✕</button>
+          <button class="btn btn-xs btn-danger" data-action="remove" title="Remove design">✕</button>
         </div>
+
+        <div class="size-chips">
+          ${quickSizesIn.map(s => `<button class="size-chip" data-quick-w="${s.v}">${s.label}</button>`).join('')}
+          <button class="size-chip" data-action="native" title="Reset to exact native 300 DPI size">Native</button>
+        </div>
+
         <div class="design-controls">
           <div class="field">
             <label>Width (${unit})</label>
@@ -1902,7 +3601,8 @@
             <input type="number" step="0.05" min="0.2" class="input" data-field="h" value="${dispH}">
           </div>
         </div>
-        <div class="design-controls">
+
+        <div class="design-controls" style="align-items:end;">
           <div class="field">
             <label>Copy Qty</label>
             <div class="qty-row">
@@ -1911,18 +3611,29 @@
               <button class="btn btn-sm btn-icon" data-action="qty-inc" aria-label="Increase quantity">+</button>
             </div>
           </div>
-          <div class="field" style="justify-content:flex-end;">
-            <button class="btn btn-sm" data-action="native" title="Reset to native 300 DPI size">Native 300 DPI</button>
+          <div class="field">
+            <button class="btn btn-sm" data-action="place-one" title="Drop 1 copy into best open pocket on sheet">+ Add to Sheet</button>
           </div>
         </div>
+
+        <div class="card-actions">
+          <button class="btn" data-action="clone-size" title="Clone at a smaller size to tuck into pockets">+ Small Size</button>
+          ${splitBtn}
+          <button class="btn" data-action="extract-png" title="Download this design as a transparent PNG">⬇ PNG</button>
+        </div>
+
         <div class="toggle-row">
           <label class="check-label">
             <input type="checkbox" data-field="lockAspect" ${d.lockAspect ? 'checked' : ''}>
-            <span>Lock Aspect</span>
+            <span>Lock Ratio</span>
           </label>
           <label class="check-label">
             <input type="checkbox" data-field="allowRotate" ${d.allowRotate ? 'checked' : ''}>
-            <span>Allow 90° Rotate</span>
+            <span>Rotate</span>
+          </label>
+          <label class="check-label" title="Allow Smart Tuck Fillers to use this design">
+            <input type="checkbox" data-field="isFiller" ${d.isFiller ? 'checked' : ''}>
+            <span>Filler</span>
           </label>
         </div>
       `;
@@ -1936,62 +3647,115 @@
       const wInput = card.querySelector('[data-field="w"]');
       const hInput = card.querySelector('[data-field="h"]');
       const qtyInput = card.querySelector('[data-field="qty"]');
-      const lockChk = card.querySelector('[data-field="lockAspect"]');
-      const rotChk = card.querySelector('[data-field="allowRotate"]');
 
       wInput.addEventListener('change', () => {
         const val = Math.max(0.1, Number(wInput.value) || 0.1);
         const newWIn = toInches(val, state.designUnit);
-        if (d.lockAspect) {
-          d.hIn = Number((newWIn * (d.natH / d.natW)).toFixed(3));
-        }
+        if (d.lockAspect) d.hIn = Number((newWIn * (d.natH / d.natW)).toFixed(3));
         d.wIn = Number(newWIn.toFixed(3));
         state.selectedDesignId = d.id;
         renderDesignsList();
+        maybeAutoRepack();
       });
 
       hInput.addEventListener('change', () => {
         const val = Math.max(0.1, Number(hInput.value) || 0.1);
         const newHIn = toInches(val, state.designUnit);
-        if (d.lockAspect) {
-          d.wIn = Number((newHIn * (d.natW / d.natH)).toFixed(3));
-        }
+        if (d.lockAspect) d.wIn = Number((newHIn * (d.natW / d.natH)).toFixed(3));
         d.hIn = Number(newHIn.toFixed(3));
         state.selectedDesignId = d.id;
         renderDesignsList();
+        maybeAutoRepack();
       });
 
       qtyInput.addEventListener('change', () => {
         d.qty = Math.max(0, Math.floor(Number(qtyInput.value) || 0));
         qtyInput.value = d.qty;
+        maybeAutoRepack();
       });
 
-      lockChk.addEventListener('change', () => {
-        d.lockAspect = lockChk.checked;
-      });
+      card.querySelector('[data-field="lockAspect"]').addEventListener('change', (e) => { d.lockAspect = e.target.checked; });
+      card.querySelector('[data-field="allowRotate"]').addEventListener('change', (e) => { d.allowRotate = e.target.checked; maybeAutoRepack(); });
+      card.querySelector('[data-field="isFiller"]').addEventListener('change', (e) => { d.isFiller = e.target.checked; });
 
-      rotChk.addEventListener('change', () => {
-        d.allowRotate = rotChk.checked;
-      });
-
-      card.querySelector('[data-action="qty-dec"]').addEventListener('click', () => {
-        d.qty = Math.max(0, d.qty - 1);
-        qtyInput.value = d.qty;
-      });
-
-      card.querySelector('[data-action="qty-inc"]').addEventListener('click', () => {
-        d.qty = d.qty + 1;
-        qtyInput.value = d.qty;
+      card.querySelectorAll('[data-quick-w]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const newW = Number(btn.dataset.quickW);
+          d.wIn = Number(newW.toFixed(3));
+          d.hIn = Number((newW * (d.natH / d.natW)).toFixed(3));
+          state.selectedDesignId = d.id;
+          renderDesignsList();
+          maybeAutoRepack();
+        });
       });
 
       card.querySelector('[data-action="native"]').addEventListener('click', () => {
         d.wIn = Number((d.natW / DPI).toFixed(3));
         d.hIn = Number((d.natH / DPI).toFixed(3));
         renderDesignsList();
+        maybeAutoRepack();
       });
 
+      card.querySelector('[data-action="qty-dec"]').addEventListener('click', () => {
+        d.qty = Math.max(0, d.qty - 1);
+        qtyInput.value = d.qty;
+        maybeAutoRepack();
+      });
+
+      card.querySelector('[data-action="qty-inc"]').addEventListener('click', () => {
+        d.qty = d.qty + 1;
+        qtyInput.value = d.qty;
+        maybeAutoRepack();
+      });
+
+      card.querySelector('[data-action="place-one"]').addEventListener('click', () => {
+        state.selectedDesignId = d.id;
+        placeSingleCopyOnSheet(d);
+      });
+
+      card.querySelector('[data-action="clone-size"]').addEventListener('click', () => cloneDesignVariant(d));
+      card.querySelector('[data-action="extract-png"]').addEventListener('click', () => exportSingleDesignPng(d));
+
+      const splitEl = card.querySelector('[data-action="split"]');
+      if (splitEl) splitEl.addEventListener('click', () => splitDesignIntoSeparateGraphics(d));
+
+      const trimEl = card.querySelector('[data-action="toggle-trim"]');
+      if (trimEl) {
+        trimEl.addEventListener('click', () => {
+          d.trimEnabled = !d.trimEnabled;
+          refreshDesignActiveImage(d, true);
+          state.dirtySincePack = true;
+          updateAllUI();
+          showToast(d.trimEnabled ? 'Trimmed transparent margin.' : 'Restored original margin.');
+        });
+      }
+
+      const removeBgEl = card.querySelector('[data-action="remove-bg"]');
+      if (removeBgEl) {
+        removeBgEl.addEventListener('click', () => {
+          d.bgRemovedCanvas = removeSolidBackgroundCanvas(d.origImg, 28);
+          d.bgRemoved = true;
+          d.trimEnabled = state.autoTrim;
+          refreshDesignActiveImage(d, true);
+          state.dirtySincePack = true;
+          updateAllUI();
+          showToast(`Removed solid background from "${d.name}" (transparent PNG ready!).`);
+        });
+      }
+
+      const restoreBgEl = card.querySelector('[data-action="restore-bg"]');
+      if (restoreBgEl) {
+        restoreBgEl.addEventListener('click', () => {
+          d.bgRemoved = false;
+          refreshDesignActiveImage(d, true);
+          state.dirtySincePack = true;
+          updateAllUI();
+          showToast('Restored original background.');
+        });
+      }
+
       card.querySelector('[data-action="remove"]').addEventListener('click', () => {
-        URL.revokeObjectURL(d.srcUrl);
+        if (d.origUrl) URL.revokeObjectURL(d.origUrl);
         state.designs = state.designs.filter(x => x.id !== d.id);
         for (let s = 0; s < state.sheets.length; s++) {
           state.sheets[s] = state.sheets[s].filter(it => it.designId !== d.id);
@@ -1999,6 +3763,7 @@
         if (state.selectedDesignId === d.id) {
           state.selectedDesignId = state.designs[0]?.id || null;
         }
+        recomputeCollisions();
         updateAllUI();
       });
 
@@ -2006,38 +3771,37 @@
     }
   }
 
-  function escapeHtml(str) {
-    return str.replace(/[&<>"']/g, ch => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[ch]));
-  }
-
   /* ============================================================================
-   * 8. STATS, PRESETS & INSPECTOR UPDATES
+   * 10. STATS, PRESETS & INSPECTOR UPDATES
    * ========================================================================== */
   function updateStatsAndHeader() {
     const spec = getSheetSpec();
     const curItems = state.sheets[state.currentSheetIdx] || [];
     const totalPlaced = state.sheets.reduce((s, sh) => s + sh.length, 0);
     const requested = state.designs.reduce((s, d) => s + Math.max(0, Math.floor(d.qty || 0)), 0);
+    const designMap = new Map(state.designs.map(d => [d.id, d]));
 
     el.sheetPxBadge.textContent = `${spec.pxW}×${spec.pxH} px`;
-    el.statSheetInfo.textContent = `${spec.wIn.toFixed(2)}" × ${spec.hIn.toFixed(2)}"`;
-    el.statCounts.textContent = `${totalPlaced} / ${Math.max(requested, state.lastRequestedTotal)} pcs`;
+    el.statCounts.textContent = `${totalPlaced} / ${requested} pcs`;
+    el.btnAutoPack.classList.toggle('needs-pack', state.dirtySincePack && state.designs.length > 0);
 
-    const sheetArea = spec.pxW * spec.pxH;
-    const usedArea = curItems.reduce((s, it) => s + it.w * it.h, 0);
-    const usagePct = sheetArea > 0 ? (usedArea / sheetArea) * 100 : 0;
-    el.statUsage.textContent = `${usagePct.toFixed(1)}%`;
-
-    let maxBottomPx = spec.marginPx;
+    let maxBottomPx = 0;
+    let inkAreaPx = 0;
     for (const it of curItems) {
       if (it.y + it.h > maxBottomPx) maxBottomPx = it.y + it.h;
+      const d = designMap.get(it.designId);
+      const fillRatio = d?.hitMask?.fillRatio ?? 0.85;
+      inkAreaPx += it.baseW * it.baseH * fillRatio;
     }
-    const remainingPx = Math.max(0, spec.pxH - spec.marginPx - maxBottomPx);
-    const remIn = remainingPx / DPI;
-    const remCm = remIn * CM_PER_INCH;
-    el.statRemaining.textContent = `${remIn.toFixed(2)}" (${remCm.toFixed(1)} cm)`;
+
+    const usedHIn = maxBottomPx > 0 ? Math.min(spec.hIn, (maxBottomPx + spec.marginPx) / DPI) : 0;
+    const remIn = Math.max(0, spec.hIn - usedHIn);
+    el.statUsedHeight.textContent = `${usedHIn.toFixed(2)}" / ${spec.hIn.toFixed(2)}"`;
+    el.statRemaining.textContent = `${remIn.toFixed(2)}" (${(remIn * CM_PER_INCH).toFixed(1)} cm)`;
+
+    const usableArea = Math.max(1, (spec.pxW - spec.marginPx * 2) * (spec.pxH - spec.marginPx * 2));
+    const inkPct = Math.min(100, (inkAreaPx / usableArea) * 100);
+    el.statUsage.textContent = `${inkPct.toFixed(1)}% ink`;
 
     const numSheets = state.sheets.length;
     el.sheetPageLabel.textContent = `Sheet ${state.currentSheetIdx + 1} / ${numSheets}`;
@@ -2048,18 +3812,31 @@
 
     const sel = curItems.find(it => it.uid === state.selectedItemUid);
     if (sel) {
-      const d = state.designs.find(x => x.id === sel.designId);
-      const wIn = (sel.w / DPI).toFixed(2);
-      const hIn = (sel.h / DPI).toFixed(2);
+      const d = designMap.get(sel.designId);
+      const wIn = (sel.baseW / DPI).toFixed(2);
+      const hIn = (sel.baseH / DPI).toFixed(2);
       const xIn = (sel.x / DPI).toFixed(2);
       const yIn = (sel.y / DPI).toFixed(2);
-      el.inspectorInfo.textContent = `${d ? d.name : 'Item'} | ${wIn}"×${hIn}" @ (${xIn}", ${yIn}")${sel.rotated ? ' [90°]' : ''}`;
+      const effDpi = d ? Math.round(Math.min(d.natW / (sel.baseW / DPI), d.natH / (sel.baseH / DPI))) : 300;
+      const collisionHtml = state.collidingUids.has(sel.uid)
+        ? `<span class="overlap-warn">⚠ OVERLAP</span>`
+        : '';
+      el.inspectorInfo.innerHTML = `${escapeHtml(d ? d.name : 'Item')} | ${wIn}"×${hIn}" @ (${xIn}", ${yIn}") · ${sel.angle}° · ${effDpi} DPI ${sel.locked ? '📌' : ''} ${collisionHtml}`;
+      el.btnSelRotCCW.disabled = false;
       el.btnSelRotate.disabled = false;
+      el.btnSelLock.disabled = false;
+      el.btnSelLock.classList.toggle('active', !!sel.locked);
       el.btnSelDup.disabled = false;
       el.btnSelDelete.disabled = false;
     } else {
-      el.inspectorInfo.textContent = 'Click/tap an item to select, drag to nudge, rotate 90°, duplicate, or delete.';
+      const overlapCount = state.collidingUids.size;
+      el.inspectorInfo.innerHTML = overlapCount > 0
+        ? `<span class="overlap-warn">⚠ ${overlapCount} item(s) have overlapping artwork — nudge apart or re-run Auto-Pack.</span>`
+        : 'Click an item to select, drag to move (with snap), pull corners to resize, or pull top handle to rotate.';
+      el.btnSelRotCCW.disabled = true;
       el.btnSelRotate.disabled = true;
+      el.btnSelLock.disabled = true;
+      el.btnSelLock.classList.remove('active');
       el.btnSelDup.disabled = true;
       el.btnSelDelete.disabled = true;
     }
@@ -2071,15 +3848,14 @@
       el.savedPresetsList.innerHTML = '<div style="font-size:12px;color:var(--text-muted);">No custom presets saved yet.</div>';
       return;
     }
-
     for (const p of state.savedPresets) {
       const row = document.createElement('div');
       row.className = 'saved-preset-item';
       row.innerHTML = `
         <span style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(p.name)} (${p.w}×${p.h} ${p.unit})</span>
         <div style="display:flex;gap:4px;">
-          <button class="btn btn-sm" data-act="load" style="min-height:36px;">Load</button>
-          <button class="btn btn-sm btn-danger" data-act="del" style="min-height:36px;">✕</button>
+          <button class="btn btn-xs" data-act="load">Load</button>
+          <button class="btn btn-xs btn-danger" data-act="del">✕</button>
         </div>
       `;
       row.querySelector('[data-act="load"]').addEventListener('click', () => {
@@ -2114,7 +3890,17 @@
     el.marginInput.value = state.marginVal;
     el.gapInput.value = state.gapVal;
     el.spacingUnit.value = state.spacingUnit;
+    el.packModeSelect.value = state.packMode;
+    el.btnModeTrueShape.classList.toggle('active', state.packMode === 'true-shape');
+    el.btnModeBox.classList.toggle('active', state.packMode === 'box');
+    el.allowDiagChk.checked = state.allowDiagonal;
+    el.autoTrimChk.checked = state.autoTrim;
+    el.autoRepackChk.checked = state.autoRepack;
+    el.backdropSelect.value = state.backdrop;
+    el.btnToggleGuides.classList.toggle('active', state.showGuides);
+    el.btnToggleSnap.classList.toggle('active', state.snapEnabled);
     el.exportMirrorChk.checked = state.exportMirror;
+    el.exportTrimRollChk.checked = state.exportTrimRoll;
   }
 
   function updateAllUI() {
@@ -2124,14 +3910,21 @@
   }
 
   /* ============================================================================
-   * 9. INTERACTIVE CANVAS: SELECT, DRAG NUDGE, PAN & ZOOM
+   * 11. INTERACTIVE CANVAS: ALPHA SELECT, DRAG+SNAP, RESIZE, ROTATE, PAN & PINCH
    * ========================================================================== */
-  let pointerMode = null;
+  const activePointers = new Map();
+  let pinchStartDist = 0;
+  let pinchStartZoom = 1;
+  let pinchStartMid = { x: 0, y: 0 };
+  let pinchStartPan = { x: 0, y: 0 };
+
+  let pointerMode = null; // 'drag-item' | 'resize' | 'rotate' | 'pan'
+  let activeHandle = null;
   let dragItem = null;
+  let dragDidMove = false;
   let startClientX = 0;
   let startClientY = 0;
-  let itemStartX = 0;
-  let itemStartY = 0;
+  let itemStart = null;
   let panStartX = 0;
   let panStartY = 0;
 
@@ -2140,35 +3933,91 @@
     const rect = el.viewport.getBoundingClientRect();
     let sx = (clientX - rect.left - state.panX) / state.zoom;
     const sy = (clientY - rect.top - state.panY) / state.zoom;
-    if (state.mirrorPreview) {
-      sx = spec.pxW - sx;
-    }
+    if (state.mirrorPreview) sx = spec.pxW - sx;
     return { x: sx, y: sy };
+  }
+
+  function hitTestSelectionHandles(pt, item) {
+    const h = getSelectionHandles(item);
+    const hitR = h.r * 1.9;
+    if (Math.hypot(pt.x - h.rotate.x, pt.y - h.rotate.y) <= hitR * 1.2) {
+      return 'rotate';
+    }
+    for (const c of h.corners) {
+      if (Math.abs(pt.x - c.x) <= hitR && Math.abs(pt.y - c.y) <= hitR) {
+        return c.id;
+      }
+    }
+    return null;
   }
 
   el.viewport.addEventListener('pointerdown', (e) => {
     if (e.button !== 0 && e.pointerType === 'mouse') return;
     el.viewport.setPointerCapture(e.pointerId);
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    // Two-finger pinch zoom on touch devices
+    if (activePointers.size === 2) {
+      pointerMode = 'pinch';
+      dragItem = null;
+      const pts = Array.from(activePointers.values());
+      pinchStartDist = Math.max(10, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y));
+      pinchStartZoom = state.zoom;
+      const rect = el.viewport.getBoundingClientRect();
+      pinchStartMid = { x: (pts[0].x + pts[1].x) / 2 - rect.left, y: (pts[0].y + pts[1].y) / 2 - rect.top };
+      pinchStartPan = { x: state.panX, y: state.panY };
+      return;
+    }
+
     startClientX = e.clientX;
     startClientY = e.clientY;
-
+    dragDidMove = false;
     const pt = clientToSheetCoords(e.clientX, e.clientY);
     const items = state.sheets[state.currentSheetIdx] || [];
-    let hit = null;
-    for (let i = items.length - 1; i >= 0; i--) {
-      const it = items[i];
-      if (pt.x >= it.x && pt.x <= it.x + it.w && pt.y >= it.y && pt.y <= it.y + it.h) {
-        hit = it;
-        break;
+    const designMap = new Map(state.designs.map(d => [d.id, d]));
+
+    // 1. Check handles on currently selected item first
+    const curSel = items.find(it => it.uid === state.selectedItemUid);
+    if (curSel) {
+      const handleId = hitTestSelectionHandles(pt, curSel);
+      if (handleId) {
+        pushUndo();
+        dragItem = curSel;
+        activeHandle = handleId;
+        itemStart = {
+          x: curSel.x, y: curSel.y, w: curSel.w, h: curSel.h,
+          baseW: curSel.baseW, baseH: curSel.baseH, angle: curSel.angle,
+          cx: curSel.x + curSel.w / 2, cy: curSel.y + curSel.h / 2
+        };
+        pointerMode = handleId === 'rotate' ? 'rotate' : 'resize';
+        return;
       }
     }
 
+    // 2. Alpha-aware hit testing (prefers opaque pixel hits, then smallest tucked item!)
+    let opaqueHit = null;
+    let bboxHit = null;
+    for (let i = items.length - 1; i >= 0; i--) {
+      const it = items[i];
+      if (pt.x >= it.x && pt.x <= it.x + it.w && pt.y >= it.y && pt.y <= it.y + it.h) {
+        const d = designMap.get(it.designId);
+        if (isPointOpaqueInItem(pt, it, d)) {
+          opaqueHit = it;
+          break;
+        }
+        if (!bboxHit || (it.w * it.h) < (bboxHit.w * bboxHit.h)) {
+          bboxHit = it;
+        }
+      }
+    }
+
+    const hit = opaqueHit || bboxHit;
     if (hit) {
       pointerMode = 'drag-item';
       dragItem = hit;
-      itemStartX = hit.x;
-      itemStartY = hit.y;
+      itemStart = { x: hit.x, y: hit.y };
       state.selectedItemUid = hit.uid;
+      el.viewport.classList.add('dragging-item');
       updateStatsAndHeader();
       renderPreview();
     } else {
@@ -2186,17 +4035,80 @@
   });
 
   el.viewport.addEventListener('pointermove', (e) => {
+    if (activePointers.has(e.pointerId)) {
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    }
+
+    if (pointerMode === 'pinch' && activePointers.size === 2) {
+      const pts = Array.from(activePointers.values());
+      const dist = Math.max(10, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y));
+      const nextZoom = Math.max(0.02, Math.min(3, pinchStartZoom * (dist / pinchStartDist)));
+      const ratio = nextZoom / pinchStartZoom;
+      const rect = el.viewport.getBoundingClientRect();
+      const midX = (pts[0].x + pts[1].x) / 2 - rect.left;
+      const midY = (pts[0].y + pts[1].y) / 2 - rect.top;
+      state.zoom = nextZoom;
+      state.panX = midX - (pinchStartMid.x - pinchStartPan.x) * ratio;
+      state.panY = midY - (pinchStartMid.y - pinchStartPan.y) * ratio;
+      applyTransform();
+      return;
+    }
+
     if (!pointerMode) return;
     const dx = e.clientX - startClientX;
     const dy = e.clientY - startClientY;
 
     if (pointerMode === 'drag-item' && dragItem) {
+      if (!dragDidMove && Math.hypot(dx, dy) > 3) {
+        pushUndo();
+        dragDidMove = true;
+      }
+      if (!dragDidMove) return;
+
       const spec = getSheetSpec();
       const signX = state.mirrorPreview ? -1 : 1;
-      const nx = itemStartX + (dx * signX) / state.zoom;
-      const ny = itemStartY + dy / state.zoom;
-      dragItem.x = Math.max(0, Math.min(spec.pxW - dragItem.w, Math.round(nx)));
-      dragItem.y = Math.max(0, Math.min(spec.pxH - dragItem.h, Math.round(ny)));
+      const rawX = itemStart.x + (dx * signX) / state.zoom;
+      const rawY = itemStart.y + dy / state.zoom;
+      const snapped = computeSnappedPosition(dragItem, rawX, rawY, spec, e.altKey);
+      dragItem.x = snapped.x;
+      dragItem.y = snapped.y;
+      recomputeCollisions();
+      updateStatsAndHeader();
+      renderPreview();
+    } else if (pointerMode === 'resize' && dragItem) {
+      const spec = getSheetSpec();
+      const pt = clientToSheetCoords(e.clientX, e.clientY);
+      const distStart = Math.max(20, Math.hypot(itemStart.w / 2, itemStart.h / 2));
+      const distNow = Math.max(20, Math.hypot(pt.x - itemStart.cx, pt.y - itemStart.cy));
+      const scale = Math.max(0.08, Math.min(8, distNow / distStart));
+      const newBaseW = Math.max(45, Math.round(itemStart.baseW * scale));
+      const newBaseH = Math.max(45, Math.round(itemStart.baseH * scale));
+      const aabb = rotatedAABB(newBaseW, newBaseH, dragItem.angle);
+      if (aabb.w <= spec.pxW && aabb.h <= spec.pxH) {
+        dragItem.baseW = newBaseW;
+        dragItem.baseH = newBaseH;
+        dragItem.w = aabb.w;
+        dragItem.h = aabb.h;
+        dragItem.x = Math.max(0, Math.min(spec.pxW - aabb.w, Math.round(itemStart.cx - aabb.w / 2)));
+        dragItem.y = Math.max(0, Math.min(spec.pxH - aabb.h, Math.round(itemStart.cy - aabb.h / 2)));
+        recomputeCollisions();
+        updateStatsAndHeader();
+        renderPreview();
+      }
+    } else if (pointerMode === 'rotate' && dragItem) {
+      const spec = getSheetSpec();
+      const pt = clientToSheetCoords(e.clientX, e.clientY);
+      let deg = (Math.atan2(pt.y - itemStart.cy, pt.x - itemStart.cx) * 180) / Math.PI + 90;
+      if (!e.shiftKey) deg = Math.round(deg / 15) * 15; // snap every 15° (hold Shift for 1° free angle)
+      else deg = Math.round(deg);
+      const nextAngle = normalizeAngle(deg);
+      const aabb = rotatedAABB(dragItem.baseW, dragItem.baseH, nextAngle);
+      dragItem.angle = nextAngle;
+      dragItem.w = aabb.w;
+      dragItem.h = aabb.h;
+      dragItem.x = Math.max(0, Math.min(spec.pxW - aabb.w, Math.round(itemStart.cx - aabb.w / 2)));
+      dragItem.y = Math.max(0, Math.min(spec.pxH - aabb.h, Math.round(itemStart.cy - aabb.h / 2)));
+      recomputeCollisions();
       updateStatsAndHeader();
       renderPreview();
     } else if (pointerMode === 'pan') {
@@ -2207,10 +4119,14 @@
   });
 
   function endPointer(e) {
+    activePointers.delete(e.pointerId);
     if (pointerMode) {
       pointerMode = null;
+      activeHandle = null;
       dragItem = null;
-      el.viewport.classList.remove('panning');
+      state.activeSnapLines = [];
+      el.viewport.classList.remove('panning', 'dragging-item');
+      renderPreview();
       try { el.viewport.releasePointerCapture(e.pointerId); } catch (_) {}
     }
   }
@@ -2230,6 +4146,7 @@
     state.panY = my - (my - state.panY) * ratio;
     state.zoom = nextZoom;
     applyTransform();
+    renderPreview();
   }, { passive: false });
 
   function zoomBy(factor) {
@@ -2242,10 +4159,11 @@
     state.panY = cy - (cy - state.panY) * ratio;
     state.zoom = nextZoom;
     applyTransform();
+    renderPreview();
   }
 
   /* ============================================================================
-   * 10. EVENT WIRING
+   * 12. EVENT WIRING & KEYBOARD SHORTCUTS
    * ========================================================================== */
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -2285,6 +4203,7 @@
     renderPreview();
   });
 
+  // Upload dropzone + full-window drag & drop + clipboard paste
   el.dropzone.addEventListener('click', () => el.fileInput.click());
   el.dropzone.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
@@ -2296,15 +4215,77 @@
     if (e.target.files?.length) handleFiles(e.target.files);
     e.target.value = '';
   });
-  el.dropzone.addEventListener('dragover', (e) => {
-    e.preventDefault();
-    el.dropzone.classList.add('dragover');
+
+  let dragCounter = 0;
+  window.addEventListener('dragenter', (e) => {
+    if (e.dataTransfer?.types?.includes('Files')) {
+      e.preventDefault();
+      dragCounter++;
+      el.dropOverlay.classList.remove('hidden');
+    }
   });
-  el.dropzone.addEventListener('dragleave', () => el.dropzone.classList.remove('dragover'));
-  el.dropzone.addEventListener('drop', (e) => {
+  window.addEventListener('dragover', (e) => {
+    if (e.dataTransfer?.types?.includes('Files')) e.preventDefault();
+  });
+  window.addEventListener('dragleave', (e) => {
+    if (e.dataTransfer?.types?.includes('Files')) {
+      dragCounter = Math.max(0, dragCounter - 1);
+      if (dragCounter === 0) el.dropOverlay.classList.add('hidden');
+    }
+  });
+  window.addEventListener('drop', (e) => {
     e.preventDefault();
-    el.dropzone.classList.remove('dragover');
+    dragCounter = 0;
+    el.dropOverlay.classList.add('hidden');
     if (e.dataTransfer?.files?.length) handleFiles(e.dataTransfer.files);
+  });
+
+  window.addEventListener('paste', (e) => {
+    const items = e.clipboardData?.items;
+    if (!items) return;
+    const files = [];
+    for (const item of items) {
+      if (item.kind === 'file' && item.type.startsWith('image/')) {
+        const f = item.getAsFile();
+        if (f) files.push(f);
+      }
+    }
+    if (files.length > 0) {
+      e.preventDefault();
+      handleFiles(files);
+    }
+  });
+
+  // Maximize Space popover menu
+  el.btnFillMenu.addEventListener('click', (e) => {
+    e.stopPropagation();
+    el.fillMenuPopover.classList.toggle('hidden');
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.menu-wrap')) el.fillMenuPopover.classList.add('hidden');
+  });
+  el.fillMenuPopover.querySelectorAll('[data-fill-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      el.fillMenuPopover.classList.add('hidden');
+      const mode = btn.dataset.fillMode;
+      if (mode === 'smart') {
+        const fillers = state.designs.filter(d => d.isFiller);
+        fillGapsWithDesigns(fillers.length ? fillers : state.designs, 'filler designs');
+      } else if (mode === 'selected') {
+        let target = state.designs.find(d => d.id === state.selectedDesignId);
+        if (!target && state.selectedItemUid) {
+          const cur = (state.sheets[state.currentSheetIdx] || []).find(it => it.uid === state.selectedItemUid);
+          if (cur) target = state.designs.find(d => d.id === cur.designId);
+        }
+        if (!target) target = state.designs[0];
+        if (!target) { showToast('Upload a design first.'); return; }
+        fillGapsWithDesigns([target], `"${target.name}"`);
+      } else if (mode === 'repeat') {
+        repeatWholeSetToFillSheet();
+      } else if (mode === 'trim-roll') {
+        trimSheetHeightToContent();
+      }
+    });
   });
 
   function setDesignUnit(u) {
@@ -2316,6 +4297,39 @@
   }
   el.unitInBtn.addEventListener('click', () => setDesignUnit('in'));
   el.unitCmBtn.addEventListener('click', () => setDesignUnit('cm'));
+
+  function setPackMode(mode) {
+    state.packMode = mode;
+    el.packModeSelect.value = mode;
+    el.btnModeTrueShape.classList.toggle('active', mode === 'true-shape');
+    el.btnModeBox.classList.toggle('active', mode === 'box');
+    saveStorage();
+    if (state.designs.length > 0 && state.sheets.some(sh => sh.length > 0)) {
+      autoPackAll();
+    }
+  }
+  el.btnModeTrueShape.addEventListener('click', () => setPackMode('true-shape'));
+  el.btnModeBox.addEventListener('click', () => setPackMode('box'));
+  el.packModeSelect.addEventListener('change', () => setPackMode(el.packModeSelect.value));
+
+  el.allowDiagChk.addEventListener('change', () => {
+    state.allowDiagonal = el.allowDiagChk.checked;
+    saveStorage();
+  });
+  el.autoTrimChk.addEventListener('change', () => {
+    state.autoTrim = el.autoTrimChk.checked;
+    saveStorage();
+  });
+  el.autoRepackChk.addEventListener('change', () => {
+    state.autoRepack = el.autoRepackChk.checked;
+    saveStorage();
+  });
+
+  el.backdropSelect.addEventListener('change', () => {
+    state.backdrop = el.backdropSelect.value;
+    saveStorage();
+    renderPreview();
+  });
 
   el.presetSelect.addEventListener('change', () => {
     state.presetKey = el.presetSelect.value;
@@ -2348,28 +4362,19 @@
   el.gapInput.addEventListener('change', onSpacingChange);
   el.spacingUnit.addEventListener('change', onSpacingChange);
 
-  el.exportMirrorChk.addEventListener('change', () => {
-    state.exportMirror = el.exportMirrorChk.checked;
-    saveStorage();
-  });
+  el.exportMirrorChk.addEventListener('change', () => { state.exportMirror = el.exportMirrorChk.checked; saveStorage(); });
+  el.exportTrimRollChk.addEventListener('change', () => { state.exportTrimRoll = el.exportTrimRollChk.checked; saveStorage(); });
 
   el.btnSavePreset.addEventListener('click', () => {
     const name = el.savePresetName.value.trim();
-    if (!name) {
-      showToast('Enter a preset name first.');
-      return;
-    }
+    if (!name) { showToast('Enter a preset name first.'); return; }
     const spec = getSheetSpec();
-    const wVal = state.presetKey === 'custom' ? state.customW : Number(spec.wIn.toFixed(2));
-    const hVal = state.presetKey === 'custom' ? state.customH : Number(spec.hIn.toFixed(2));
-    const uVal = state.presetKey === 'custom' ? state.customUnit : 'in';
-
     state.savedPresets.push({
       id: nextUid('pre'),
       name,
-      w: wVal,
-      h: hVal,
-      unit: uVal,
+      w: state.presetKey === 'custom' ? state.customW : Number(spec.wIn.toFixed(2)),
+      h: state.presetKey === 'custom' ? state.customH : Number(spec.hIn.toFixed(2)),
+      unit: state.presetKey === 'custom' ? state.customUnit : 'in',
       marginVal: state.marginVal,
       gapVal: state.gapVal,
       spacingUnit: state.spacingUnit
@@ -2380,8 +4385,7 @@
     showToast(`Saved preset "${name}"`);
   });
 
-  el.btnAutoPack.addEventListener('click', autoPackAll);
-  el.btnFillSpace.addEventListener('click', fillRemainingSpace);
+  el.btnAutoPack.addEventListener('click', () => autoPackAll());
   el.btnExportCurrent.addEventListener('click', () => exportSheets([state.currentSheetIdx]));
   el.btnExportAll.addEventListener('click', () => exportSheets(state.sheets.map((_, i) => i)));
 
@@ -2389,6 +4393,7 @@
     if (state.currentSheetIdx > 0) {
       state.currentSheetIdx--;
       state.selectedItemUid = null;
+      recomputeCollisions();
       updateAllUI();
     }
   });
@@ -2396,6 +4401,7 @@
     if (state.currentSheetIdx < state.sheets.length - 1) {
       state.currentSheetIdx++;
       state.selectedItemUid = null;
+      recomputeCollisions();
       updateAllUI();
     }
   });
@@ -2406,68 +4412,121 @@
     saveStorage();
     renderPreview();
   });
-
+  el.btnToggleSnap.addEventListener('click', () => {
+    state.snapEnabled = !state.snapEnabled;
+    el.btnToggleSnap.classList.toggle('active', state.snapEnabled);
+    saveStorage();
+  });
   el.btnToggleMirror.addEventListener('click', () => {
     state.mirrorPreview = !state.mirrorPreview;
     el.btnToggleMirror.classList.toggle('active', state.mirrorPreview);
     renderPreview();
   });
 
+  el.btnUndo.addEventListener('click', performUndo);
+  el.btnRedo.addEventListener('click', performRedo);
+
   el.btnClearSheet.addEventListener('click', () => {
+    const cur = state.sheets[state.currentSheetIdx] || [];
+    if (cur.length === 0) return;
+    pushUndo();
     state.sheets[state.currentSheetIdx] = [];
     state.selectedItemUid = null;
+    recomputeCollisions();
     updateAllUI();
+    showToast('Cleared sheet (Ctrl/Cmd+Z to undo).');
   });
 
   el.btnZoomIn.addEventListener('click', () => zoomBy(1.25));
   el.btnZoomOut.addEventListener('click', () => zoomBy(0.8));
   el.btnZoomFit.addEventListener('click', fitSheetToViewport);
 
-  el.btnSelRotate.addEventListener('click', () => {
+  function rotateSelectedBy(deltaDeg) {
     const items = state.sheets[state.currentSheetIdx] || [];
     const it = items.find(x => x.uid === state.selectedItemUid);
     if (!it) return;
+    pushUndo();
     const spec = getSheetSpec();
     const cx = it.x + it.w / 2;
     const cy = it.y + it.h / 2;
-    const nw = it.h;
-    const nh = it.w;
-    it.w = nw;
-    it.h = nh;
-    it.rotated = !it.rotated;
-    it.x = Math.max(0, Math.min(spec.pxW - it.w, Math.round(cx - nw / 2)));
-    it.y = Math.max(0, Math.min(spec.pxH - it.h, Math.round(cy - nh / 2)));
+    const nextAngle = normalizeAngle((it.angle || 0) + deltaDeg);
+    const aabb = rotatedAABB(it.baseW, it.baseH, nextAngle);
+    it.angle = nextAngle;
+    it.w = aabb.w;
+    it.h = aabb.h;
+    it.x = Math.max(0, Math.min(spec.pxW - it.w, Math.round(cx - it.w / 2)));
+    it.y = Math.max(0, Math.min(spec.pxH - it.h, Math.round(cy - it.h / 2)));
+    recomputeCollisions();
     updateStatsAndHeader();
     renderPreview();
+  }
+
+  el.btnSelRotCCW.addEventListener('click', () => rotateSelectedBy(-90));
+  el.btnSelRotate.addEventListener('click', () => rotateSelectedBy(90));
+
+  el.btnSelLock.addEventListener('click', () => {
+    const items = state.sheets[state.currentSheetIdx] || [];
+    const it = items.find(x => x.uid === state.selectedItemUid);
+    if (!it) return;
+    pushUndo();
+    it.locked = !it.locked;
+    updateStatsAndHeader();
+    renderPreview();
+    showToast(it.locked ? 'Pinned item — Auto-Pack will nest around it.' : 'Unpinned item.');
   });
 
   el.btnSelDup.addEventListener('click', () => {
     const items = state.sheets[state.currentSheetIdx] || [];
     const it = items.find(x => x.uid === state.selectedItemUid);
     if (!it) return;
+    pushUndo();
     const spec = getSheetSpec();
     const copy = {
       ...it,
       uid: nextUid('item'),
-      x: Math.min(spec.pxW - it.w, it.x + Math.max(30, spec.gapPx)),
-      y: Math.min(spec.pxH - it.h, it.y + Math.max(30, spec.gapPx))
+      locked: false,
+      x: Math.min(spec.pxW - it.w, it.x + Math.max(40, spec.gapPx)),
+      y: Math.min(spec.pxH - it.h, it.y + Math.max(40, spec.gapPx))
     };
     items.push(copy);
     state.selectedItemUid = copy.uid;
+    recomputeCollisions();
     updateStatsAndHeader();
     renderPreview();
   });
 
   el.btnSelDelete.addEventListener('click', () => {
     const items = state.sheets[state.currentSheetIdx] || [];
+    if (!state.selectedItemUid) return;
+    pushUndo();
     state.sheets[state.currentSheetIdx] = items.filter(x => x.uid !== state.selectedItemUid);
     state.selectedItemUid = null;
+    recomputeCollisions();
     updateStatsAndHeader();
     renderPreview();
   });
 
   window.addEventListener('keydown', (e) => {
     if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+
+    // Global shortcuts
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') {
+      e.preventDefault();
+      if (e.shiftKey) performRedo();
+      else performUndo();
+      return;
+    }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'y') {
+      e.preventDefault();
+      performRedo();
+      return;
+    }
+    if (e.key === '0') {
+      e.preventDefault();
+      fitSheetToViewport();
+      return;
+    }
+
     if (!state.selectedItemUid) return;
     const items = state.sheets[state.currentSheetIdx] || [];
     const it = items.find(x => x.uid === state.selectedItemUid);
@@ -2478,24 +4537,34 @@
     if (e.key === 'Delete' || e.key === 'Backspace') {
       e.preventDefault();
       el.btnSelDelete.click();
+    } else if (e.key.toLowerCase() === 'r') {
+      e.preventDefault();
+      rotateSelectedBy(e.shiftKey ? -90 : 90);
+    } else if (e.key.toLowerCase() === 'd') {
+      e.preventDefault();
+      el.btnSelDup.click();
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
       it.x = Math.max(0, it.x - (state.mirrorPreview ? -step : step));
+      recomputeCollisions();
       updateStatsAndHeader();
       renderPreview();
     } else if (e.key === 'ArrowRight') {
       e.preventDefault();
       it.x = Math.min(spec.pxW - it.w, it.x + (state.mirrorPreview ? -step : step));
+      recomputeCollisions();
       updateStatsAndHeader();
       renderPreview();
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       it.y = Math.max(0, it.y - step);
+      recomputeCollisions();
       updateStatsAndHeader();
       renderPreview();
     } else if (e.key === 'ArrowDown') {
       e.preventDefault();
       it.y = Math.min(spec.pxH - it.h, it.y + step);
+      recomputeCollisions();
       updateStatsAndHeader();
       renderPreview();
     }
@@ -2503,15 +4572,29 @@
 
   window.addEventListener('resize', () => fitSheetToViewport());
 
+  // Expose minimal read-only inspection API for automated verification
+  window.__LAYOUT_STUDIO__ = {
+    getState: () => state,
+    getSheetSpec,
+    autoPackAll,
+    repeatWholeSetToFillSheet,
+    fillGapsWithDesigns,
+    renderSheetToPngBlob,
+    inject300DpiMetadata,
+    splitDesignIntoSeparateGraphics,
+    trimSheetHeightToContent,
+    recomputeCollisions
+  };
+
   /* ============================================================================
-   * 11. INITIALIZATION
+   * 13. INITIALIZATION
    * ========================================================================== */
   loadStorage();
   applyTheme();
   syncSheetInputs();
   setDesignUnit(state.designUnit);
-  el.btnToggleGuides.classList.toggle('active', state.showGuides);
   renderSavedPresets();
+  updateUndoButtons();
   updateAllUI();
   requestAnimationFrame(() => fitSheetToViewport());
 })();

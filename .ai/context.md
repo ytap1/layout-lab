@@ -3,20 +3,20 @@
 > Single source of truth Claude reads at the start of every session.
 > Keep under ~150 lines. Link out instead of inlining.
 
-Last updated: 2026-12-27
+Last updated: 2026-12-31
 
 ## What This Is
 
-`layout-lab` (DTF Gang Sheet Studio) is a self-contained single-file web app for DTF (Direct-to-Film) gang sheet auto-layout and 300 DPI print preparation.
+`layout-lab` (Layout Studio) is a self-contained single-file web app for DTF (Direct-to-Film) gang sheet true-shape auto-nesting and 300 DPI transparent PNG print preparation.
 
-- **Problem:** Manually arranging multiple DTF designs onto 1m rolls or A3/A4 sheets without overlap, DPI loss, or wasted film is slow and error-prone.
-- **User:** DTF print shop operators and apparel creators preparing print-ready transparent PNG gang sheets on desktop or mobile.
-- **Success:** Upload artwork, auto-pack onto exact 300 DPI presets with cut-gaps, and export print-ready transparent PNGs with `pHYs` 300 DPI metadata.
+- **Problem:** Manually dragging, shrinking, rotating, and tucking transparent graphics into dead space on 1m rolls or A3/A4 sheets without overlap, DPI loss, or wasted film is slow and tedious.
+- **User:** DTF print shop operators and apparel creators preparing print-ready transparent RGBA PNG gang sheets on desktop or mobile.
+- **Success:** Drop or paste transparent artwork, auto-trim empty margins, true-shape nest into transparent pockets (with filler tucking and roll-repeat), and export lossless 300 DPI transparent RGBA PNGs with clean `pHYs` metadata.
 
 ## Current State
 
-- **Phase:** alpha
-- **Version:** 0.1.0
+- **Phase:** beta
+- **Version:** 0.2.0
 - **Deployed?** Ready for GitHub Pages (`index.html` at root)
 - **Users?** Owner / DTF print prep workflow
 - **Known broken:** None.
@@ -24,8 +24,9 @@ Last updated: 2026-12-27
 ## Stack
 
 - Vanilla HTML5, CSS3, ES2020+ JavaScript (single-file `index.html`, zero build step, zero external dependencies).
-- HTML5 Canvas 2D + `CompressionStream('deflate')` fallback for memory-safe tiled PNG export.
-- `localStorage` for theme, sheet settings, and custom presets.
+- Bitset occupancy-grid True-Shape Alpha-Mask Nester + MaxRects Box Packer.
+- HTML5 Canvas 2D + streaming `CompressionStream('deflate')` fallback for low-memory tiled RGBA PNG export.
+- `localStorage` for theme, packing mode, backdrop, sheet settings, and custom presets.
 - Deploy target: GitHub Pages.
 
 ## Key Constraints
