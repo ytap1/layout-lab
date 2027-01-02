@@ -368,12 +368,17 @@ export function clientToSheetCoords(clientX, clientY) {
 
 export function hitTestSelectionHandles(pt, item) {
   const h = getSelectionHandles(item);
-  const hitR = h.r * 1.9;
-  if (Math.hypot(pt.x - h.rotate.x, pt.y - h.rotate.y) <= hitR * 1.2) {
+  const rotHitR = h.r * 1.9;
+  if (Math.hypot(pt.x - h.rotate.x, pt.y - h.rotate.y) <= rotHitR * 1.2) {
     return 'rotate';
   }
+  // Cap corner hitboxes on small/zoomed-out items so clicking the middle drags instead of resizing
+  const cornerHitR = Math.min(
+    h.r * 1.6,
+    Math.max(h.r * 0.65, Math.min(item.w, item.h) * 0.28)
+  );
   for (const c of h.corners) {
-    if (Math.abs(pt.x - c.x) <= hitR && Math.abs(pt.y - c.y) <= hitR) {
+    if (Math.abs(pt.x - c.x) <= cornerHitR && Math.abs(pt.y - c.y) <= cornerHitR) {
       return c.id;
     }
   }

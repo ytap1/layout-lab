@@ -88,3 +88,28 @@ Split `index.html` into a lean HTML shell (~487 lines), `styles.css`, and 8 focu
 ### Consequences
 - **Positive:** clean module boundaries, faster targeted edits, smaller context per change, and easier future unit testing of `packer.js`, `image-ops.js`, and `export-png.js`.
 - **Negative:** native ES modules require HTTP/HTTPS (GitHub Pages or `python3 -m http.server 8765`) rather than raw `file://` double-click; mitigated with an inline `#fileProtoBanner` explanation.
+
+---
+
+## ADR-0003: Permanent 3-layer test harness (`lint` + `node --test` + Playwright) & GitHub Actions CI
+
+- **Date:** 2027-01-02
+- **Status:** Accepted
+
+### Context
+One-off ad-hoc manual/agent checks missed cross-feature regressions (e.g., sidebar resize not syncing after Merge, blurry capped preview canvas, oversized corner hitboxes at 3% zoom, mobile tap-target heights, and slicing errors after modularizing).
+
+### Decision
+Add a permanent, structured test suite while keeping the deployed app 100% zero-dependency:
+- `tests/helpers/lint-check.mjs` — JS syntax + static ES module import/export link audit.
+- `tests/unit/*.test.js` — zero-dependency `node --test` unit tests directly importing `js/*.js` (via lightweight `byId()` DOM guards in `js/state.js`).
+- `tests/e2e/*.spec.js` — reusable Playwright regression specs covering full user journeys, visual/Retina sharpness invariants, 300 DPI RGBA PNG export verification, and desktop + mobile layout invariants.
+- `.github/workflows/ci.yml` — runs all three layers automatically on every push to `main` and every pull request.
+
+### Alternatives Considered
+- **Continue ad-hoc agent QA:** slow, non-reusable, and misses seams between old and new features.
+- **Add Jest/Vitest/bundlers:** unnecessary since Node's built-in `node --test` runs directly on native ES modules in ~40 ms.
+
+### Consequences
+- **Positive:** full regression suite runs in ~5 seconds locally (`npm test`) and automatically in CI; immediately caught 3 real bugs (favicon 404, 36px mobile tool buttons, and giant corner hitboxes at 3% zoom).
+- **Negative:** adds dev-only `package.json` / `package-lock.json` (`@playwright/test`); deployed site remains completely zero-dependency.

@@ -39,6 +39,7 @@ Last updated: 2027-01-02
 
 - **Main file(s):** `index.html`, `styles.css`, `js/app.js`
 - **Core modules:** `js/state.js`, `js/image-ops.js`, `js/packer.js`, `js/canvas-stage.js`, `js/art-editor.js`, `js/layers.js`, `js/export-png.js`
+- **Tests & CI:** `tests/unit/*.test.js` (`node --test`), `tests/e2e/*.spec.js` (Playwright), `.github/workflows/ci.yml`
 - **Docs:** `README.md`, `CHANGELOG.md`, `docs/architecture.md`, `.ai/decisions.md`
 
 ## See Also

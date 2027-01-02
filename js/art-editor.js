@@ -360,6 +360,7 @@ export function openDesignEditor(designId) {
   edPopulateDesignSelect();
   edUpdateUI();
   edStartMants();
+  edFitToViewport();
   requestAnimationFrame(() => edFitToViewport());
 }
 

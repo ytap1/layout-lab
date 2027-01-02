@@ -1340,6 +1340,7 @@ button, input, select {
   }
 
   .ed-toolbar .btn,
+  .ed-toolbar .seg-btn,
   .ed-subbar .btn,
   .editor-header .btn,
   .editor-footer .btn {

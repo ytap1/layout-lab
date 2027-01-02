@@ -42,3 +42,8 @@ htmlcov/
 
 # Personal Hub handoff
 .personal-hub.json
+
+# Playwright reports & artifacts
+playwright-report/
+test-results/
+blob-report/

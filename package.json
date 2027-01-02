@@ -1,0 +1,19 @@
+{
+  "name": "layout-lab",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Layout Studio — zero-dependency DTF gang sheet auto-layout, art editor, and 300 DPI transparent PNG export (devDependencies are test-only).",
+  "type": "module",
+  "scripts": {
+    "serve": "node tests/helpers/static-server.mjs 8765",
+    "test:lint": "node tests/helpers/lint-check.mjs",
+    "test:unit": "node --test tests/unit/*.test.js",
+    "test:e2e": "playwright test",
+    "test:e2e:headed": "playwright test --headed",
+    "test:e2e:ui": "playwright test --ui",
+    "test": "npm run test:lint && npm run test:unit && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0"
+  }
+}

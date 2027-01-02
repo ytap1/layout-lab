@@ -26,10 +26,24 @@ See [docs/workflow.md](./docs/workflow.md) for the full working model.
 - **Interactive Canvas Editor**: alpha-aware click selection (picks graphics tucked inside transparent corners), on-canvas corner resize & rotation handles, magnetic edge/cut-gap snapping with live alignment lines, real-time alpha overlap detection, item pinning (`Pin`), 40-step Undo/Redo, pinch-to-zoom, and preview backdrop switcher (`Mid Checker` shows both white and black ink clearly).
 - Exact 300 DPI DTF presets (`A4`, `A3`, `1m Standard 22"×39"`, `1m Wide 60×100cm`, `1m Narrow 30×100cm`, `Custom`), optional trimmed-roll export, dark/light theme, mobile bottom navigation (`>=44px` tap targets), and `localStorage` persistence.
 
+## Automated Tests (CI + Local)
+
+The app itself remains **zero-dependency and zero-build** (`index.html`, `styles.css`, `js/*.js`). `@playwright/test` is a dev-only test dependency.
+
+```bash
+npm run test:lint   # JS syntax + static ES module link check
+npm run test:unit   # Zero-dependency Node unit tests (~40 ms)
+npm run test:e2e    # Reusable Playwright regression suite (desktop + mobile)
+npm test            # Runs all three suites (~5 s)
+```
+
+- **GitHub Actions CI** (`.github/workflows/ci.yml`) runs `lint` + `unit` + `e2e` automatically on every push to `main` and every pull request.
+- Every bug fix gets a permanent assertion in `tests/unit/` or `tests/e2e/` so regressions cannot slip back in.
+
 ## What's Next
 
 - [ ] Enable GitHub Pages on `main` branch if not already enabled.
-- [ ] Optional: add SVG/PDF vector import or batch ZIP export for multi-sheet jobs.
+- [ ] Optional: add SVG/PDF vector import, batch ZIP export for multi-sheet jobs, or project save/load.
 
 ## Documentation
 

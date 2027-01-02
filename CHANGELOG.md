@@ -10,6 +10,8 @@ Categories: **Added**, **Changed**, **Deprecated**, **Removed**, **Fixed**, **Se
 ## [Unreleased]
 
 ### Added
+- **Automated Test Suite & CI**: added `tests/helpers/lint-check.mjs` (syntax + ES module link check), `tests/unit/*.test.js` (zero-dependency `node --test` suite for state/selection/undo, MaxRects & True-Shape pocket nesting, and 300 DPI `pHYs` PNG export), `tests/e2e/*.spec.js` (reusable Playwright regression specs covering core workflows, sidebar live-resize seams, Retina sharpness, 300 DPI RGBA export, Quick Art Editor, Layers/Groups/Merge, and mobile layout invariants), and `.github/workflows/ci.yml`. App itself stays 100% zero-dependency.
+- **Inline SVG Favicon**: eliminated browser `/favicon.ico` 404 console errors.
 - **Layers, Multi-Select, Groups & Merge to 1 Design**: added a `Layers` sidebar tab (plus 4-button mobile bottom nav), top-to-bottom Z-order controls (`▲`/`▼`), `Shift+Click` / `Shift+Drag` marquee multi-select, `↔ Center H` alignment, `Group` / `Ungroup` (`Ctrl/Cmd+G` / `Shift+G`) with rigid multi-drag, proportional corner scaling, independent group duplication/copy-paste, and suppressed internal overlap warnings. Added lossless **`✨ Merge to 1 Design`** (`Combined-N.png`) that flattens selected layers into one transparent reusable design and drops component quantities so `Copy Qty` and `Auto-Pack` multiply the combined artwork cleanly.
 - **Built-in Quick Art Editor**: lossless RGBA modal accessible from each design card (`✏ Edit`), thumbnail double-click, or the main inspector bar (`✏ Edit Art`). Includes rectangle Select (`Clear`, `Crop to Selection`, `Extract as New Design`, `All`, `Deselect`), Crop (8-handle box with rule-of-thirds overlay and `Save Crop as New`), Eraser Brush (adjustable size & softness), Magic Color Eraser (tolerance + contiguous toggle), cross-design Copy/Cut/Paste into a movable/resizable/rotatable floating layer with `↔ Center H`, `↓ Place Below`, `↑ Place Above`, and automatic canvas expansion, Rotate 90° CW/CCW, Flip H/V, Auto-Trim, +15% Padding, Reset Original, 25-step Undo/Redo, pinch/wheel zoom, keyboard shortcuts, and `Save Changes` / `+ Save as New`.
 - **Main-Sheet Copy/Paste**: `Ctrl/Cmd+C` copies the selected placed item (and its image to the shared app clipboard); `Ctrl/Cmd+V` pastes internal clipboard items when no OS image file is present.
@@ -24,6 +26,9 @@ Categories: **Added**, **Changed**, **Deprecated**, **Removed**, **Fixed**, **Se
 - Updated `inject300DpiMetadata` to strip any pre-existing `pHYs` chunk before inserting 300 DPI (`11811 px/m`) metadata.
 
 ### Fixed
+- Capped canvas corner resize hitboxes relative to item size in `js/canvas-stage.js` so clicking near the center of small items on zoomed-out rolls drags them cleanly instead of accidentally triggering resize.
+- Enforced `>=44px` tap-target height on `.ed-toolbar .seg-btn` tool buttons on mobile viewports (`styles.css`).
+- Fit Quick Art Editor viewport synchronously on open (`js/art-editor.js`) to eliminate the 1-frame zoom jump.
 - Changing a design's `Width`, `Height`, quick size chips, or `Native` button in the sidebar now immediately resizes all placed copies of that design on the workspace (with Undo support and live collision/stats updates) without needing to click `Auto-Pack` first.
 - Upgraded the main gang sheet preview (`#previewCanvas`) to viewport-native high-DPI (Retina) rendering with a cached screen-space checkerboard pattern and off-screen item culling, eliminating blurriness when zooming in on cropped/detailed artwork on large rolls.
 - Fixed multi-file upload callback hanging when one file failed to load.

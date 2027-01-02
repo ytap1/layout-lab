@@ -50,7 +50,6 @@ Do not do these without first updating `.ai/decisions.md`.
 3. **Types / schemas updated?**
 4. **Docs updated?** If public-facing behavior changed: `README.md`,
    `.ai/context.md`, or `docs/`.
-5. **Verifiable locally or in CI?** If the change isn't testable without
-   running the full app, say so explicitly.
+5. **Verifiable locally or in CI?** Run `npm test` (lint + unit + Playwright E2E) before pushing. Every bug fix gets a permanent regression test in `tests/unit/` or `tests/e2e/` — never rely on one-off ad-hoc scripts.
 6. **Diff minimal?** No drive-by renames, no unrelated formatting.
 7. **Removed what you replaced?** No dead code, no commented-out blocks.
