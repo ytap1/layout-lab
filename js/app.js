@@ -268,6 +268,32 @@ function cloneDesignVariant(sourceDesign) {
   showToast(`Added "${variant.name}" (${newW}" wide) — great for tucking into gaps!`);
 }
 
+function syncPlacedItemsToDesignSize(design) {
+  if (state.autoRepack) return;
+  const spec = getSheetSpec();
+  const newBaseW = Math.max(15, Math.round(design.wIn * DPI));
+  const newBaseH = Math.max(15, Math.round(design.hIn * DPI));
+  const hasPlaced = state.sheets.some(sh => sh.some(it => it.designId === design.id));
+  if (!hasPlaced) return;
+
+  pushUndo();
+  for (const sh of state.sheets) {
+    for (const it of sh) {
+      if (it.designId !== design.id) continue;
+      const aabb = rotatedAABB(newBaseW, newBaseH, it.angle);
+      it.baseW = newBaseW;
+      it.baseH = newBaseH;
+      it.w = aabb.w;
+      it.h = aabb.h;
+      it.x = Math.max(0, Math.min(Math.max(0, spec.pxW - it.w), it.x));
+      it.y = Math.max(0, Math.min(Math.max(0, spec.pxH - it.h), it.y));
+    }
+  }
+  recomputeCollisions();
+  updateStatsAndHeader();
+  renderPreview();
+}
+
 function maybeAutoRepack() {
   state.dirtySincePack = true;
   if (state.autoRepack) {
@@ -406,6 +432,7 @@ function renderDesignsList() {
       d.wIn = Number(newWIn.toFixed(3));
       state.selectedDesignId = d.id;
       renderDesignsList();
+      syncPlacedItemsToDesignSize(d);
       maybeAutoRepack();
     });
 
@@ -416,6 +443,7 @@ function renderDesignsList() {
       d.hIn = Number(newHIn.toFixed(3));
       state.selectedDesignId = d.id;
       renderDesignsList();
+      syncPlacedItemsToDesignSize(d);
       maybeAutoRepack();
     });
 
@@ -436,6 +464,7 @@ function renderDesignsList() {
         d.hIn = Number((newW * (d.natH / d.natW)).toFixed(3));
         state.selectedDesignId = d.id;
         renderDesignsList();
+        syncPlacedItemsToDesignSize(d);
         maybeAutoRepack();
       });
     });
@@ -444,6 +473,7 @@ function renderDesignsList() {
       d.wIn = Number((d.natW / DPI).toFixed(3));
       d.hIn = Number((d.natH / DPI).toFixed(3));
       renderDesignsList();
+      syncPlacedItemsToDesignSize(d);
       maybeAutoRepack();
     });
 

@@ -24,6 +24,7 @@ Categories: **Added**, **Changed**, **Deprecated**, **Removed**, **Fixed**, **Se
 - Updated `inject300DpiMetadata` to strip any pre-existing `pHYs` chunk before inserting 300 DPI (`11811 px/m`) metadata.
 
 ### Fixed
+- Changing a design's `Width`, `Height`, quick size chips, or `Native` button in the sidebar now immediately resizes all placed copies of that design on the workspace (with Undo support and live collision/stats updates) without needing to click `Auto-Pack` first.
 - Upgraded the main gang sheet preview (`#previewCanvas`) to viewport-native high-DPI (Retina) rendering with a cached screen-space checkerboard pattern and off-screen item culling, eliminating blurriness when zooming in on cropped/detailed artwork on large rolls.
 - Fixed multi-file upload callback hanging when one file failed to load.
 - Fixed `Placed / Requested` counter not updating on quantity +/- clicks and staying stuck at historical maxima.
