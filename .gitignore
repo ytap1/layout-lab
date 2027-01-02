@@ -39,3 +39,6 @@ build/
 .coverage
 coverage/
 htmlcov/
+
+# Personal Hub handoff
+.personal-hub.json

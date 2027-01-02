@@ -3,7 +3,7 @@
 > Single source of truth Claude reads at the start of every session.
 > Keep under ~150 lines. Link out instead of inlining.
 
-Last updated: 2026-12-31
+Last updated: 2027-01-02
 
 ## What This Is
 
@@ -11,7 +11,7 @@ Last updated: 2026-12-31
 
 - **Problem:** Manually dragging, shrinking, rotating, and tucking transparent graphics into dead space on 1m rolls or A3/A4 sheets without overlap, DPI loss, or wasted film is slow and tedious.
 - **User:** DTF print shop operators and apparel creators preparing print-ready transparent RGBA PNG gang sheets on desktop or mobile.
-- **Success:** Drop or paste transparent artwork, auto-trim empty margins, true-shape nest into transparent pockets (with filler tucking and roll-repeat), and export lossless 300 DPI transparent RGBA PNGs with clean `pHYs` metadata.
+- **Success:** Drop or paste transparent artwork, edit/composite designs in the Quick Art Editor, organize/group/merge multi-layer compositions into reusable designs (`Layers` tab), true-shape nest into transparent pockets (with filler tucking and roll-repeat), and export lossless 300 DPI transparent RGBA PNGs with clean `pHYs` metadata.
 
 ## Current State
 

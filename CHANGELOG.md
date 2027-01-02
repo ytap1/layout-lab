@@ -10,6 +10,9 @@ Categories: **Added**, **Changed**, **Deprecated**, **Removed**, **Fixed**, **Se
 ## [Unreleased]
 
 ### Added
+- **Layers, Multi-Select, Groups & Merge to 1 Design**: added a `Layers` sidebar tab (plus 4-button mobile bottom nav), top-to-bottom Z-order controls (`▲`/`▼`), `Shift+Click` / `Shift+Drag` marquee multi-select, `↔ Center H` alignment, `Group` / `Ungroup` (`Ctrl/Cmd+G` / `Shift+G`) with rigid multi-drag, proportional corner scaling, independent group duplication/copy-paste, and suppressed internal overlap warnings. Added lossless **`✨ Merge to 1 Design`** (`Combined-N.png`) that flattens selected layers into one transparent reusable design and drops component quantities so `Copy Qty` and `Auto-Pack` multiply the combined artwork cleanly.
+- **Built-in Quick Art Editor**: lossless RGBA modal accessible from each design card (`✏ Edit`), thumbnail double-click, or the main inspector bar (`✏ Edit Art`). Includes rectangle Select (`Clear`, `Crop to Selection`, `Extract as New Design`, `All`, `Deselect`), Crop (8-handle box with rule-of-thirds overlay and `Save Crop as New`), Eraser Brush (adjustable size & softness), Magic Color Eraser (tolerance + contiguous toggle), cross-design Copy/Cut/Paste into a movable/resizable/rotatable floating layer with `↔ Center H`, `↓ Place Below`, `↑ Place Above`, and automatic canvas expansion, Rotate 90° CW/CCW, Flip H/V, Auto-Trim, +15% Padding, Reset Original, 25-step Undo/Redo, pinch/wheel zoom, keyboard shortcuts, and `Save Changes` / `+ Save as New`.
+- **Main-Sheet Copy/Paste**: `Ctrl/Cmd+C` copies the selected placed item (and its image to the shared app clipboard); `Ctrl/Cmd+V` pastes internal clipboard items when no OS image file is present.
 - **True-Shape Alpha-Mask Nesting**: bitset occupancy-grid nesting (`0°/90°/180°/270°` + optional `45°` diagonal) that tucks small graphics inside concave transparent pockets while preserving exact cut-gap clearance, alongside Straight-Cut Box mode.
 - **Transparency & Extraction Tools**: automatic transparent margin trimming (toggleable per design), multi-graphic transparent PNG splitting (`Split`), solid background removal for opaque uploads (`Remove BG`), single-design transparent PNG download, and guaranteed lossless 300 DPI RGBA PNG export.
 - **Maximize Space Workflows**: `Smart Tuck Fillers`, `Fill with Selected`, `Repeat Whole Set to Fill Roll`, `Trim Sheet Height to Content`, `+ Small Size` variant cloning, quick DTF size chips, `+ Add to Sheet`, drop-anywhere upload, and clipboard paste (`Ctrl/Cmd+V`).
@@ -20,6 +23,7 @@ Categories: **Added**, **Changed**, **Deprecated**, **Removed**, **Fixed**, **Se
 - Updated `inject300DpiMetadata` to strip any pre-existing `pHYs` chunk before inserting 300 DPI (`11811 px/m`) metadata.
 
 ### Fixed
+- Upgraded the main gang sheet preview (`#previewCanvas`) to viewport-native high-DPI (Retina) rendering with a cached screen-space checkerboard pattern and off-screen item culling, eliminating blurriness when zooming in on cropped/detailed artwork on large rolls.
 - Fixed multi-file upload callback hanging when one file failed to load.
 - Fixed `Placed / Requested` counter not updating on quantity +/- clicks and staying stuck at historical maxima.
 - Fixed `Clear` sheet action having no undo recovery.

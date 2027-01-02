@@ -374,19 +374,22 @@
 
   .sidebar-tabs {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, 1fr);
     border-bottom: 1px solid var(--border);
     flex-shrink: 0;
   }
 
   .tab-btn {
     min-height: var(--tap);
+    padding: 0 6px;
+    font-size: 12.5px;
     border: none;
     background: transparent;
     color: var(--text-muted);
     font-weight: 600;
     cursor: pointer;
     border-bottom: 2px solid transparent;
+    white-space: nowrap;
     transition: color 0.15s, border-color 0.15s, background 0.15s;
   }
 
@@ -799,15 +802,14 @@
 
   .canvas-holder {
     position: absolute;
-    top: 0;
-    left: 0;
-    transform-origin: 0 0;
-    box-shadow: var(--sheet-shadow);
+    inset: 0;
+    pointer-events: none;
   }
 
   #previewCanvas {
     display: block;
-    border-radius: 2px;
+    width: 100%;
+    height: 100%;
   }
 
   .sheet-pager {
@@ -856,10 +858,137 @@
     font-weight: 700;
   }
 
+  /* ── LAYERS PANEL ── */
+  .layer-toolbar {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .layer-toolbar-row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .layer-toolbar-row .btn {
+    flex: 1;
+    min-width: auto;
+    min-height: 36px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
+  .layer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .layer-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .layer-row:hover {
+    background: var(--surface-3);
+  }
+
+  .layer-row.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .layer-row.grouped.selected {
+    border-color: var(--teal);
+  }
+
+  .layer-chk {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .layer-thumb {
+    width: 34px;
+    height: 34px;
+    border-radius: 5px;
+    border: 1px solid var(--border);
+    background-image:
+      linear-gradient(45deg, var(--checker-a) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--checker-a) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--checker-a) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--checker-a) 75%);
+    background-size: 10px 10px;
+    background-position: 0 0, 0 5px, 5px -5px, -5px 0;
+    background-color: var(--checker-b);
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .layer-meta {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .layer-name {
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .layer-sub {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: var(--mono);
+  }
+
+  .layer-group-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--teal-soft);
+    color: var(--teal);
+    font-family: var(--font);
+  }
+
+  .layer-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+
+  .layer-actions .btn {
+    min-height: 24px;
+    min-width: 28px;
+    padding: 0 4px;
+    font-size: 10px;
+    border-radius: 5px;
+  }
+
   /* ── MOBILE NAVIGATION & RESPONSIVE ── */
   .mobile-nav {
     display: none;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     background: var(--surface);
     border-top: 1px solid var(--border);
     flex-shrink: 0;
@@ -925,6 +1054,249 @@
     display: none !important;
   }
 
+  /* ── QUICK ART EDITOR MODAL ── */
+  .editor-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(8, 10, 15, 0.78);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+
+  .editor-shell {
+    width: min(1240px, 100%);
+    height: min(860px, 100%);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  }
+
+  .editor-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 12px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+
+  .editor-title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .editor-title {
+    font-weight: 800;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .editor-design-select {
+    max-width: 240px;
+    min-height: 40px;
+    height: 40px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .editor-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .ed-toolbar,
+  .ed-subbar {
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    padding: 6px 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .ed-subbar {
+    min-height: 50px;
+    background: var(--surface);
+  }
+
+  .ed-subbar.floating-active {
+    background: var(--accent-soft);
+    border-bottom-color: var(--accent);
+  }
+
+  .ed-toolbar .btn,
+  .ed-subbar .btn,
+  .editor-header .btn,
+  .editor-footer .btn {
+    min-height: 40px;
+    min-width: 40px;
+    padding: 0 10px;
+    font-size: 12.5px;
+    flex-shrink: 0;
+  }
+
+  .ed-toolbar .seg-group {
+    flex-shrink: 0;
+  }
+
+  .ed-toolbar .seg-btn {
+    min-height: 36px;
+    padding: 0 10px;
+    font-size: 12.5px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .ed-divider {
+    width: 1px;
+    height: 24px;
+    background: var(--border);
+    margin: 0 2px;
+    flex-shrink: 0;
+  }
+
+  .ed-opts-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .ed-slider-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  .ed-slider-group input[type="range"] {
+    width: 110px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .ed-slider-val {
+    font-family: var(--mono);
+    color: var(--text);
+    min-width: 36px;
+    text-align: right;
+  }
+
+  .ed-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-left: auto;
+  }
+
+  .editor-viewport {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 1px 1px, var(--border) 1px, transparent 0);
+    background-size: 20px 20px;
+    background-color: var(--bg);
+    touch-action: none;
+    cursor: crosshair;
+    min-height: 200px;
+  }
+
+  .editor-viewport.tool-pan,
+  .editor-viewport.is-panning {
+    cursor: grab;
+  }
+
+  .editor-viewport.is-panning {
+    cursor: grabbing;
+  }
+
+  .editor-viewport.tool-magic {
+    cursor: cell;
+  }
+
+  .editor-viewport.tool-eraser {
+    cursor: none;
+  }
+
+  #editorCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+  }
+
+  .editor-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 12px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+
+  .ed-footer-left,
+  .ed-footer-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .ed-status {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-family: var(--mono);
+  }
+
+  .ed-clip-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: var(--mono);
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  .ed-clip-badge.has-data {
+    background: var(--teal-soft);
+    border-color: rgba(20, 184, 166, 0.45);
+    color: var(--teal);
+  }
+
+  .design-thumb {
+    cursor: pointer;
+  }
+
   @media (max-width: 940px) {
     .workspace {
       grid-template-columns: 1fr;
@@ -949,6 +1321,57 @@
 
     .brand-sub {
       display: none;
+    }
+
+    .editor-modal {
+      padding: 0;
+    }
+
+    .editor-shell {
+      width: 100%;
+      height: 100dvh;
+      border-radius: 0;
+      border: none;
+    }
+
+    .ed-toolbar,
+    .ed-subbar {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .ed-opts-group {
+      flex-wrap: nowrap;
+      width: auto;
+    }
+
+    .ed-toolbar .btn,
+    .ed-subbar .btn,
+    .editor-header .btn,
+    .editor-footer .btn {
+      min-height: 44px;
+      min-width: 44px;
+      flex-shrink: 0;
+      width: auto;
+    }
+
+    .ed-hint {
+      margin-left: 0;
+      white-space: nowrap;
+    }
+
+    .editor-design-select {
+      max-width: 155px;
+      padding: 0 8px;
+      font-size: 12px;
+    }
+
+    #edBackdropSelect {
+      height: 40px;
+      min-height: 40px;
+      padding: 0 8px;
+      font-size: 12px;
     }
   }
 </style>
@@ -1009,7 +1432,8 @@
     <aside id="sidebar" class="sidebar">
       <div class="sidebar-tabs">
         <button class="tab-btn active" data-tab="designs">Designs (<span id="designCountBadge">0</span>)</button>
-        <button class="tab-btn" data-tab="sheet">Sheet &amp; Packing</button>
+        <button class="tab-btn" data-tab="layers">Layers (<span id="layerCountBadge">0</span>)</button>
+        <button class="tab-btn" data-tab="sheet">Sheet</button>
       </div>
 
       <div class="sidebar-body">
@@ -1041,6 +1465,30 @@
           <div id="emptyDesignsHint" class="panel-section" style="text-align:center;color:var(--text-muted);font-size:12px;">
             Drop transparent PNGs anywhere (or paste with <strong>Ctrl/Cmd+V</strong>).<br>
             True-Shape Nesting automatically tucks small logos into transparent corners &amp; dead space!
+          </div>
+        </div>
+
+        <!-- LAYERS TAB -->
+        <div id="tab-layers" class="tab-pane hidden" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="panel-section layer-toolbar">
+            <div class="layer-toolbar-row">
+              <button id="btnLayerSelectAll" class="btn" title="Select all layers on current sheet (Ctrl/Cmd+A)">Select All</button>
+              <button id="btnLayerSelectNone" class="btn" disabled title="Clear selection (Esc)">Clear</button>
+              <button id="btnLayerAlignC" class="btn" disabled title="Align selected layers to horizontal center">↔ Center H</button>
+            </div>
+            <div class="layer-toolbar-row">
+              <button id="btnLayerGroup" class="btn btn-teal" disabled title="Group selected layers so they move &amp; duplicate together (Ctrl/Cmd+G)">🔗 Group</button>
+              <button id="btnLayerUngroup" class="btn" disabled title="Ungroup selected layers (Ctrl/Cmd+Shift+G)">🔓 Ungroup</button>
+            </div>
+            <div class="layer-toolbar-row">
+              <button id="btnLayerMerge" class="btn btn-primary" disabled title="Merge selected layers into 1 reusable transparent PNG design">✨ Merge to 1 Design</button>
+            </div>
+          </div>
+
+          <div id="layerList" class="layer-list"></div>
+          <div id="emptyLayersHint" class="panel-section" style="text-align:center;color:var(--text-muted);font-size:12px;">
+            No items placed on this sheet yet.<br>
+            Use checkboxes (or <strong>Shift+Click / Shift+Drag</strong> on the canvas) to select multiple layers, <strong>Group</strong> them, or <strong>Merge to 1 Design</strong> for multiple copies &amp; Auto-Pack!
           </div>
         </div>
 
@@ -1220,11 +1668,17 @@
       <div class="inspector-bar">
         <div id="inspectorInfo" class="inspector-info">Click an item to select, drag to move (with snap), pull corners to resize, or pull top handle to rotate.</div>
         <div id="inspectorActions" class="toolbar-group">
+          <button id="btnSelMerge" class="btn btn-sm btn-primary hidden" title="Merge selected layers into 1 reusable transparent design">✨ Merge to 1 Design</button>
+          <button id="btnSelGroup" class="btn btn-sm btn-teal hidden" title="Group or ungroup selected layers (Ctrl/Cmd+G)">🔗 Group</button>
+          <button id="btnSelAlignC" class="btn btn-sm hidden" title="Center-align selected layers horizontally">↔ Center</button>
+          <button id="btnSelEdit" class="btn btn-sm btn-teal" disabled title="Edit artwork (crop, select, copy/paste, erase)">✏ Edit Art</button>
           <button id="btnSelRotCCW" class="btn btn-sm" disabled title="Rotate -90°">↺</button>
           <button id="btnSelRotate" class="btn btn-sm" disabled title="Rotate +90° (R)">↻ 90°</button>
+          <button id="btnSelLayerUp" class="btn btn-sm" disabled title="Bring Forward">▲</button>
+          <button id="btnSelLayerDown" class="btn btn-sm" disabled title="Send Backward">▼</button>
           <button id="btnSelLock" class="btn btn-sm" disabled title="Pin item so Auto-Pack keeps it in place">📌 Pin</button>
-          <button id="btnSelDup" class="btn btn-sm" disabled title="Duplicate item (D)">⧉ Dup</button>
-          <button id="btnSelDelete" class="btn btn-sm btn-danger" disabled title="Delete item (Del)">🗑 Del</button>
+          <button id="btnSelDup" class="btn btn-sm" disabled title="Duplicate selected item(s) (D)">⧉ Dup</button>
+          <button id="btnSelDelete" class="btn btn-sm btn-danger" disabled title="Delete selected item(s) (Del)">🗑 Del</button>
         </div>
       </div>
     </main>
@@ -1234,7 +1688,8 @@
   <nav class="mobile-nav" aria-label="Workspace sections">
     <button class="mobile-nav-btn active" data-mobile-view="canvas">Canvas</button>
     <button class="mobile-nav-btn" data-mobile-view="designs">Designs</button>
-    <button class="mobile-nav-btn" data-mobile-view="sheet">Sheet &amp; Packing</button>
+    <button class="mobile-nav-btn" data-mobile-view="layers">Layers</button>
+    <button class="mobile-nav-btn" data-mobile-view="sheet">Sheet</button>
   </nav>
 </div>
 
@@ -1242,6 +1697,140 @@
   <div class="drop-overlay-box">
     <div style="font-size:22px;font-weight:800;margin-bottom:6px;">Drop Artwork Anywhere</div>
     <div style="color:var(--text-muted);font-size:13px;">PNG, JPG, WEBP — transparent backgrounds preserved &amp; auto-trimmed</div>
+  </div>
+</div>
+
+<!-- QUICK ART EDITOR MODAL -->
+<div id="editorModal" class="editor-modal hidden" role="dialog" aria-modal="true" aria-label="Quick Art Editor">
+  <div class="editor-shell">
+    <div class="editor-header">
+      <div class="editor-title-group">
+        <span class="editor-title">✏ Art Editor</span>
+        <select id="edDesignSelect" class="select select-compact editor-design-select" title="Switch design (clipboard is kept)"></select>
+        <span id="edDimsBadge" class="mono-badge">0×0 px</span>
+      </div>
+      <div class="editor-header-actions">
+        <button id="edBtnCancel" class="btn">Cancel</button>
+        <button id="edBtnSaveNew" class="btn btn-teal" title="Save edited artwork as a separate design in the sidebar">+ Save as New</button>
+        <button id="edBtnSave" class="btn btn-primary" title="Overwrite this design with your edits">✓ Save Changes</button>
+      </div>
+    </div>
+
+    <div class="ed-toolbar">
+      <div class="seg-group" role="group" aria-label="Editor tools">
+        <button id="edToolSelect" class="seg-btn active" data-ed-tool="select" title="Select box (S)">⬚ Select</button>
+        <button id="edToolCrop" class="seg-btn" data-ed-tool="crop" title="Crop canvas (C)">✂ Crop</button>
+        <button id="edToolEraser" class="seg-btn" data-ed-tool="eraser" title="Eraser brush (E)">🧹 Erase</button>
+        <button id="edToolMagic" class="seg-btn" data-ed-tool="magic" title="Magic color eraser (W)">🪄 Magic Erase</button>
+        <button id="edToolPan" class="seg-btn" data-ed-tool="pan" title="Pan viewport (H or Space)">✋ Pan</button>
+      </div>
+
+      <span class="ed-divider"></span>
+
+      <button id="edBtnCopy" class="btn" title="Copy selection or whole image (Ctrl/Cmd+C)">📋 Copy</button>
+      <button id="edBtnCut" class="btn" title="Cut selection to clipboard (Ctrl/Cmd+X)">✂ Cut</button>
+      <button id="edBtnPaste" class="btn" title="Paste clipboard as movable layer (Ctrl/Cmd+V)">📥 Paste</button>
+
+      <span class="ed-divider"></span>
+
+      <button id="edBtnRotCCW" class="btn" title="Rotate 90° counter-clockwise">↺ 90°</button>
+      <button id="edBtnRotCW" class="btn" title="Rotate 90° clockwise">↻ 90°</button>
+      <button id="edBtnFlipH" class="btn" title="Flip horizontally">⇄ Flip H</button>
+      <button id="edBtnFlipV" class="btn" title="Flip vertically">⇅ Flip V</button>
+      <button id="edBtnTrim" class="btn" title="Trim empty transparent margins">✂ Trim</button>
+      <button id="edBtnPad" class="btn" title="Add 15% transparent padding around artwork">⬚ +Pad</button>
+
+      <span class="ed-divider"></span>
+
+      <button id="edBtnUndo" class="btn" disabled title="Undo edit (Ctrl/Cmd+Z)">↩</button>
+      <button id="edBtnRedo" class="btn" disabled title="Redo edit (Ctrl/Cmd+Shift+Z)">↪</button>
+      <button id="edBtnReset" class="btn btn-danger" title="Reset to original uploaded image">Reset Orig</button>
+    </div>
+
+    <div id="edSubbar" class="ed-subbar">
+      <div id="edOptsSelect" class="ed-opts-group">
+        <button id="edBtnSelClear" class="btn btn-danger" disabled title="Erase pixels inside selection (Del)">🗑 Clear</button>
+        <button id="edBtnSelKeep" class="btn" disabled title="Crop canvas to current selection">🎯 Crop to Selection</button>
+        <button id="edBtnSelExtract" class="btn btn-teal" disabled title="Save selected area as a new design">✨ Extract as New Design</button>
+        <button id="edBtnSelAll" class="btn" title="Select entire canvas (Ctrl/Cmd+A)">All</button>
+        <button id="edBtnSelNone" class="btn" disabled title="Clear selection box (Esc)">Deselect</button>
+        <span id="edSelBadge" class="mono-badge hidden">0×0 px</span>
+        <span class="ed-hint">Drag to select · Copy text from one design, switch design, then Paste</span>
+      </div>
+
+      <div id="edOptsCrop" class="ed-opts-group hidden">
+        <span id="edCropBadge" class="mono-badge">0×0 px</span>
+        <button id="edBtnCropApply" class="btn btn-primary" title="Crop canvas to box (Enter)">✓ Apply Crop</button>
+        <button id="edBtnCropNew" class="btn btn-teal" title="Save cropped area as a new design without changing this one">✨ Save Crop as New</button>
+        <button id="edBtnCropReset" class="btn" title="Reset crop box to full canvas">Reset Box</button>
+        <span class="ed-hint">Drag corners or edges to crop · Enter to apply</span>
+      </div>
+
+      <div id="edOptsEraser" class="ed-opts-group hidden">
+        <label class="ed-slider-group">
+          <span>Size</span>
+          <input id="edBrushSize" type="range" min="4" max="200" value="36">
+          <span id="edBrushSizeVal" class="ed-slider-val">36px</span>
+        </label>
+        <label class="ed-slider-group">
+          <span>Softness</span>
+          <input id="edBrushSoft" type="range" min="0" max="100" value="15">
+          <span id="edBrushSoftVal" class="ed-slider-val">15%</span>
+        </label>
+        <span class="ed-hint">Paint to erase to transparent · [ / ] changes brush size</span>
+      </div>
+
+      <div id="edOptsMagic" class="ed-opts-group hidden">
+        <label class="ed-slider-group">
+          <span>Tolerance</span>
+          <input id="edMagicTol" type="range" min="0" max="120" value="32">
+          <span id="edMagicTolVal" class="ed-slider-val">32</span>
+        </label>
+        <label class="check-label" style="min-height:36px;">
+          <input id="edMagicContig" type="checkbox" checked>
+          <span>Contiguous</span>
+        </label>
+        <span class="ed-hint">Click any color to erase it to transparent</span>
+      </div>
+
+      <div id="edOptsPan" class="ed-opts-group hidden">
+        <span class="ed-hint" style="margin-left:0;">Drag to pan · Scroll or pinch to zoom · Press 0 to fit</span>
+      </div>
+
+      <div id="edOptsFloating" class="ed-opts-group hidden">
+        <button id="edBtnFloatCenterH" class="btn" title="Center pasted layer horizontally">↔ Center H</button>
+        <button id="edBtnFloatBelow" class="btn" title="Place pasted layer centered below existing artwork">↓ Place Below</button>
+        <button id="edBtnFloatAbove" class="btn" title="Place pasted layer centered above existing artwork">↑ Place Above</button>
+        <button id="edBtnFloatStamp" class="btn btn-primary" title="Merge pasted layer onto canvas (Enter)">✓ Apply Paste</button>
+        <button id="edBtnFloatCancel" class="btn btn-danger" title="Discard pasted layer (Esc)">✕ Cancel</button>
+        <span class="ed-hint">Drag to move · Corners to resize · Top handle to rotate (canvas auto-expands if needed)</span>
+      </div>
+    </div>
+
+    <div id="editorViewport" class="editor-viewport">
+      <canvas id="editorCanvas"></canvas>
+    </div>
+
+    <div class="editor-footer">
+      <div class="ed-footer-left">
+        <select id="edBackdropSelect" class="select select-compact" style="min-height:38px;height:38px;" title="Editor preview backdrop only">
+          <option value="mid-checker" selected>BG: Mid Checker (Best)</option>
+          <option value="dark-checker">BG: Dark Checker</option>
+          <option value="light-checker">BG: Light Checker</option>
+          <option value="dark-solid">BG: Black Shirt</option>
+          <option value="light-solid">BG: White Shirt</option>
+        </select>
+        <span id="edClipboardBadge" class="ed-clip-badge">Clipboard empty</span>
+        <span id="edStatusText" class="ed-status"></span>
+      </div>
+      <div class="ed-footer-right">
+        <button id="edBtnZoomOut" class="btn" title="Zoom out">−</button>
+        <span id="edZoomLabel" class="mono-badge" style="min-width:52px;text-align:center;">100%</span>
+        <button id="edBtnZoomIn" class="btn" title="Zoom in">+</button>
+        <button id="edBtnZoom100" class="btn" title="Actual pixels (100%)">100%</button>
+        <button id="edBtnZoomFit" class="btn" title="Fit image to editor (0)">Fit</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1337,6 +1926,8 @@
     sheets: [[]],
     currentSheetIdx: 0,
     selectedItemUid: null,
+    selectedItemUids: new Set(),
+    marqueeRect: null,
     zoom: 0.1,
     panX: 20,
     panY: 20,
@@ -1348,11 +1939,91 @@
   const MAX_HISTORY = 40;
   const history = { undo: [], redo: [] };
 
+  function syncPrimarySelection() {
+    const curItems = state.sheets[state.currentSheetIdx] || [];
+    const valid = new Set(curItems.map(it => it.uid));
+    for (const uid of Array.from(state.selectedItemUids)) {
+      if (!valid.has(uid)) state.selectedItemUids.delete(uid);
+    }
+    if (state.selectedItemUids.size === 0) {
+      state.selectedItemUid = null;
+    } else if (!state.selectedItemUids.has(state.selectedItemUid)) {
+      state.selectedItemUid = state.selectedItemUids.values().next().value;
+    }
+  }
+
+  function expandUidsWithGroups(uids) {
+    const curItems = state.sheets[state.currentSheetIdx] || [];
+    const byUid = new Map(curItems.map(it => [it.uid, it]));
+    const out = new Set();
+    const groups = new Set();
+    for (const uid of uids) {
+      const it = byUid.get(uid);
+      if (!it) continue;
+      out.add(it.uid);
+      if (it.groupId) groups.add(it.groupId);
+    }
+    if (groups.size > 0) {
+      for (const it of curItems) {
+        if (it.groupId && groups.has(it.groupId)) out.add(it.uid);
+      }
+    }
+    return out;
+  }
+
+  function setSelection(uids) {
+    state.selectedItemUids = expandUidsWithGroups(uids);
+    syncPrimarySelection();
+  }
+
+  function toggleSelection(uid) {
+    const expanded = expandUidsWithGroups([uid]);
+    if (expanded.size === 0) return;
+    if (state.selectedItemUids.has(uid)) {
+      for (const id of expanded) state.selectedItemUids.delete(id);
+    } else {
+      for (const id of expanded) state.selectedItemUids.add(id);
+    }
+    syncPrimarySelection();
+  }
+
+  function clearSelection() {
+    state.selectedItemUids.clear();
+    state.selectedItemUid = null;
+  }
+
+  function getSelectedItems() {
+    syncPrimarySelection();
+    const curItems = state.sheets[state.currentSheetIdx] || [];
+    return curItems.filter(it => state.selectedItemUids.has(it.uid));
+  }
+
+  function getSelectionBounds(items) {
+    if (!items || items.length === 0) return null;
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (const it of items) {
+      if (it.x < minX) minX = it.x;
+      if (it.y < minY) minY = it.y;
+      if (it.x + it.w > maxX) maxX = it.x + it.w;
+      if (it.y + it.h > maxY) maxY = it.y + it.h;
+    }
+    return { x: minX, y: minY, w: Math.max(1, maxX - minX), h: Math.max(1, maxY - minY) };
+  }
+
+  function areSelectedItemsSingleGroup(selItems) {
+    return (
+      selItems.length >= 2 &&
+      Boolean(selItems[0].groupId) &&
+      selItems.every(it => it.groupId === selItems[0].groupId)
+    );
+  }
+
   function snapshotSheets() {
     return {
       sheets: state.sheets.map(sh => sh.map(it => ({ ...it }))),
       currentSheetIdx: state.currentSheetIdx,
-      selectedItemUid: state.selectedItemUid
+      selectedItemUid: state.selectedItemUid,
+      selectedItemUids: Array.from(state.selectedItemUids)
     };
   }
 
@@ -1369,7 +2040,9 @@
     const prev = history.undo.pop();
     state.sheets = prev.sheets;
     state.currentSheetIdx = Math.min(prev.currentSheetIdx, Math.max(0, state.sheets.length - 1));
+    state.selectedItemUids = new Set(prev.selectedItemUids || (prev.selectedItemUid ? [prev.selectedItemUid] : []));
     state.selectedItemUid = prev.selectedItemUid;
+    syncPrimarySelection();
     recomputeCollisions();
     updateUndoButtons();
     updateAllUI();
@@ -1382,7 +2055,9 @@
     const next = history.redo.pop();
     state.sheets = next.sheets;
     state.currentSheetIdx = Math.min(next.currentSheetIdx, Math.max(0, state.sheets.length - 1));
+    state.selectedItemUids = new Set(next.selectedItemUids || (next.selectedItemUid ? [next.selectedItemUid] : []));
     state.selectedItemUid = next.selectedItemUid;
+    syncPrimarySelection();
     recomputeCollisions();
     updateUndoButtons();
     updateAllUI();
@@ -1498,6 +2173,15 @@
     unitCmBtn: document.getElementById('unitCmBtn'),
     designList: document.getElementById('designList'),
     designCountBadge: document.getElementById('designCountBadge'),
+    layerCountBadge: document.getElementById('layerCountBadge'),
+    layerList: document.getElementById('layerList'),
+    emptyLayersHint: document.getElementById('emptyLayersHint'),
+    btnLayerSelectAll: document.getElementById('btnLayerSelectAll'),
+    btnLayerSelectNone: document.getElementById('btnLayerSelectNone'),
+    btnLayerAlignC: document.getElementById('btnLayerAlignC'),
+    btnLayerGroup: document.getElementById('btnLayerGroup'),
+    btnLayerUngroup: document.getElementById('btnLayerUngroup'),
+    btnLayerMerge: document.getElementById('btnLayerMerge'),
     emptyDesignsHint: document.getElementById('emptyDesignsHint'),
     btnAutoPack: document.getElementById('btnAutoPack'),
     btnFillMenu: document.getElementById('btnFillMenu'),
@@ -1530,8 +2214,14 @@
     canvasHolder: document.getElementById('canvasHolder'),
     previewCanvas: document.getElementById('previewCanvas'),
     inspectorInfo: document.getElementById('inspectorInfo'),
+    btnSelMerge: document.getElementById('btnSelMerge'),
+    btnSelGroup: document.getElementById('btnSelGroup'),
+    btnSelAlignC: document.getElementById('btnSelAlignC'),
+    btnSelEdit: document.getElementById('btnSelEdit'),
     btnSelRotCCW: document.getElementById('btnSelRotCCW'),
     btnSelRotate: document.getElementById('btnSelRotate'),
+    btnSelLayerUp: document.getElementById('btnSelLayerUp'),
+    btnSelLayerDown: document.getElementById('btnSelLayerDown'),
     btnSelLock: document.getElementById('btnSelLock'),
     btnSelDup: document.getElementById('btnSelDup'),
     btnSelDelete: document.getElementById('btnSelDelete'),
@@ -1836,7 +2526,7 @@
     const oldNatW = design.natW || design.origW;
     const oldWIn = design.wIn;
 
-    const baseSource = (design.bgRemoved && design.bgRemovedCanvas) ? design.bgRemovedCanvas : design.origImg;
+    const baseSource = design.editedCanvas || ((design.bgRemoved && design.bgRemovedCanvas) ? design.bgRemovedCanvas : design.origImg);
     const analysis = analyzeSourceImage(baseSource);
     design.hasTransparency = analysis.hasTransparency;
     design.trimRect = analysis.trimRect;
@@ -1892,6 +2582,7 @@
         trimEnabled: true,
         bgRemovedCanvas: null,
         bgRemoved: false,
+        editedCanvas: null,
         img: tight,
         thumbUrl: makeThumbDataUrl(tight),
         natW: nw,
@@ -2345,7 +3036,7 @@
     };
   }
 
-  function createPlacedItem(designId, x, y, baseW, baseH, angle, locked = false) {
+  function createPlacedItem(designId, x, y, baseW, baseH, angle, locked = false, groupId = null) {
     const aabb = rotatedAABB(baseW, baseH, angle);
     return {
       uid: nextUid('item'),
@@ -2357,7 +3048,8 @@
       w: aabb.w,
       h: aabb.h,
       angle: normalizeAngle(angle),
-      locked
+      locked,
+      groupId
     };
   }
 
@@ -2538,7 +3230,7 @@
 
     state.sheets = packedSheets;
     state.currentSheetIdx = 0;
-    state.selectedItemUid = null;
+    clearSelection();
     state.dirtySincePack = false;
     recomputeCollisions();
     updateAllUI();
@@ -2723,7 +3415,7 @@
     }
 
     state.sheets[state.currentSheetIdx] = placedItems;
-    state.selectedItemUid = null;
+    clearSelection();
     state.dirtySincePack = false;
     recomputeCollisions();
     updateAllUI();
@@ -2763,7 +3455,7 @@
       );
     }
     curItems.push(newItem);
-    state.selectedItemUid = newItem.uid;
+    setSelection([newItem.uid]);
     recomputeCollisions();
     updateAllUI();
     showToast(hit ? `Placed "${design.name}" into open pocket.` : `Sheet full — placed "${design.name}" at center.`);
@@ -2848,6 +3540,7 @@
       if (!dA) continue;
       for (let j = i + 1; j < items.length; j++) {
         const b = items[j];
+        if (a.groupId && a.groupId === b.groupId) continue;
         const dB = designMap.get(b.designId);
         if (!dB) continue;
         if (itemsAlphaOverlap(a, dA, b, dB)) {
@@ -2904,7 +3597,7 @@
 
     // Neighbor item edges & cut-gap snaps
     for (const other of items) {
-      if (other.uid === dragItem.uid) continue;
+      if (other.uid === dragItem.uid || (dragItem.excludeUids && dragItem.excludeUids.has(other.uid))) continue;
       // Same-edge alignment
       tryX(other.x, other.x);
       tryX(other.x + other.w - dragItem.w, other.x + other.w);
@@ -2964,64 +3657,117 @@
     ctx.restore();
   }
 
+  const checkerPatternCache = { key: null, pattern: null };
+
+  function getPreviewBackdropFill(ctx, bg) {
+    if (bg === 'dark-solid') return '#0f172a';
+    if (bg === 'light-solid') return '#ffffff';
+    if (checkerPatternCache.key === bg && checkerPatternCache.pattern) {
+      return checkerPatternCache.pattern;
+    }
+    let c1 = '#64748b', c2 = '#7c8ba1'; // mid-checker
+    if (bg === 'dark-checker') { c1 = '#1c212e'; c2 = '#252c3d'; }
+    else if (bg === 'light-checker') { c1 = '#e2e8f0'; c2 = '#f8fafc'; }
+    const tile = 16;
+    const pCanvas = document.createElement('canvas');
+    pCanvas.width = tile * 2;
+    pCanvas.height = tile * 2;
+    const pCtx = pCanvas.getContext('2d');
+    pCtx.fillStyle = c1;
+    pCtx.fillRect(0, 0, tile * 2, tile * 2);
+    pCtx.fillStyle = c2;
+    pCtx.fillRect(0, 0, tile, tile);
+    pCtx.fillRect(tile, tile, tile, tile);
+    const pat = ctx.createPattern(pCanvas, 'repeat');
+    checkerPatternCache.key = bg;
+    checkerPatternCache.pattern = pat;
+    return pat || c1;
+  }
+
   function renderPreview() {
     const spec = getSheetSpec();
+    const rect = el.viewport.getBoundingClientRect();
+    if (rect.width < 2 || rect.height < 2) return;
+
     const canvas = el.previewCanvas;
     const ctx = canvas.getContext('2d');
-
-    const MAX_PREVIEW_DIM = 2400;
-    const previewScale = Math.min(1, MAX_PREVIEW_DIM / Math.max(spec.pxW, spec.pxH));
-    const cw = Math.max(1, Math.round(spec.pxW * previewScale));
-    const ch = Math.max(1, Math.round(spec.pxH * previewScale));
+    const vw = Math.max(1, Math.floor(rect.width));
+    const vh = Math.max(1, Math.floor(rect.height));
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const cw = Math.floor(vw * dpr);
+    const ch = Math.floor(vh * dpr);
 
     if (canvas.width !== cw || canvas.height !== ch) {
       canvas.width = cw;
       canvas.height = ch;
     }
 
-    canvas.style.width = `${spec.pxW}px`;
-    canvas.style.height = `${spec.pxH}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, vw, vh);
 
+    const sx = state.panX;
+    const sy = state.panY;
+    const sw = spec.pxW * state.zoom;
+    const sh = spec.pxH * state.zoom;
+
+    // Sheet drop shadow (screen space)
     ctx.save();
-    ctx.clearRect(0, 0, cw, ch);
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
+    ctx.shadowBlur = 24;
+    ctx.shadowOffsetY = 8;
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(sx, sy, sw, sh);
+    ctx.restore();
 
-    // Draw preview-only backdrop (Mid-checker default shows BOTH white & black artwork!)
-    const tile = 16;
-    const bg = state.backdrop;
-    if (bg === 'dark-solid') {
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(0, 0, cw, ch);
-    } else if (bg === 'light-solid') {
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, cw, ch);
-    } else {
-      let c1 = '#64748b', c2 = '#7c8ba1'; // mid-checker
-      if (bg === 'dark-checker') { c1 = '#1c212e'; c2 = '#252c3d'; }
-      else if (bg === 'light-checker') { c1 = '#e2e8f0'; c2 = '#f8fafc'; }
-      ctx.fillStyle = c1;
-      ctx.fillRect(0, 0, cw, ch);
-      ctx.fillStyle = c2;
-      for (let y = 0; y < ch; y += tile) {
-        for (let x = ((y / tile) % 2) * tile; x < cw; x += tile * 2) {
-          ctx.fillRect(x, y, tile, tile);
-        }
-      }
+    // Crisp screen-space backdrop clipped to visible sheet area (aligned to sheet origin)
+    const clipX = Math.max(0, sx);
+    const clipY = Math.max(0, sy);
+    const clipR = Math.min(vw, sx + sw);
+    const clipB = Math.min(vh, sy + sh);
+    if (clipR > clipX && clipB > clipY) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(clipX, clipY, clipR - clipX, clipB - clipY);
+      ctx.clip();
+      ctx.translate(sx, sy);
+      ctx.fillStyle = getPreviewBackdropFill(ctx, state.backdrop);
+      ctx.fillRect(clipX - sx, clipY - sy, clipR - clipX, clipB - clipY);
+      ctx.restore();
     }
 
-    ctx.scale(previewScale, previewScale);
+    // Enter full-resolution sheet coordinate space
+    ctx.save();
+    ctx.translate(state.panX, state.panY);
+    ctx.scale(state.zoom, state.zoom);
 
     if (state.mirrorPreview) {
       ctx.translate(spec.pxW, 0);
       ctx.scale(-1, 1);
     }
 
-    const invZoom = 1 / Math.max(0.03, state.zoom);
+    const invZoom = 1 / Math.max(0.02, state.zoom);
+
+    // Visible bounds in sheet coords (for culling off-screen items)
+    const rawMinX = -state.panX / state.zoom;
+    const rawMaxX = (vw - state.panX) / state.zoom;
+    const padPx = 64 * invZoom;
+    const visMinX = (state.mirrorPreview ? spec.pxW - rawMaxX : rawMinX) - padPx;
+    const visMaxX = (state.mirrorPreview ? spec.pxW - rawMinX : rawMaxX) + padPx;
+    const visMinY = -state.panY / state.zoom - padPx;
+    const visMaxY = (vh - state.panY) / state.zoom + padPx;
+
+    // Subtle sheet border
+    ctx.save();
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
+    ctx.lineWidth = 1 * invZoom;
+    ctx.strokeRect(0, 0, spec.pxW, spec.pxH);
+    ctx.restore();
 
     // Safe edge margin guide
     if (state.showGuides && spec.marginPx > 0) {
       ctx.save();
       ctx.strokeStyle = 'rgba(59, 130, 246, 0.8)';
-      ctx.lineWidth = Math.max(2, 1.5 * invZoom);
+      ctx.lineWidth = 1.5 * invZoom;
       ctx.setLineDash([8 * invZoom, 6 * invZoom]);
       ctx.strokeRect(
         spec.marginPx,
@@ -3037,13 +3783,27 @@
     let selectedItem = null;
 
     for (const item of items) {
+      if (item.uid === state.selectedItemUid) {
+        selectedItem = item;
+      }
+
+      // Skip items completely outside the viewport
+      if (
+        item.x + item.w < visMinX ||
+        item.x > visMaxX ||
+        item.y + item.h < visMinY ||
+        item.y > visMaxY
+      ) {
+        continue;
+      }
+
       const design = designMap.get(item.designId);
       if (!design || !design.img) continue;
 
       if (state.showGuides && spec.gapPx > 0) {
         ctx.save();
         ctx.strokeStyle = 'rgba(226, 232, 240, 0.35)';
-        ctx.lineWidth = Math.max(1.2, 1 * invZoom);
+        ctx.lineWidth = 1 * invZoom;
         ctx.setLineDash([4 * invZoom, 4 * invZoom]);
         ctx.strokeRect(
           item.x - spec.gapPx / 2,
@@ -3060,7 +3820,7 @@
       if (state.collidingUids.has(item.uid)) {
         ctx.save();
         ctx.strokeStyle = '#ef4444';
-        ctx.lineWidth = Math.max(3, 2.5 * invZoom);
+        ctx.lineWidth = 2.5 * invZoom;
         ctx.setLineDash([6 * invZoom, 4 * invZoom]);
         ctx.strokeRect(item.x, item.y, item.w, item.h);
         ctx.restore();
@@ -3070,13 +3830,9 @@
       if (item.locked) {
         ctx.save();
         ctx.strokeStyle = 'rgba(245, 158, 11, 0.9)';
-        ctx.lineWidth = Math.max(2, 1.5 * invZoom);
+        ctx.lineWidth = 1.5 * invZoom;
         ctx.strokeRect(item.x, item.y, item.w, item.h);
         ctx.restore();
-      }
-
-      if (item.uid === state.selectedItemUid) {
-        selectedItem = item;
       }
     }
 
@@ -3084,7 +3840,7 @@
     if (state.activeSnapLines.length > 0) {
       ctx.save();
       ctx.strokeStyle = '#f43f5e';
-      ctx.lineWidth = Math.max(2, 1.5 * invZoom);
+      ctx.lineWidth = 1.5 * invZoom;
       ctx.setLineDash([6 * invZoom, 4 * invZoom]);
       for (const line of state.activeSnapLines) {
         ctx.beginPath();
@@ -3100,13 +3856,15 @@
       ctx.restore();
     }
 
-    // Draw selection box + interactive resize & rotate handles on top
-    if (selectedItem) {
-      const h = getSelectionHandles(selectedItem);
+    // Draw selection box + interactive resize & rotate handles on top (unclipped)
+    const selItems = getSelectedItems();
+    if (selItems.length === 1) {
+      const sel = selItems[0];
+      const h = getSelectionHandles(sel);
       ctx.save();
       ctx.strokeStyle = '#3b82f6';
-      ctx.lineWidth = Math.max(2.5, 2 * invZoom);
-      ctx.strokeRect(selectedItem.x, selectedItem.y, selectedItem.w, selectedItem.h);
+      ctx.lineWidth = 2 * invZoom;
+      ctx.strokeRect(sel.x, sel.y, sel.w, sel.h);
 
       // Rotation stem & handle
       ctx.beginPath();
@@ -3129,14 +3887,57 @@
         ctx.strokeRect(c.x - h.r, c.y - h.r, h.r * 2, h.r * 2);
       }
       ctx.restore();
+    } else if (selItems.length >= 2) {
+      const isSingleGroup = areSelectedItemsSingleGroup(selItems);
+      const primaryColor = isSingleGroup ? '#14b8a6' : '#3b82f6';
+      const bounds = getSelectionBounds(selItems);
+      const h = getSelectionHandles(bounds);
+
+      ctx.save();
+      ctx.strokeStyle = isSingleGroup ? 'rgba(20, 184, 166, 0.55)' : 'rgba(59, 130, 246, 0.55)';
+      ctx.lineWidth = 1.4 * invZoom;
+      ctx.setLineDash([5 * invZoom, 4 * invZoom]);
+      for (const it of selItems) {
+        ctx.strokeRect(it.x, it.y, it.w, it.h);
+      }
+      ctx.setLineDash([]);
+
+      ctx.strokeStyle = primaryColor;
+      ctx.lineWidth = 2.2 * invZoom;
+      ctx.strokeRect(bounds.x, bounds.y, bounds.w, bounds.h);
+
+      for (const c of h.corners) {
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = primaryColor;
+        ctx.fillRect(c.x - h.r, c.y - h.r, h.r * 2, h.r * 2);
+        ctx.strokeRect(c.x - h.r, c.y - h.r, h.r * 2, h.r * 2);
+      }
+      ctx.restore();
+    }
+
+    // Marquee selection box (Shift+Drag on empty space)
+    if (state.marqueeRect) {
+      const mr = state.marqueeRect;
+      ctx.save();
+      ctx.fillStyle = 'rgba(59, 130, 246, 0.12)';
+      ctx.strokeStyle = '#3b82f6';
+      ctx.lineWidth = 1.6 * invZoom;
+      ctx.setLineDash([6 * invZoom, 4 * invZoom]);
+      ctx.fillRect(mr.x, mr.y, mr.w, mr.h);
+      ctx.strokeRect(mr.x, mr.y, mr.w, mr.h);
+      ctx.restore();
     }
 
     ctx.restore();
   }
 
   function applyTransform() {
-    el.canvasHolder.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
     el.zoomLabel.textContent = `${Math.round(state.zoom * 100)}%`;
+    renderPreview();
+  }
+
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(() => renderPreview()).observe(el.viewport);
   }
 
   function fitSheetToViewport() {
@@ -3150,7 +3951,6 @@
     state.panX = (rect.width - spec.pxW * state.zoom) / 2;
     state.panY = (rect.height - spec.pxH * state.zoom) / 2;
     applyTransform();
-    renderPreview();
   }
 
   /* ============================================================================
@@ -3467,6 +4267,7 @@
           trimEnabled,
           bgRemovedCanvas: null,
           bgRemoved: false,
+          editedCanvas: null,
           img: activeImg,
           thumbUrl: makeThumbDataUrl(activeImg),
           natW,
@@ -3617,6 +4418,7 @@
         </div>
 
         <div class="card-actions">
+          <button class="btn btn-teal" data-action="edit" title="Edit artwork: crop, select, copy/paste, erase">✏ Edit</button>
           <button class="btn" data-action="clone-size" title="Clone at a smaller size to tuck into pockets">+ Small Size</button>
           ${splitBtn}
           <button class="btn" data-action="extract-png" title="Download this design as a transparent PNG">⬇ PNG</button>
@@ -3713,6 +4515,8 @@
         placeSingleCopyOnSheet(d);
       });
 
+      card.querySelector('[data-action="edit"]').addEventListener('click', () => openDesignEditor(d.id));
+      card.querySelector('.design-thumb').addEventListener('dblclick', () => openDesignEditor(d.id));
       card.querySelector('[data-action="clone-size"]').addEventListener('click', () => cloneDesignVariant(d));
       card.querySelector('[data-action="extract-png"]').addEventListener('click', () => exportSingleDesignPng(d));
 
@@ -3810,7 +4614,8 @@
     el.btnExportAll.classList.toggle('hidden', numSheets <= 1);
     el.exportAllCount.textContent = String(numSheets);
 
-    const sel = curItems.find(it => it.uid === state.selectedItemUid);
+    const selItems = getSelectedItems();
+    const sel = selItems.length === 1 ? selItems[0] : null;
     if (sel) {
       const d = designMap.get(sel.designId);
       const wIn = (sel.baseW / DPI).toFixed(2);
@@ -3822,24 +4627,358 @@
         ? `<span class="overlap-warn">⚠ OVERLAP</span>`
         : '';
       el.inspectorInfo.innerHTML = `${escapeHtml(d ? d.name : 'Item')} | ${wIn}"×${hIn}" @ (${xIn}", ${yIn}") · ${sel.angle}° · ${effDpi} DPI ${sel.locked ? '📌' : ''} ${collisionHtml}`;
+      el.btnSelMerge.classList.add('hidden');
+      el.btnSelGroup.classList.add('hidden');
+      el.btnSelAlignC.classList.add('hidden');
+      el.btnSelEdit.disabled = false;
       el.btnSelRotCCW.disabled = false;
       el.btnSelRotate.disabled = false;
+      el.btnSelLayerUp.disabled = false;
+      el.btnSelLayerDown.disabled = false;
       el.btnSelLock.disabled = false;
       el.btnSelLock.classList.toggle('active', !!sel.locked);
+      el.btnSelDup.disabled = false;
+      el.btnSelDelete.disabled = false;
+    } else if (selItems.length >= 2) {
+      const b = getSelectionBounds(selItems);
+      const isSingleGroup = areSelectedItemsSingleGroup(selItems);
+      const hasAnyGroup = selItems.some(it => Boolean(it.groupId));
+      const allLocked = selItems.every(it => it.locked);
+      const groupTag = isSingleGroup ? ' · 🔗 Grouped' : (hasAnyGroup ? ' · Mixed Groups' : '');
+      el.inspectorInfo.innerHTML = `<strong>${selItems.length} layers selected</strong>${groupTag} | ${(b.w / DPI).toFixed(2)}"×${(b.h / DPI).toFixed(2)}"`;
+      el.btnSelMerge.classList.remove('hidden');
+      el.btnSelGroup.classList.remove('hidden');
+      el.btnSelGroup.textContent = isSingleGroup ? '🔓 Ungroup' : '🔗 Group';
+      el.btnSelAlignC.classList.remove('hidden');
+      el.btnSelEdit.disabled = true;
+      el.btnSelRotCCW.disabled = true;
+      el.btnSelRotate.disabled = true;
+      el.btnSelLayerUp.disabled = false;
+      el.btnSelLayerDown.disabled = false;
+      el.btnSelLock.disabled = false;
+      el.btnSelLock.classList.toggle('active', allLocked);
       el.btnSelDup.disabled = false;
       el.btnSelDelete.disabled = false;
     } else {
       const overlapCount = state.collidingUids.size;
       el.inspectorInfo.innerHTML = overlapCount > 0
         ? `<span class="overlap-warn">⚠ ${overlapCount} item(s) have overlapping artwork — nudge apart or re-run Auto-Pack.</span>`
-        : 'Click an item to select, drag to move (with snap), pull corners to resize, or pull top handle to rotate.';
+        : 'Click to select · Shift+Click / Shift+Drag to multi-select · Group or Merge in Layers tab.';
+      el.btnSelMerge.classList.add('hidden');
+      el.btnSelGroup.classList.add('hidden');
+      el.btnSelAlignC.classList.add('hidden');
+      el.btnSelEdit.disabled = true;
       el.btnSelRotCCW.disabled = true;
       el.btnSelRotate.disabled = true;
+      el.btnSelLayerUp.disabled = true;
+      el.btnSelLayerDown.disabled = true;
       el.btnSelLock.disabled = true;
       el.btnSelLock.classList.remove('active');
       el.btnSelDup.disabled = true;
       el.btnSelDelete.disabled = true;
     }
+    renderLayersList();
+  }
+
+  function renderLayersList() {
+    const curItems = state.sheets[state.currentSheetIdx] || [];
+    const designMap = new Map(state.designs.map(d => [d.id, d]));
+    const selItems = getSelectedItems();
+    const hasAnyGroup = selItems.some(it => Boolean(it.groupId));
+
+    el.layerCountBadge.textContent = String(curItems.length);
+    el.emptyLayersHint.classList.toggle('hidden', curItems.length > 0);
+    el.btnLayerSelectAll.disabled = curItems.length === 0;
+    el.btnLayerSelectNone.disabled = selItems.length === 0;
+    el.btnLayerAlignC.disabled = selItems.length < 2;
+    el.btnLayerGroup.disabled = selItems.length < 2;
+    el.btnLayerUngroup.disabled = !hasAnyGroup;
+    el.btnLayerMerge.disabled = selItems.length < 2;
+
+    // Friendly group labels per unique groupId on current sheet
+    const groupNums = new Map();
+    let gCounter = 1;
+    for (const it of curItems) {
+      if (it.groupId && !groupNums.has(it.groupId)) {
+        groupNums.set(it.groupId, gCounter++);
+      }
+    }
+
+    el.layerList.innerHTML = '';
+    for (let i = curItems.length - 1; i >= 0; i--) {
+      const it = curItems[i];
+      const d = designMap.get(it.designId);
+      const isSelected = state.selectedItemUids.has(it.uid);
+      const gNum = it.groupId ? groupNums.get(it.groupId) : null;
+      const wIn = (it.baseW / DPI).toFixed(2);
+      const hIn = (it.baseH / DPI).toFixed(2);
+      const name = d ? d.name : 'Item';
+      const thumb = d ? d.thumbUrl : '';
+
+      const row = document.createElement('div');
+      row.className = `layer-row${isSelected ? ' selected' : ''}${gNum ? ' grouped' : ''}`;
+      row.innerHTML = `
+        <input type="checkbox" class="layer-chk" ${isSelected ? 'checked' : ''} aria-label="Select layer ${escapeHtml(name)}">
+        <img class="layer-thumb" src="${thumb}" alt="">
+        <div class="layer-meta">
+          <div class="layer-name" title="${escapeHtml(name)}">${escapeHtml(name)}</div>
+          <div class="layer-sub">
+            <span>${wIn}"×${hIn}"</span>
+            ${gNum ? `<span class="layer-group-pill">🔗 G${gNum}</span>` : ''}
+            ${it.locked ? '<span>📌</span>' : ''}
+          </div>
+        </div>
+        <div class="layer-actions">
+          <button class="btn" data-layer-act="up" ${i === curItems.length - 1 ? 'disabled' : ''} title="Bring Forward">▲</button>
+          <button class="btn" data-layer-act="down" ${i === 0 ? 'disabled' : ''} title="Send Backward">▼</button>
+        </div>
+      `;
+
+      row.querySelector('.layer-chk').addEventListener('change', () => {
+        toggleSelection(it.uid);
+        updateStatsAndHeader();
+        renderPreview();
+      });
+
+      row.querySelector('[data-layer-act="up"]').addEventListener('click', (e) => {
+        e.stopPropagation();
+        moveLayerItem(it.uid, 1);
+      });
+      row.querySelector('[data-layer-act="down"]').addEventListener('click', (e) => {
+        e.stopPropagation();
+        moveLayerItem(it.uid, -1);
+      });
+
+      row.addEventListener('click', (e) => {
+        if (e.target.closest('button, input')) return;
+        if (e.shiftKey || e.metaKey || e.ctrlKey) {
+          toggleSelection(it.uid);
+        } else {
+          setSelection([it.uid]);
+        }
+        if (d) state.selectedDesignId = d.id;
+        updateStatsAndHeader();
+        renderPreview();
+      });
+
+      el.layerList.appendChild(row);
+    }
+  }
+
+  function moveSelectedLayers(dir) {
+    const curItems = state.sheets[state.currentSheetIdx] || [];
+    if (curItems.length < 2 || state.selectedItemUids.size === 0) return;
+    pushUndo();
+    let moved = false;
+    if (dir > 0) {
+      for (let i = curItems.length - 2; i >= 0; i--) {
+        if (state.selectedItemUids.has(curItems[i].uid) && !state.selectedItemUids.has(curItems[i + 1].uid)) {
+          [curItems[i], curItems[i + 1]] = [curItems[i + 1], curItems[i]];
+          moved = true;
+        }
+      }
+    } else {
+      for (let i = 1; i < curItems.length; i++) {
+        if (state.selectedItemUids.has(curItems[i].uid) && !state.selectedItemUids.has(curItems[i - 1].uid)) {
+          [curItems[i], curItems[i - 1]] = [curItems[i - 1], curItems[i]];
+          moved = true;
+        }
+      }
+    }
+    if (!moved) {
+      history.undo.pop();
+      updateUndoButtons();
+      return;
+    }
+    updateStatsAndHeader();
+    renderPreview();
+  }
+
+  function moveLayerItem(uid, dir) {
+    const curItems = state.sheets[state.currentSheetIdx] || [];
+    const target = curItems.find(it => it.uid === uid);
+    if (!target || curItems.length < 2) return;
+    const moveSet = expandUidsWithGroups([uid]);
+    pushUndo();
+    let moved = false;
+    if (dir > 0) {
+      for (let i = curItems.length - 2; i >= 0; i--) {
+        if (moveSet.has(curItems[i].uid) && !moveSet.has(curItems[i + 1].uid)) {
+          [curItems[i], curItems[i + 1]] = [curItems[i + 1], curItems[i]];
+          moved = true;
+        }
+      }
+    } else {
+      for (let i = 1; i < curItems.length; i++) {
+        if (moveSet.has(curItems[i].uid) && !moveSet.has(curItems[i - 1].uid)) {
+          [curItems[i], curItems[i - 1]] = [curItems[i - 1], curItems[i]];
+          moved = true;
+        }
+      }
+    }
+    if (!moved) {
+      history.undo.pop();
+      updateUndoButtons();
+      return;
+    }
+    updateStatsAndHeader();
+    renderPreview();
+  }
+
+  function groupSelectedItems() {
+    const selItems = getSelectedItems();
+    if (selItems.length < 2) {
+      showToast('Select 2 or more layers first.');
+      return;
+    }
+    pushUndo();
+    const gid = nextUid('grp');
+    for (const it of selItems) it.groupId = gid;
+    recomputeCollisions();
+    updateStatsAndHeader();
+    renderPreview();
+    showToast(`Grouped ${selItems.length} layers — move, duplicate, or merge together!`);
+  }
+
+  function ungroupSelectedItems() {
+    const selItems = getSelectedItems();
+    if (!selItems.some(it => Boolean(it.groupId))) return;
+    pushUndo();
+    for (const it of selItems) it.groupId = null;
+    recomputeCollisions();
+    updateStatsAndHeader();
+    renderPreview();
+    showToast('Ungrouped layers.');
+  }
+
+  function alignSelectedCenterH() {
+    const selItems = getSelectedItems();
+    if (selItems.length < 2) return;
+    const spec = getSheetSpec();
+    const bounds = getSelectionBounds(selItems);
+    const cx = bounds.x + bounds.w / 2;
+    pushUndo();
+    for (const it of selItems) {
+      it.x = Math.max(0, Math.min(spec.pxW - it.w, Math.round(cx - it.w / 2)));
+    }
+    recomputeCollisions();
+    updateStatsAndHeader();
+    renderPreview();
+    showToast(`Center-aligned ${selItems.length} layers horizontally.`);
+  }
+
+  function mergeSelectedItemsToDesign() {
+    const selItems = getSelectedItems();
+    if (selItems.length < 2) {
+      showToast('Select 2 or more layers to merge into 1 design.');
+      return;
+    }
+    const curItems = state.sheets[state.currentSheetIdx] || [];
+    const designMap = new Map(state.designs.map(d => [d.id, d]));
+    const bounds = getSelectionBounds(selItems);
+    const minX = bounds.x;
+    const minY = bounds.y;
+    const boxW = Math.max(1, bounds.w);
+    const boxH = Math.max(1, bounds.h);
+
+    let maxEffDpi = DPI;
+    for (const it of selItems) {
+      const d = designMap.get(it.designId);
+      if (!d) continue;
+      const eff = Math.min(d.natW / Math.max(0.01, it.baseW / DPI), d.natH / Math.max(0.01, it.baseH / DPI));
+      if (eff > maxEffDpi) maxEffDpi = eff;
+    }
+    let renderScale = Math.min(2, Math.max(1, maxEffDpi / DPI));
+    if (Math.max(boxW, boxH) * renderScale > 4096) {
+      renderScale = 4096 / Math.max(boxW, boxH);
+    }
+
+    const outW = Math.max(1, Math.round(boxW * renderScale));
+    const outH = Math.max(1, Math.round(boxH * renderScale));
+    const out = document.createElement('canvas');
+    out.width = outW;
+    out.height = outH;
+    const ctx = out.getContext('2d');
+    ctx.clearRect(0, 0, outW, outH);
+    ctx.save();
+    ctx.scale(renderScale, renderScale);
+    ctx.translate(-minX, -minY);
+    for (const it of selItems) {
+      const d = designMap.get(it.designId);
+      if (d && d.img) drawItemToContext(ctx, it, d);
+    }
+    ctx.restore();
+
+    const analysis = analyzeSourceImage(out);
+    const hasPixels = analysis.trimmedPct < 100 && analysis.trimRect.w > 0 && analysis.trimRect.h > 0;
+    const trimRect = hasPixels ? analysis.trimRect : { x: 0, y: 0, w: outW, h: outH };
+    const trimmed = cropTransparentCanvas(out, trimRect);
+
+    const newX = minX + Math.round(trimRect.x / renderScale);
+    const newY = minY + Math.round(trimRect.y / renderScale);
+    const newBaseW = Math.max(15, Math.round(trimRect.w / renderScale));
+    const newBaseH = Math.max(15, Math.round(trimRect.h / renderScale));
+
+    const existingMerged = state.designs.filter(d => /^Combined-\d+\.png$/i.test(d.name)).length;
+    const mergedName = `Combined-${existingMerged + 1}.png`;
+    const mergedDesign = createDesignFromCanvas(trimmed, mergedName, DPI * renderScale, true);
+    mergedDesign.wIn = Number(Math.max(0.2, newBaseW / DPI).toFixed(2));
+    mergedDesign.hIn = Number(Math.max(0.2, newBaseH / DPI).toFixed(2));
+    mergedDesign.qty = 1;
+    mergedDesign.isFiller = true;
+
+    // Replace selected items at highest Z-index of removed items
+    const removedSet = new Set(selItems.map(it => it.uid));
+    let insertIdx = 0;
+    const mergedCounts = new Map();
+    for (let i = 0; i < curItems.length; i++) {
+      if (removedSet.has(curItems[i].uid)) {
+        insertIdx = i;
+        mergedCounts.set(curItems[i].designId, (mergedCounts.get(curItems[i].designId) || 0) + 1);
+      }
+    }
+
+    pushUndo();
+    const nextItems = [];
+    const mergedItem = createPlacedItem(mergedDesign.id, newX, newY, newBaseW, newBaseH, 0, false, null);
+    let inserted = false;
+    for (let i = 0; i < curItems.length; i++) {
+      if (i === insertIdx && !inserted) {
+        nextItems.push(mergedItem);
+        inserted = true;
+      }
+      if (!removedSet.has(curItems[i].uid)) {
+        nextItems.push(curItems[i]);
+      }
+    }
+    if (!inserted) nextItems.push(mergedItem);
+    state.sheets[state.currentSheetIdx] = nextItems;
+
+    // Adjust component design quantities so Auto-Pack packs the merged design cleanly
+    for (const [dsnId, cnt] of mergedCounts.entries()) {
+      const comp = designMap.get(dsnId);
+      if (!comp) continue;
+      let remaining = 0;
+      for (const sh of state.sheets) {
+        for (const it of sh) {
+          if (it.designId === dsnId) remaining++;
+        }
+      }
+      if (remaining === 0) {
+        comp.qty = 0;
+        comp.isFiller = false;
+      } else {
+        comp.qty = Math.max(0, (comp.qty || 0) - cnt);
+      }
+    }
+
+    state.selectedDesignId = mergedDesign.id;
+    setSelection([mergedItem.uid]);
+    state.dirtySincePack = true;
+    recomputeCollisions();
+    updateAllUI();
+    document.querySelector('.tab-btn[data-tab="designs"]')?.click();
+    showToast(`Merged ${selItems.length} layers into "${mergedName}" — set Copy Qty or click Auto-Pack!`);
   }
 
   function renderSavedPresets() {
@@ -3918,9 +5057,13 @@
   let pinchStartMid = { x: 0, y: 0 };
   let pinchStartPan = { x: 0, y: 0 };
 
-  let pointerMode = null; // 'drag-item' | 'resize' | 'rotate' | 'pan'
+  let pointerMode = null; // 'drag-item' | 'resize' | 'group-resize' | 'rotate' | 'marquee' | 'pan'
   let activeHandle = null;
   let dragItem = null;
+  let dragItemsStart = [];
+  let dragBoundsStart = null;
+  let groupResizeStart = null;
+  let marqueeStart = null;
   let dragDidMove = false;
   let startClientX = 0;
   let startClientY = 0;
@@ -3976,9 +5119,10 @@
     const items = state.sheets[state.currentSheetIdx] || [];
     const designMap = new Map(state.designs.map(d => [d.id, d]));
 
-    // 1. Check handles on currently selected item first
-    const curSel = items.find(it => it.uid === state.selectedItemUid);
-    if (curSel) {
+    // 1. Check handles on current selection first (single item OR group union corners)
+    const curSelItems = getSelectedItems();
+    if (curSelItems.length === 1) {
+      const curSel = curSelItems[0];
       const handleId = hitTestSelectionHandles(pt, curSel);
       if (handleId) {
         pushUndo();
@@ -3990,6 +5134,27 @@
           cx: curSel.x + curSel.w / 2, cy: curSel.y + curSel.h / 2
         };
         pointerMode = handleId === 'rotate' ? 'rotate' : 'resize';
+        return;
+      }
+    } else if (curSelItems.length >= 2) {
+      const bounds = getSelectionBounds(curSelItems);
+      const handleId = hitTestSelectionHandles(pt, bounds);
+      if (handleId && handleId !== 'rotate') {
+        pushUndo();
+        activeHandle = handleId;
+        groupResizeStart = {
+          bounds,
+          cx: bounds.x + bounds.w / 2,
+          cy: bounds.y + bounds.h / 2,
+          items: curSelItems.map(it => ({
+            item: it,
+            baseW: it.baseW,
+            baseH: it.baseH,
+            cx: it.x + it.w / 2,
+            cy: it.y + it.h / 2
+          }))
+        };
+        pointerMode = 'group-resize';
         return;
       }
     }
@@ -4013,12 +5178,28 @@
 
     const hit = opaqueHit || bboxHit;
     if (hit) {
+      if (e.shiftKey) {
+        toggleSelection(hit.uid);
+        updateStatsAndHeader();
+        renderPreview();
+        return;
+      }
+      if (!state.selectedItemUids.has(hit.uid)) {
+        setSelection([hit.uid]);
+      }
+      const movingItems = getSelectedItems();
+      dragItemsStart = movingItems.map(it => ({ item: it, x: it.x, y: it.y }));
+      dragBoundsStart = getSelectionBounds(movingItems);
       pointerMode = 'drag-item';
       dragItem = hit;
-      itemStart = { x: hit.x, y: hit.y };
-      state.selectedItemUid = hit.uid;
+      itemStart = { x: dragBoundsStart.x, y: dragBoundsStart.y };
       el.viewport.classList.add('dragging-item');
       updateStatsAndHeader();
+      renderPreview();
+    } else if (e.shiftKey) {
+      pointerMode = 'marquee';
+      marqueeStart = pt;
+      state.marqueeRect = { x: pt.x, y: pt.y, w: 0, h: 0 };
       renderPreview();
     } else {
       pointerMode = 'pan';
@@ -4026,8 +5207,8 @@
       panStartX = state.panX;
       panStartY = state.panY;
       el.viewport.classList.add('panning');
-      if (state.selectedItemUid) {
-        state.selectedItemUid = null;
+      if (state.selectedItemUids.size > 0) {
+        clearSelection();
         updateStatsAndHeader();
         renderPreview();
       }
@@ -4058,7 +5239,7 @@
     const dx = e.clientX - startClientX;
     const dy = e.clientY - startClientY;
 
-    if (pointerMode === 'drag-item' && dragItem) {
+    if (pointerMode === 'drag-item' && dragItemsStart.length > 0 && dragBoundsStart) {
       if (!dragDidMove && Math.hypot(dx, dy) > 3) {
         pushUndo();
         dragDidMove = true;
@@ -4067,13 +5248,63 @@
 
       const spec = getSheetSpec();
       const signX = state.mirrorPreview ? -1 : 1;
-      const rawX = itemStart.x + (dx * signX) / state.zoom;
-      const rawY = itemStart.y + dy / state.zoom;
-      const snapped = computeSnappedPosition(dragItem, rawX, rawY, spec, e.altKey);
-      dragItem.x = snapped.x;
-      dragItem.y = snapped.y;
+      const rawX = dragBoundsStart.x + (dx * signX) / state.zoom;
+      const rawY = dragBoundsStart.y + dy / state.zoom;
+      const excludeUids = new Set(dragItemsStart.map(s => s.item.uid));
+      const snapped = computeSnappedPosition(
+        { uid: dragItem?.uid || '', w: dragBoundsStart.w, h: dragBoundsStart.h, excludeUids },
+        rawX, rawY, spec, e.altKey
+      );
+      const dmx = snapped.x - dragBoundsStart.x;
+      const dmy = snapped.y - dragBoundsStart.y;
+      for (const s of dragItemsStart) {
+        s.item.x = Math.max(0, Math.min(spec.pxW - s.item.w, Math.round(s.x + dmx)));
+        s.item.y = Math.max(0, Math.min(spec.pxH - s.item.h, Math.round(s.y + dmy)));
+      }
       recomputeCollisions();
       updateStatsAndHeader();
+      renderPreview();
+    } else if (pointerMode === 'group-resize' && groupResizeStart) {
+      const spec = getSheetSpec();
+      const pt = clientToSheetCoords(e.clientX, e.clientY);
+      const gs = groupResizeStart;
+      const distStart = Math.max(20, Math.hypot(gs.bounds.w / 2, gs.bounds.h / 2));
+      const distNow = Math.max(20, Math.hypot(pt.x - gs.cx, pt.y - gs.cy));
+      const rawScale = Math.max(0.1, Math.min(8, distNow / distStart));
+      let minAllowed = 0.1;
+      let maxAllowed = 8;
+      for (const s of gs.items) {
+        minAllowed = Math.max(minAllowed, 30 / Math.max(1, Math.min(s.baseW, s.baseH)));
+      }
+      const scale = Math.max(minAllowed, Math.min(maxAllowed, rawScale));
+      const maxW = gs.bounds.w * scale;
+      const maxH = gs.bounds.h * scale;
+      if (maxW <= spec.pxW && maxH <= spec.pxH) {
+        for (const s of gs.items) {
+          const newBaseW = Math.max(30, Math.round(s.baseW * scale));
+          const newBaseH = Math.max(30, Math.round(s.baseH * scale));
+          const aabb = rotatedAABB(newBaseW, newBaseH, s.item.angle);
+          const ncx = gs.cx + (s.cx - gs.cx) * scale;
+          const ncy = gs.cy + (s.cy - gs.cy) * scale;
+          s.item.baseW = newBaseW;
+          s.item.baseH = newBaseH;
+          s.item.w = aabb.w;
+          s.item.h = aabb.h;
+          s.item.x = Math.max(0, Math.min(spec.pxW - aabb.w, Math.round(ncx - aabb.w / 2)));
+          s.item.y = Math.max(0, Math.min(spec.pxH - aabb.h, Math.round(ncy - aabb.h / 2)));
+        }
+        recomputeCollisions();
+        updateStatsAndHeader();
+        renderPreview();
+      }
+    } else if (pointerMode === 'marquee' && marqueeStart) {
+      const pt = clientToSheetCoords(e.clientX, e.clientY);
+      state.marqueeRect = {
+        x: Math.min(marqueeStart.x, pt.x),
+        y: Math.min(marqueeStart.y, pt.y),
+        w: Math.abs(pt.x - marqueeStart.x),
+        h: Math.abs(pt.y - marqueeStart.y)
+      };
       renderPreview();
     } else if (pointerMode === 'resize' && dragItem) {
       const spec = getSheetSpec();
@@ -4121,9 +5352,28 @@
   function endPointer(e) {
     activePointers.delete(e.pointerId);
     if (pointerMode) {
+      if (pointerMode === 'marquee' && state.marqueeRect) {
+        const mr = state.marqueeRect;
+        if (mr.w >= 4 && mr.h >= 4) {
+          const curItems = state.sheets[state.currentSheetIdx] || [];
+          const hitUids = [];
+          for (const it of curItems) {
+            if (it.x + it.w >= mr.x && it.x <= mr.x + mr.w && it.y + it.h >= mr.y && it.y <= mr.y + mr.h) {
+              hitUids.push(it.uid);
+            }
+          }
+          setSelection(hitUids);
+          updateStatsAndHeader();
+        }
+        state.marqueeRect = null;
+        marqueeStart = null;
+      }
       pointerMode = null;
       activeHandle = null;
       dragItem = null;
+      dragItemsStart = [];
+      dragBoundsStart = null;
+      groupResizeStart = null;
       state.activeSnapLines = [];
       el.viewport.classList.remove('panning', 'dragging-item');
       renderPreview();
@@ -4146,7 +5396,6 @@
     state.panY = my - (my - state.panY) * ratio;
     state.zoom = nextZoom;
     applyTransform();
-    renderPreview();
   }, { passive: false });
 
   function zoomBy(factor) {
@@ -4159,8 +5408,1724 @@
     state.panY = cy - (cy - state.panY) * ratio;
     state.zoom = nextZoom;
     applyTransform();
-    renderPreview();
   }
+
+  /* ============================================================================
+   * 11B. BUILT-IN QUICK ART EDITOR (CROP, SELECT, COPY/PASTE, ERASE, TRANSFORM)
+   * ========================================================================== */
+  const appClipboard = { canvas: null, sourceName: '', effDpi: DPI };
+  let sheetItemClipboard = null;
+
+  function cloneCanvas(sourceImg) {
+    const w = Math.max(1, sourceImg.naturalWidth || sourceImg.width || 1);
+    const h = Math.max(1, sourceImg.naturalHeight || sourceImg.height || 1);
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    const ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, w, h);
+    ctx.drawImage(sourceImg, 0, 0, w, h);
+    return c;
+  }
+
+  function trimCanvasAlpha(srcCanvas) {
+    const analysis = analyzeSourceImage(srcCanvas);
+    if (analysis.trimmedPct > 0 && analysis.trimRect.w > 0 && analysis.trimRect.h > 0) {
+      return cropTransparentCanvas(srcCanvas, analysis.trimRect);
+    }
+    return cloneCanvas(srcCanvas);
+  }
+
+  function canvasHasVisiblePixels(srcCanvas) {
+    const c = srcCanvas.getContext('2d', { willReadFrequently: true });
+    const d = c.getImageData(0, 0, srcCanvas.width, srcCanvas.height).data;
+    for (let i = 3; i < d.length; i += 4) {
+      if (d[i] > 4) return true;
+    }
+    return false;
+  }
+
+  function createDesignFromCanvas(canvas, name, effDpi = DPI, alreadyTrimmed = false) {
+    const src = cloneCanvas(canvas);
+    const analysis = analyzeSourceImage(src);
+    const trimEnabled = !alreadyTrimmed && state.autoTrim && analysis.hasTransparency && analysis.trimmedPct >= 2;
+    const activeImg = trimEnabled ? cropTransparentCanvas(src, analysis.trimRect) : src;
+    const nw = activeImg.width;
+    const nh = activeImg.height;
+    const safeDpi = Math.max(30, effDpi || DPI);
+    let wIn = nw / safeDpi;
+    let hIn = nh / safeDpi;
+    if (Math.max(wIn, hIn) > 11) {
+      const r = 11 / Math.max(wIn, hIn);
+      wIn *= r;
+      hIn *= r;
+    }
+    if (Math.max(wIn, hIn) < 0.35) {
+      const r = 0.35 / Math.max(0.01, Math.max(wIn, hIn));
+      wIn *= r;
+      hIn *= r;
+    }
+    const newDesign = {
+      id: nextUid('dsn'),
+      name: name.endsWith('.png') ? name : `${name}.png`,
+      origImg: src,
+      origUrl: null,
+      origW: src.width,
+      origH: src.height,
+      hasTransparency: analysis.hasTransparency,
+      trimRect: analysis.trimRect,
+      trimmedPct: analysis.trimmedPct,
+      trimEnabled,
+      bgRemovedCanvas: null,
+      bgRemoved: false,
+      editedCanvas: null,
+      img: activeImg,
+      thumbUrl: makeThumbDataUrl(activeImg),
+      natW: nw,
+      natH: nh,
+      wIn: Number(Math.max(0.25, wIn).toFixed(2)),
+      hIn: Number(Math.max(0.25, hIn).toFixed(2)),
+      lockAspect: true,
+      qty: 1,
+      allowRotate: true,
+      isFiller: true,
+      hitMask: buildHitMask(activeImg),
+      splitCount: analysis.hasTransparency ? detectGraphicClusters(activeImg).length : 0
+    };
+    state.designs.push(newDesign);
+    state.selectedDesignId = newDesign.id;
+    state.dirtySincePack = true;
+    return newDesign;
+  }
+
+  function applyEditedCanvasToDesign(design, editedCanvas) {
+    const oldNatW = Math.max(1, design.natW || design.origW || editedCanvas.width);
+    const oldNatH = Math.max(1, design.natH || design.origH || editedCanvas.height);
+    const oldWIn = design.wIn;
+    const oldHIn = design.hIn;
+
+    design.editedCanvas = cloneCanvas(editedCanvas);
+    design.trimEnabled = false;
+    refreshDesignActiveImage(design, false);
+
+    const scaleX = design.natW / oldNatW;
+    const scaleY = design.natH / oldNatH;
+    design.wIn = Number(Math.max(0.2, oldWIn * scaleX).toFixed(2));
+    design.hIn = Number(Math.max(0.2, oldHIn * scaleY).toFixed(2));
+
+    const hasPlaced = state.sheets.some(sh => sh.some(it => it.designId === design.id));
+    if (hasPlaced) {
+      pushUndo();
+      const spec = getSheetSpec();
+      for (const sh of state.sheets) {
+        for (const it of sh) {
+          if (it.designId !== design.id) continue;
+          const cx = it.x + it.w / 2;
+          const cy = it.y + it.h / 2;
+          it.baseW = Math.max(15, Math.round(it.baseW * scaleX));
+          it.baseH = Math.max(15, Math.round(it.baseH * scaleY));
+          const aabb = rotatedAABB(it.baseW, it.baseH, it.angle);
+          it.w = aabb.w;
+          it.h = aabb.h;
+          it.x = Math.max(0, Math.min(Math.max(0, spec.pxW - it.w), Math.round(cx - it.w / 2)));
+          it.y = Math.max(0, Math.min(Math.max(0, spec.pxH - it.h), Math.round(cy - it.h / 2)));
+        }
+      }
+    }
+    state.dirtySincePack = true;
+    recomputeCollisions();
+    updateAllUI();
+  }
+
+  const edEl = {
+    modal: document.getElementById('editorModal'),
+    designSelect: document.getElementById('edDesignSelect'),
+    dimsBadge: document.getElementById('edDimsBadge'),
+    btnCancel: document.getElementById('edBtnCancel'),
+    btnSaveNew: document.getElementById('edBtnSaveNew'),
+    btnSave: document.getElementById('edBtnSave'),
+    toolButtons: Array.from(document.querySelectorAll('[data-ed-tool]')),
+    btnCopy: document.getElementById('edBtnCopy'),
+    btnCut: document.getElementById('edBtnCut'),
+    btnPaste: document.getElementById('edBtnPaste'),
+    btnRotCCW: document.getElementById('edBtnRotCCW'),
+    btnRotCW: document.getElementById('edBtnRotCW'),
+    btnFlipH: document.getElementById('edBtnFlipH'),
+    btnFlipV: document.getElementById('edBtnFlipV'),
+    btnTrim: document.getElementById('edBtnTrim'),
+    btnPad: document.getElementById('edBtnPad'),
+    btnUndo: document.getElementById('edBtnUndo'),
+    btnRedo: document.getElementById('edBtnRedo'),
+    btnReset: document.getElementById('edBtnReset'),
+    subbar: document.getElementById('edSubbar'),
+    optsSelect: document.getElementById('edOptsSelect'),
+    btnSelClear: document.getElementById('edBtnSelClear'),
+    btnSelKeep: document.getElementById('edBtnSelKeep'),
+    btnSelExtract: document.getElementById('edBtnSelExtract'),
+    btnSelAll: document.getElementById('edBtnSelAll'),
+    btnSelNone: document.getElementById('edBtnSelNone'),
+    selBadge: document.getElementById('edSelBadge'),
+    optsCrop: document.getElementById('edOptsCrop'),
+    cropBadge: document.getElementById('edCropBadge'),
+    btnCropApply: document.getElementById('edBtnCropApply'),
+    btnCropNew: document.getElementById('edBtnCropNew'),
+    btnCropReset: document.getElementById('edBtnCropReset'),
+    optsEraser: document.getElementById('edOptsEraser'),
+    brushSize: document.getElementById('edBrushSize'),
+    brushSizeVal: document.getElementById('edBrushSizeVal'),
+    brushSoft: document.getElementById('edBrushSoft'),
+    brushSoftVal: document.getElementById('edBrushSoftVal'),
+    optsMagic: document.getElementById('edOptsMagic'),
+    magicTol: document.getElementById('edMagicTol'),
+    magicTolVal: document.getElementById('edMagicTolVal'),
+    magicContig: document.getElementById('edMagicContig'),
+    optsPan: document.getElementById('edOptsPan'),
+    optsFloating: document.getElementById('edOptsFloating'),
+    btnFloatCenterH: document.getElementById('edBtnFloatCenterH'),
+    btnFloatBelow: document.getElementById('edBtnFloatBelow'),
+    btnFloatAbove: document.getElementById('edBtnFloatAbove'),
+    btnFloatStamp: document.getElementById('edBtnFloatStamp'),
+    btnFloatCancel: document.getElementById('edBtnFloatCancel'),
+    viewport: document.getElementById('editorViewport'),
+    canvas: document.getElementById('editorCanvas'),
+    backdropSelect: document.getElementById('edBackdropSelect'),
+    clipBadge: document.getElementById('edClipboardBadge'),
+    statusText: document.getElementById('edStatusText'),
+    btnZoomOut: document.getElementById('edBtnZoomOut'),
+    zoomLabel: document.getElementById('edZoomLabel'),
+    btnZoomIn: document.getElementById('edBtnZoomIn'),
+    btnZoom100: document.getElementById('edBtnZoom100'),
+    btnZoomFit: document.getElementById('edBtnZoomFit')
+  };
+
+  const MAX_ED_HISTORY = 25;
+  const ed = {
+    isOpen: false,
+    designId: null,
+    workCanvas: null,
+    undoStack: [],
+    redoStack: [],
+    dirty: false,
+    tool: 'select', // 'select' | 'crop' | 'eraser' | 'magic' | 'pan'
+    selection: null, // { x, y, w, h }
+    cropRect: null,  // { x, y, w, h }
+    floating: null,  // { canvas, x, y, w, h, angle, aspect }
+    brushSize: 36,
+    brushSoft: 15,
+    magicTol: 32,
+    magicContig: true,
+    backdrop: 'mid-checker',
+    zoom: 1,
+    panX: 0,
+    panY: 0,
+    hoverPt: null,
+    spaceDown: false
+  };
+
+  let edMantsTimer = null;
+  let edMantsOffset = 0;
+
+  function edGetDesign() {
+    return state.designs.find(d => d.id === ed.designId) || null;
+  }
+
+  function edUpdateClipboardBadge() {
+    if (appClipboard.canvas) {
+      edEl.clipBadge.textContent = `📋 Clipboard: ${appClipboard.canvas.width}×${appClipboard.canvas.height} px`;
+      edEl.clipBadge.classList.add('has-data');
+      edEl.btnPaste.disabled = false;
+    } else {
+      edEl.clipBadge.textContent = 'Clipboard empty';
+      edEl.clipBadge.classList.remove('has-data');
+    }
+  }
+
+  function edUpdateUI() {
+    if (!ed.workCanvas) return;
+    edEl.dimsBadge.textContent = `${ed.workCanvas.width}×${ed.workCanvas.height} px`;
+    edEl.btnUndo.disabled = ed.undoStack.length === 0;
+    edEl.btnRedo.disabled = ed.redoStack.length === 0;
+    edEl.zoomLabel.textContent = `${Math.round(ed.zoom * 100)}%`;
+    edEl.backdropSelect.value = ed.backdrop;
+    edUpdateClipboardBadge();
+
+    edEl.toolButtons.forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.edTool === ed.tool);
+    });
+
+    edEl.viewport.classList.toggle('tool-pan', ed.tool === 'pan' || ed.spaceDown);
+    edEl.viewport.classList.toggle('tool-magic', ed.tool === 'magic' && !ed.spaceDown && !ed.floating);
+    edEl.viewport.classList.toggle('tool-eraser', ed.tool === 'eraser' && !ed.spaceDown && !ed.floating);
+
+    const hasFloat = !!ed.floating;
+    edEl.subbar.classList.toggle('floating-active', hasFloat);
+    edEl.optsFloating.classList.toggle('hidden', !hasFloat);
+    edEl.optsSelect.classList.toggle('hidden', hasFloat || ed.tool !== 'select');
+    edEl.optsCrop.classList.toggle('hidden', hasFloat || ed.tool !== 'crop');
+    edEl.optsEraser.classList.toggle('hidden', hasFloat || ed.tool !== 'eraser');
+    edEl.optsMagic.classList.toggle('hidden', hasFloat || ed.tool !== 'magic');
+    edEl.optsPan.classList.toggle('hidden', hasFloat || ed.tool !== 'pan');
+
+    const hasSel = !!(ed.selection && ed.selection.w >= 2 && ed.selection.h >= 2);
+    edEl.btnSelClear.disabled = !hasSel;
+    edEl.btnSelKeep.disabled = !hasSel;
+    edEl.btnSelExtract.disabled = !hasSel;
+    edEl.btnSelNone.disabled = !hasSel;
+    edEl.selBadge.classList.toggle('hidden', !hasSel);
+    if (hasSel) {
+      edEl.selBadge.textContent = `${Math.round(ed.selection.w)}×${Math.round(ed.selection.h)} px`;
+    }
+    if (ed.cropRect) {
+      edEl.cropBadge.textContent = `${Math.round(ed.cropRect.w)}×${Math.round(ed.cropRect.h)} px`;
+    }
+  }
+
+  function edPopulateDesignSelect() {
+    edEl.designSelect.innerHTML = '';
+    for (const d of state.designs) {
+      const opt = document.createElement('option');
+      opt.value = d.id;
+      opt.textContent = `${d.name} (${d.natW}×${d.natH})`;
+      edEl.designSelect.appendChild(opt);
+    }
+    edEl.designSelect.value = ed.designId || '';
+  }
+
+  function edPushUndo() {
+    if (!ed.workCanvas) return;
+    ed.undoStack.push(cloneCanvas(ed.workCanvas));
+    if (ed.undoStack.length > MAX_ED_HISTORY) ed.undoStack.shift();
+    ed.redoStack = [];
+    ed.dirty = true;
+    edUpdateUI();
+  }
+
+  function edUndo() {
+    if (ed.undoStack.length === 0) return;
+    ed.redoStack.push(cloneCanvas(ed.workCanvas));
+    ed.workCanvas = ed.undoStack.pop();
+    ed.floating = null;
+    ed.selection = null;
+    if (ed.tool === 'crop') ed.cropRect = { x: 0, y: 0, w: ed.workCanvas.width, h: ed.workCanvas.height };
+    ed.dirty = true;
+    edUpdateUI();
+    renderEditor();
+  }
+
+  function edRedo() {
+    if (ed.redoStack.length === 0) return;
+    ed.undoStack.push(cloneCanvas(ed.workCanvas));
+    ed.workCanvas = ed.redoStack.pop();
+    ed.floating = null;
+    ed.selection = null;
+    if (ed.tool === 'crop') ed.cropRect = { x: 0, y: 0, w: ed.workCanvas.width, h: ed.workCanvas.height };
+    ed.dirty = true;
+    edUpdateUI();
+    renderEditor();
+  }
+
+  function edClampRect(r) {
+    const cw = ed.workCanvas.width;
+    const ch = ed.workCanvas.height;
+    const x1 = Math.max(0, Math.min(cw, r.x));
+    const y1 = Math.max(0, Math.min(ch, r.y));
+    const x2 = Math.max(0, Math.min(cw, r.x + r.w));
+    const y2 = Math.max(0, Math.min(ch, r.y + r.h));
+    return {
+      x: Math.round(Math.min(x1, x2)),
+      y: Math.round(Math.min(y1, y2)),
+      w: Math.round(Math.abs(x2 - x1)),
+      h: Math.round(Math.abs(y2 - y1))
+    };
+  }
+
+  function edFitToViewport(includeFloating = false) {
+    if (!ed.workCanvas) return;
+    const rect = edEl.viewport.getBoundingClientRect();
+    const vw = Math.max(100, rect.width);
+    const vh = Math.max(100, rect.height);
+
+    let minX = 0, minY = 0, maxX = ed.workCanvas.width, maxY = ed.workCanvas.height;
+    if (includeFloating && ed.floating) {
+      const f = ed.floating;
+      const aabb = rotatedAABB(f.w, f.h, f.angle || 0);
+      const fcx = f.x + f.w / 2;
+      const fcy = f.y + f.h / 2;
+      minX = Math.min(minX, fcx - aabb.w / 2);
+      minY = Math.min(minY, fcy - aabb.h / 2);
+      maxX = Math.max(maxX, fcx + aabb.w / 2);
+      maxY = Math.max(maxY, fcy + aabb.h / 2);
+    }
+
+    const boxW = Math.max(1, maxX - minX);
+    const boxH = Math.max(1, maxY - minY);
+    const pad = 44;
+    const z = Math.max(0.05, Math.min(4, Math.min((vw - pad * 2) / boxW, (vh - pad * 2) / boxH)));
+    ed.zoom = z;
+    ed.panX = (vw - boxW * z) / 2 - minX * z;
+    ed.panY = (vh - boxH * z) / 2 - minY * z;
+    edUpdateUI();
+    renderEditor();
+  }
+
+  function edZoomBy(factor, pivotX = null, pivotY = null) {
+    const rect = edEl.viewport.getBoundingClientRect();
+    const cx = pivotX !== null ? pivotX : rect.width / 2;
+    const cy = pivotY !== null ? pivotY : rect.height / 2;
+    const nextZoom = Math.max(0.04, Math.min(12, ed.zoom * factor));
+    const ratio = nextZoom / ed.zoom;
+    ed.panX = cx - (cx - ed.panX) * ratio;
+    ed.panY = cy - (cy - ed.panY) * ratio;
+    ed.zoom = nextZoom;
+    edUpdateUI();
+    renderEditor();
+  }
+
+  function setEditorTool(tool) {
+    if (ed.tool === tool) return;
+    ed.tool = tool;
+    if (tool === 'crop' && ed.workCanvas) {
+      if (ed.selection && ed.selection.w >= 4 && ed.selection.h >= 4) {
+        ed.cropRect = { ...ed.selection };
+      } else {
+        ed.cropRect = { x: 0, y: 0, w: ed.workCanvas.width, h: ed.workCanvas.height };
+      }
+    }
+    edUpdateUI();
+    renderEditor();
+  }
+
+  function edStartMants() {
+    if (edMantsTimer) return;
+    edMantsTimer = setInterval(() => {
+      if (!ed.isOpen) return;
+      if (ed.selection || ed.floating) {
+        edMantsOffset = (edMantsOffset + 1) % 16;
+        renderEditor();
+      }
+    }, 120);
+  }
+
+  function edStopMants() {
+    if (edMantsTimer) {
+      clearInterval(edMantsTimer);
+      edMantsTimer = null;
+    }
+  }
+
+  function openDesignEditor(designId) {
+    const design = state.designs.find(d => d.id === designId);
+    if (!design) {
+      showToast('Select or upload a design first.');
+      return;
+    }
+    ed.designId = design.id;
+    ed.workCanvas = cloneCanvas(design.img);
+    ed.undoStack = [];
+    ed.redoStack = [];
+    ed.dirty = false;
+    ed.tool = 'select';
+    ed.selection = null;
+    ed.cropRect = { x: 0, y: 0, w: ed.workCanvas.width, h: ed.workCanvas.height };
+    ed.floating = null;
+    ed.backdrop = state.backdrop;
+    ed.hoverPt = null;
+    ed.spaceDown = false;
+    ed.isOpen = true;
+
+    edEl.modal.classList.remove('hidden');
+    edPopulateDesignSelect();
+    edUpdateUI();
+    edStartMants();
+    requestAnimationFrame(() => edFitToViewport());
+  }
+
+  function closeDesignEditor(force = false) {
+    if (!force && ed.dirty) {
+      if (!confirm('Discard unsaved edits to this design?')) return;
+    }
+    ed.isOpen = false;
+    ed.floating = null;
+    ed.selection = null;
+    ed.spaceDown = false;
+    edStopMants();
+    edEl.modal.classList.add('hidden');
+  }
+
+  function switchEditorDesign(nextDesignId) {
+    if (nextDesignId === ed.designId) return;
+    if (ed.floating) {
+      if (confirm('Apply the current pasted layer before switching?')) {
+        commitFloatingLayer();
+      } else {
+        ed.floating = null;
+      }
+    }
+    if (ed.dirty) {
+      if (!confirm('Discard unsaved edits to this design and switch?')) {
+        edEl.designSelect.value = ed.designId;
+        return;
+      }
+    }
+    openDesignEditor(nextDesignId);
+  }
+
+  // ── Editor Actions: Select / Crop / Copy / Cut / Paste / Floating / Transform ──
+  function editorClearSelectionPixels() {
+    if (!ed.selection || ed.selection.w < 1 || ed.selection.h < 1) return;
+    edPushUndo();
+    const ctx = ed.workCanvas.getContext('2d');
+    ctx.clearRect(ed.selection.x, ed.selection.y, ed.selection.w, ed.selection.h);
+    ed.selection = null;
+    edUpdateUI();
+    renderEditor();
+    showToast('Cleared selected area to transparent.');
+  }
+
+  function editorKeepSelectionOnly() {
+    if (!ed.selection || ed.selection.w < 2 || ed.selection.h < 2) return;
+    const r = edClampRect(ed.selection);
+    if (r.w < 2 || r.h < 2) return;
+    edPushUndo();
+    ed.workCanvas = cropTransparentCanvas(ed.workCanvas, r);
+    ed.selection = null;
+    ed.cropRect = { x: 0, y: 0, w: ed.workCanvas.width, h: ed.workCanvas.height };
+    edFitToViewport();
+    showToast(`Cropped to ${ed.workCanvas.width}×${ed.workCanvas.height} px.`);
+  }
+
+  function editorExtractSelectionAsNew() {
+    if (!ed.selection || ed.selection.w < 2 || ed.selection.h < 2) return;
+    const r = edClampRect(ed.selection);
+    const raw = cropTransparentCanvas(ed.workCanvas, r);
+    if (!canvasHasVisiblePixels(raw)) {
+      showToast('Selected area is completely transparent.');
+      return;
+    }
+    const trimmed = trimCanvasAlpha(raw);
+    const d = edGetDesign();
+    const effDpi = d ? d.natW / Math.max(0.1, d.wIn) : DPI;
+    const baseName = d ? d.name.replace(/\.[^.]+$/, '') : 'extract';
+    const created = createDesignFromCanvas(trimmed, `${baseName}-part.png`, effDpi, true);
+    renderDesignsList();
+    updateStatsAndHeader();
+    edPopulateDesignSelect();
+    showToast(`Extracted "${created.name}" (${created.natW}×${created.natH} px) to sidebar!`);
+  }
+
+  function applyEditorCrop() {
+    if (!ed.cropRect) return;
+    const r = edClampRect(ed.cropRect);
+    if (r.w < 2 || r.h < 2) {
+      showToast('Crop box is too small.');
+      return;
+    }
+    if (r.x === 0 && r.y === 0 && r.w === ed.workCanvas.width && r.h === ed.workCanvas.height) {
+      showToast('Adjust the crop box edges first.');
+      return;
+    }
+    edPushUndo();
+    ed.workCanvas = cropTransparentCanvas(ed.workCanvas, r);
+    ed.cropRect = { x: 0, y: 0, w: ed.workCanvas.width, h: ed.workCanvas.height };
+    ed.selection = null;
+    ed.tool = 'select';
+    edFitToViewport();
+    showToast(`Cropped to ${ed.workCanvas.width}×${ed.workCanvas.height} px.`);
+  }
+
+  function saveCropAsNewDesign() {
+    if (!ed.cropRect) return;
+    const r = edClampRect(ed.cropRect);
+    if (r.w < 2 || r.h < 2) return;
+    const raw = cropTransparentCanvas(ed.workCanvas, r);
+    if (!canvasHasVisiblePixels(raw)) {
+      showToast('Cropped area is completely transparent.');
+      return;
+    }
+    const trimmed = trimCanvasAlpha(raw);
+    const d = edGetDesign();
+    const effDpi = d ? d.natW / Math.max(0.1, d.wIn) : DPI;
+    const baseName = d ? d.name.replace(/\.[^.]+$/, '') : 'crop';
+    const created = createDesignFromCanvas(trimmed, `${baseName}-crop.png`, effDpi, true);
+    renderDesignsList();
+    updateStatsAndHeader();
+    edPopulateDesignSelect();
+    showToast(`Saved crop as "${created.name}"!`);
+  }
+
+  function editorCopy(isCut = false) {
+    if (!ed.workCanvas) return;
+    const d = edGetDesign();
+    let clipCanvas = null;
+    if (ed.floating) {
+      clipCanvas = cloneCanvas(ed.floating.canvas);
+    } else if (ed.selection && ed.selection.w >= 2 && ed.selection.h >= 2) {
+      const r = edClampRect(ed.selection);
+      const raw = cropTransparentCanvas(ed.workCanvas, r);
+      if (!canvasHasVisiblePixels(raw)) {
+        showToast('Selection is completely transparent — nothing to copy.');
+        return;
+      }
+      clipCanvas = trimCanvasAlpha(raw);
+    } else {
+      clipCanvas = trimCanvasAlpha(ed.workCanvas);
+    }
+
+    appClipboard.canvas = clipCanvas;
+    appClipboard.sourceName = d ? d.name : 'artwork';
+    appClipboard.effDpi = d ? d.natW / Math.max(0.1, d.wIn) : DPI;
+
+    // Best-effort OS clipboard write (never block/throw on failure)
+    if (navigator.clipboard && typeof ClipboardItem !== 'undefined' && clipCanvas.toBlob) {
+      try {
+        clipCanvas.toBlob((blob) => {
+          if (!blob) return;
+          navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]).catch(() => {});
+        }, 'image/png');
+      } catch (_) {}
+    }
+
+    if (isCut) {
+      if (ed.floating) {
+        ed.floating = null;
+        showToast(`Cut floating layer (${clipCanvas.width}×${clipCanvas.height} px).`);
+      } else if (ed.selection && ed.selection.w >= 2 && ed.selection.h >= 2) {
+        edPushUndo();
+        const ctx = ed.workCanvas.getContext('2d');
+        ctx.clearRect(ed.selection.x, ed.selection.y, ed.selection.w, ed.selection.h);
+        ed.selection = null;
+        showToast(`Cut ${clipCanvas.width}×${clipCanvas.height} px to clipboard.`);
+      } else {
+        edPushUndo();
+        const ctx = ed.workCanvas.getContext('2d');
+        ctx.clearRect(0, 0, ed.workCanvas.width, ed.workCanvas.height);
+        showToast('Cut whole canvas to clipboard.');
+      }
+    } else {
+      showToast(`Copied ${clipCanvas.width}×${clipCanvas.height} px — switch design & Paste!`);
+    }
+
+    edUpdateUI();
+    renderEditor();
+  }
+
+  function editorPaste(externalImg = null) {
+    if (!ed.workCanvas) return;
+    if (ed.floating) commitFloatingLayer();
+
+    let srcCanvas = null;
+    if (externalImg) {
+      srcCanvas = trimCanvasAlpha(cloneCanvas(externalImg));
+    } else if (appClipboard.canvas) {
+      srcCanvas = cloneCanvas(appClipboard.canvas);
+    } else {
+      showToast('Clipboard is empty. Select & Copy something first.');
+      return;
+    }
+
+    const cw = ed.workCanvas.width;
+    const ch = ed.workCanvas.height;
+    let w = srcCanvas.width;
+    let h = srcCanvas.height;
+    if (w > cw * 1.1) {
+      const s = (cw * 0.9) / w;
+      w = Math.max(10, Math.round(w * s));
+      h = Math.max(10, Math.round(h * s));
+    }
+    ed.selection = null;
+    ed.floating = {
+      canvas: srcCanvas,
+      x: Math.round((cw - w) / 2),
+      y: Math.round((ch - h) / 2),
+      w,
+      h,
+      angle: 0,
+      aspect: srcCanvas.width / Math.max(1, srcCanvas.height)
+    };
+    edUpdateUI();
+    renderEditor();
+    showToast('Pasted! Drag to position, or use ↓ Place Below / ↔ Center H.');
+  }
+
+  function floatAlignCenterH() {
+    if (!ed.floating || !ed.workCanvas) return;
+    ed.floating.x = Math.round((ed.workCanvas.width - ed.floating.w) / 2);
+    renderEditor();
+  }
+
+  function floatPlaceBelow() {
+    if (!ed.floating || !ed.workCanvas) return;
+    const analysis = analyzeSourceImage(ed.workCanvas);
+    const hasArt = canvasHasVisiblePixels(ed.workCanvas);
+    const box = hasArt ? analysis.trimRect : { x: 0, y: 0, w: ed.workCanvas.width, h: ed.workCanvas.height };
+    const artCenterX = box.x + box.w / 2;
+    const gap = Math.max(16, Math.round(ed.workCanvas.height * 0.04));
+    ed.floating.x = Math.round(artCenterX - ed.floating.w / 2);
+    ed.floating.y = Math.round(box.y + box.h + gap);
+    edFitToViewport(true);
+    showToast('Placed below artwork — click ✓ Apply Paste to merge.');
+  }
+
+  function floatPlaceAbove() {
+    if (!ed.floating || !ed.workCanvas) return;
+    const analysis = analyzeSourceImage(ed.workCanvas);
+    const hasArt = canvasHasVisiblePixels(ed.workCanvas);
+    const box = hasArt ? analysis.trimRect : { x: 0, y: 0, w: ed.workCanvas.width, h: ed.workCanvas.height };
+    const artCenterX = box.x + box.w / 2;
+    const gap = Math.max(16, Math.round(ed.workCanvas.height * 0.04));
+    ed.floating.x = Math.round(artCenterX - ed.floating.w / 2);
+    ed.floating.y = Math.round(box.y - ed.floating.h - gap);
+    edFitToViewport(true);
+    showToast('Placed above artwork — click ✓ Apply Paste to merge.');
+  }
+
+  function commitFloatingLayer() {
+    if (!ed.floating || !ed.workCanvas) return;
+    const f = ed.floating;
+    const aabb = rotatedAABB(f.w, f.h, f.angle || 0);
+    const fcx = f.x + f.w / 2;
+    const fcy = f.y + f.h / 2;
+    const fLeft = Math.floor(fcx - aabb.w / 2);
+    const fTop = Math.floor(fcy - aabb.h / 2);
+    const fRight = Math.ceil(fcx + aabb.w / 2);
+    const fBottom = Math.ceil(fcy + aabb.h / 2);
+
+    const minX = Math.min(0, fLeft);
+    const minY = Math.min(0, fTop);
+    const maxX = Math.max(ed.workCanvas.width, fRight);
+    const maxY = Math.max(ed.workCanvas.height, fBottom);
+    const newW = Math.max(1, maxX - minX);
+    const newH = Math.max(1, maxY - minY);
+    const offX = -minX;
+    const offY = -minY;
+
+    edPushUndo();
+    const out = document.createElement('canvas');
+    out.width = newW;
+    out.height = newH;
+    const ctx = out.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(ed.workCanvas, offX, offY);
+    ctx.save();
+    ctx.translate(fcx + offX, fcy + offY);
+    if (f.angle) ctx.rotate((f.angle * Math.PI) / 180);
+    ctx.drawImage(f.canvas, -f.w / 2, -f.h / 2, f.w, f.h);
+    ctx.restore();
+
+    ed.workCanvas = out;
+    ed.floating = null;
+    ed.panX -= offX * ed.zoom;
+    ed.panY -= offY * ed.zoom;
+    ed.cropRect = { x: 0, y: 0, w: newW, h: newH };
+    edUpdateUI();
+    renderEditor();
+    showToast(`Applied paste! Canvas is now ${newW}×${newH} px.`);
+  }
+
+  function edTransformRotate(dir) {
+    if (ed.floating) commitFloatingLayer();
+    edPushUndo();
+    const sw = ed.workCanvas.width;
+    const sh = ed.workCanvas.height;
+    const out = document.createElement('canvas');
+    out.width = sh;
+    out.height = sw;
+    const ctx = out.getContext('2d');
+    ctx.translate(out.width / 2, out.height / 2);
+    ctx.rotate((dir * Math.PI) / 2);
+    ctx.drawImage(ed.workCanvas, -sw / 2, -sh / 2);
+    ed.workCanvas = out;
+    ed.selection = null;
+    ed.cropRect = { x: 0, y: 0, w: out.width, h: out.height };
+    edFitToViewport();
+  }
+
+  function edTransformFlip(axis) {
+    if (ed.floating) commitFloatingLayer();
+    edPushUndo();
+    const sw = ed.workCanvas.width;
+    const sh = ed.workCanvas.height;
+    const out = document.createElement('canvas');
+    out.width = sw;
+    out.height = sh;
+    const ctx = out.getContext('2d');
+    if (axis === 'h') {
+      ctx.translate(sw, 0);
+      ctx.scale(-1, 1);
+    } else {
+      ctx.translate(0, sh);
+      ctx.scale(1, -1);
+    }
+    ctx.drawImage(ed.workCanvas, 0, 0);
+    ed.workCanvas = out;
+    ed.selection = null;
+    edUpdateUI();
+    renderEditor();
+  }
+
+  function edAutoTrim() {
+    if (ed.floating) commitFloatingLayer();
+    const analysis = analyzeSourceImage(ed.workCanvas);
+    if (!analysis.trimmedPct) {
+      showToast('No empty transparent margins to trim.');
+      return;
+    }
+    edPushUndo();
+    ed.workCanvas = cropTransparentCanvas(ed.workCanvas, analysis.trimRect);
+    ed.selection = null;
+    ed.cropRect = { x: 0, y: 0, w: ed.workCanvas.width, h: ed.workCanvas.height };
+    edFitToViewport();
+    showToast(`Trimmed to ${ed.workCanvas.width}×${ed.workCanvas.height} px.`);
+  }
+
+  function edAddPadding() {
+    if (ed.floating) commitFloatingLayer();
+    const sw = ed.workCanvas.width;
+    const sh = ed.workCanvas.height;
+    const padX = Math.max(20, Math.round(sw * 0.15));
+    const padY = Math.max(20, Math.round(sh * 0.15));
+    edPushUndo();
+    const out = document.createElement('canvas');
+    out.width = sw + padX * 2;
+    out.height = sh + padY * 2;
+    const ctx = out.getContext('2d');
+    ctx.drawImage(ed.workCanvas, padX, padY);
+    ed.workCanvas = out;
+    ed.selection = null;
+    ed.cropRect = { x: 0, y: 0, w: out.width, h: out.height };
+    edFitToViewport();
+    showToast(`Added transparent padding (${out.width}×${out.height} px).`);
+  }
+
+  function edResetToOriginal() {
+    const d = edGetDesign();
+    if (!d) return;
+    edPushUndo();
+    ed.workCanvas = cloneCanvas(d.origImg);
+    ed.floating = null;
+    ed.selection = null;
+    ed.cropRect = { x: 0, y: 0, w: ed.workCanvas.width, h: ed.workCanvas.height };
+    edFitToViewport();
+    showToast('Reset canvas to original uploaded image.');
+  }
+
+  function edSaveChanges() {
+    if (ed.floating) commitFloatingLayer();
+    const d = edGetDesign();
+    if (!d || !ed.workCanvas) return;
+    applyEditedCanvasToDesign(d, ed.workCanvas);
+    ed.dirty = false;
+    closeDesignEditor(true);
+    showToast(`Saved edits to "${d.name}" (${d.natW}×${d.natH} px).`);
+  }
+
+  function edSaveAsNew() {
+    if (ed.floating) commitFloatingLayer();
+    const d = edGetDesign();
+    if (!ed.workCanvas) return;
+    if (!canvasHasVisiblePixels(ed.workCanvas)) {
+      showToast('Canvas is completely transparent — nothing to save.');
+      return;
+    }
+    const effDpi = d ? d.natW / Math.max(0.1, d.wIn) : DPI;
+    const baseName = d ? d.name.replace(/\.[^.]+$/, '') : 'edited';
+    const created = createDesignFromCanvas(cloneCanvas(ed.workCanvas), `${baseName}-edited.png`, effDpi, true);
+    updateAllUI();
+    ed.dirty = false;
+    closeDesignEditor(true);
+    showToast(`Saved new design "${created.name}" (${created.natW}×${created.natH} px)!`);
+  }
+
+  // ── Eraser & Magic Eraser ──
+  function edEraseDab(ctx, x, y, radius, softness) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'destination-out';
+    if (softness <= 0.01) {
+      ctx.fillStyle = 'rgba(0,0,0,1)';
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fill();
+    } else {
+      const innerR = Math.max(0, radius * (1 - softness));
+      const grad = ctx.createRadialGradient(x, y, innerR, x, y, radius);
+      grad.addColorStop(0, 'rgba(0,0,0,1)');
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function edEraseSegment(x0, y0, x1, y1) {
+    const ctx = ed.workCanvas.getContext('2d');
+    const r = ed.brushSize / 2;
+    const soft = ed.brushSoft / 100;
+    if (soft <= 0.01) {
+      ctx.save();
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.strokeStyle = 'rgba(0,0,0,1)';
+      ctx.lineWidth = ed.brushSize;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(x0, y0);
+      ctx.lineTo(x1, y1);
+      ctx.stroke();
+      ctx.restore();
+      return;
+    }
+    const dist = Math.hypot(x1 - x0, y1 - y0);
+    const step = Math.max(1.5, r * 0.25);
+    const steps = Math.max(1, Math.ceil(dist / step));
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      edEraseDab(ctx, x0 + (x1 - x0) * t, y0 + (y1 - y0) * t, r, soft);
+    }
+  }
+
+  function edMagicEraseAt(px, py) {
+    const w = ed.workCanvas.width;
+    const h = ed.workCanvas.height;
+    const ix = Math.floor(px);
+    const iy = Math.floor(py);
+    if (ix < 0 || ix >= w || iy < 0 || iy >= h) return;
+
+    const ctx = ed.workCanvas.getContext('2d', { willReadFrequently: true });
+    const imgData = ctx.getImageData(0, 0, w, h);
+    const d = imgData.data;
+    const startIdx = (iy * w + ix) * 4;
+    if (d[startIdx + 3] <= 4) {
+      showToast('Clicked area is already transparent.');
+      return;
+    }
+
+    edPushUndo();
+    const tr = d[startIdx];
+    const tg = d[startIdx + 1];
+    const tb = d[startIdx + 2];
+    const tol = ed.magicTol;
+    const tolSq = tol * tol * 3;
+    const softSq = (tol + 14) * (tol + 14) * 3;
+
+    const distSq = (pIdx) => {
+      const i = pIdx * 4;
+      const dr = d[i] - tr;
+      const dg = d[i + 1] - tg;
+      const db = d[i + 2] - tb;
+      return dr * dr + dg * dg + db * db;
+    };
+
+    if (ed.magicContig) {
+      const visited = new Uint8Array(w * h);
+      const queue = new Int32Array(w * h);
+      let head = 0, tail = 0;
+      const first = iy * w + ix;
+      visited[first] = 1;
+      queue[tail++] = first;
+      while (head < tail) {
+        const cur = queue[head++];
+        d[cur * 4 + 3] = 0;
+        const cx = cur % w;
+        const cy = (cur - cx) / w;
+        const nbs = [
+          cx > 0 ? cur - 1 : -1,
+          cx + 1 < w ? cur + 1 : -1,
+          cy > 0 ? cur - w : -1,
+          cy + 1 < h ? cur + w : -1
+        ];
+        for (const n of nbs) {
+          if (n < 0 || visited[n] || d[n * 4 + 3] === 0) continue;
+          const ds = distSq(n);
+          if (ds <= tolSq) {
+            visited[n] = 1;
+            queue[tail++] = n;
+          } else if (ds <= softSq) {
+            const frac = (ds - tolSq) / Math.max(1, softSq - tolSq);
+            d[n * 4 + 3] = Math.min(d[n * 4 + 3], Math.round(255 * frac));
+          }
+        }
+      }
+    } else {
+      const total = w * h;
+      for (let i = 0; i < total; i++) {
+        if (d[i * 4 + 3] === 0) continue;
+        const ds = distSq(i);
+        if (ds <= tolSq) {
+          d[i * 4 + 3] = 0;
+        } else if (ds <= softSq) {
+          const frac = (ds - tolSq) / Math.max(1, softSq - tolSq);
+          d[i * 4 + 3] = Math.min(d[i * 4 + 3], Math.round(255 * frac));
+        }
+      }
+    }
+
+    ctx.putImageData(imgData, 0, 0);
+    renderEditor();
+    showToast('Erased color to transparent.');
+  }
+
+  // ── Coordinate & Handle Helpers ──
+  function edClientToImg(clientX, clientY) {
+    const rect = edEl.viewport.getBoundingClientRect();
+    return {
+      x: (clientX - rect.left - ed.panX) / ed.zoom,
+      y: (clientY - rect.top - ed.panY) / ed.zoom
+    };
+  }
+
+  function edRectHandles(r) {
+    const mx = r.x + r.w / 2;
+    const my = r.y + r.h / 2;
+    return [
+      { id: 'nw', x: r.x, y: r.y },
+      { id: 'n',  x: mx, y: r.y },
+      { id: 'ne', x: r.x + r.w, y: r.y },
+      { id: 'e',  x: r.x + r.w, y: my },
+      { id: 'se', x: r.x + r.w, y: r.y + r.h },
+      { id: 's',  x: mx, y: r.y + r.h },
+      { id: 'sw', x: r.x, y: r.y + r.h },
+      { id: 'w',  x: r.x, y: my }
+    ];
+  }
+
+  function edHitRectHandle(pt, r) {
+    if (!r) return null;
+    const hr = 10 / Math.max(0.05, ed.zoom);
+    for (const h of edRectHandles(r)) {
+      if (Math.abs(pt.x - h.x) <= hr && Math.abs(pt.y - h.y) <= hr) return h.id;
+    }
+    return null;
+  }
+
+  function edPointInRect(pt, r) {
+    return r && pt.x >= r.x && pt.x <= r.x + r.w && pt.y >= r.y && pt.y <= r.y + r.h;
+  }
+
+  function edFloatLocalPoint(pt, f) {
+    const cx = f.x + f.w / 2;
+    const cy = f.y + f.h / 2;
+    const rad = -(f.angle || 0) * Math.PI / 180;
+    const dx = pt.x - cx;
+    const dy = pt.y - cy;
+    return {
+      x: dx * Math.cos(rad) - dy * Math.sin(rad),
+      y: dx * Math.sin(rad) + dy * Math.cos(rad)
+    };
+  }
+
+  function edHitFloatingHandle(pt, f) {
+    const lp = edFloatLocalPoint(pt, f);
+    const hw = f.w / 2;
+    const hh = f.h / 2;
+    const inv = 1 / Math.max(0.05, ed.zoom);
+    const hr = 11 * inv;
+    const rotY = -hh - 26 * inv;
+    if (Math.hypot(lp.x, lp.y - rotY) <= hr * 1.25) return 'rotate';
+    const corners = [
+      { id: 'nw', x: -hw, y: -hh },
+      { id: 'ne', x: hw,  y: -hh },
+      { id: 'se', x: hw,  y: hh },
+      { id: 'sw', x: -hw, y: hh }
+    ];
+    for (const c of corners) {
+      if (Math.abs(lp.x - c.x) <= hr && Math.abs(lp.y - c.y) <= hr) return c.id;
+    }
+    if (Math.abs(lp.x) <= hw && Math.abs(lp.y) <= hh) return 'move';
+    return null;
+  }
+
+  function edApplyRectResize(orig, handle, dx, dy) {
+    let x1 = orig.x, y1 = orig.y, x2 = orig.x + orig.w, y2 = orig.y + orig.h;
+    if (handle.includes('w')) x1 += dx;
+    if (handle.includes('e')) x2 += dx;
+    if (handle.includes('n')) y1 += dy;
+    if (handle.includes('s')) y2 += dy;
+    return edClampRect({ x: x1, y: y1, w: x2 - x1, h: y2 - y1 });
+  }
+
+  // ── Editor Renderer (High-DPI) ──
+  function renderEditor() {
+    if (!ed.isOpen || !ed.workCanvas) return;
+    const rect = edEl.viewport.getBoundingClientRect();
+    const vw = Math.max(1, Math.floor(rect.width));
+    const vh = Math.max(1, Math.floor(rect.height));
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const cw = Math.floor(vw * dpr);
+    const ch = Math.floor(vh * dpr);
+    if (edEl.canvas.width !== cw || edEl.canvas.height !== ch) {
+      edEl.canvas.width = cw;
+      edEl.canvas.height = ch;
+    }
+
+    const ctx = edEl.canvas.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, vw, vh);
+
+    const imgW = ed.workCanvas.width;
+    const imgH = ed.workCanvas.height;
+    const inv = 1 / Math.max(0.04, ed.zoom);
+
+    ctx.save();
+    ctx.translate(ed.panX, ed.panY);
+    ctx.scale(ed.zoom, ed.zoom);
+
+    // Shadow behind canvas sheet
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,0.45)';
+    ctx.shadowBlur = 18 * inv;
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, imgW, imgH);
+    ctx.restore();
+
+    // Backdrop pattern clipped to workCanvas bounds
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, imgW, imgH);
+    ctx.clip();
+    const bg = ed.backdrop;
+    if (bg === 'dark-solid') {
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, 0, imgW, imgH);
+    } else if (bg === 'light-solid') {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, imgW, imgH);
+    } else {
+      let c1 = '#64748b', c2 = '#7c8ba1';
+      if (bg === 'dark-checker') { c1 = '#1c212e'; c2 = '#252c3d'; }
+      else if (bg === 'light-checker') { c1 = '#e2e8f0'; c2 = '#f8fafc'; }
+      const tile = Math.max(8, 12 * inv);
+      ctx.fillStyle = c1;
+      ctx.fillRect(0, 0, imgW, imgH);
+      ctx.fillStyle = c2;
+      const cols = Math.ceil(imgW / tile);
+      const rows = Math.ceil(imgH / tile);
+      // Keep checker affordable when deeply zoomed out
+      const maxCells = 160;
+      const stepTile = Math.max(tile, Math.max(imgW, imgH) / maxCells);
+      for (let y = 0; y < imgH; y += stepTile) {
+        const ri = Math.round(y / stepTile);
+        for (let x = (ri % 2) * stepTile; x < imgW; x += stepTile * 2) {
+          ctx.fillRect(x, y, stepTile, stepTile);
+        }
+      }
+      void cols; void rows;
+    }
+    ctx.restore();
+
+    // Main artwork
+    ctx.imageSmoothingEnabled = ed.zoom < 2.5;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(ed.workCanvas, 0, 0);
+
+    // Canvas border
+    ctx.strokeStyle = 'rgba(148,163,184,0.6)';
+    ctx.lineWidth = 1.5 * inv;
+    ctx.strokeRect(0, 0, imgW, imgH);
+
+    // Draw Crop scrim + rule of thirds + handles
+    if (ed.tool === 'crop' && ed.cropRect && !ed.floating) {
+      const r = ed.cropRect;
+      ctx.save();
+      ctx.fillStyle = 'rgba(0,0,0,0.58)';
+      ctx.beginPath();
+      ctx.rect(0, 0, imgW, imgH);
+      ctx.rect(r.x, r.y, r.w, r.h);
+      ctx.fill('evenodd');
+
+      // Rule of thirds
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+      ctx.lineWidth = 1 * inv;
+      for (let i = 1; i <= 2; i++) {
+        ctx.beginPath();
+        ctx.moveTo(r.x + (r.w * i) / 3, r.y);
+        ctx.lineTo(r.x + (r.w * i) / 3, r.y + r.h);
+        ctx.moveTo(r.x, r.y + (r.h * i) / 3);
+        ctx.lineTo(r.x + r.w, r.y + (r.h * i) / 3);
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2 * inv;
+      ctx.strokeRect(r.x, r.y, r.w, r.h);
+
+      const hs = 8 * inv;
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#0284c7';
+      ctx.lineWidth = 2 * inv;
+      for (const h of edRectHandles(r)) {
+        ctx.fillRect(h.x - hs / 2, h.y - hs / 2, hs, hs);
+        ctx.strokeRect(h.x - hs / 2, h.y - hs / 2, hs, hs);
+      }
+      ctx.restore();
+    }
+
+    // Draw marching-ants selection box
+    if (ed.selection && ed.selection.w >= 1 && ed.selection.h >= 1 && !ed.floating && ed.tool !== 'crop') {
+      const r = ed.selection;
+      ctx.save();
+      ctx.fillStyle = 'rgba(59,130,246,0.08)';
+      ctx.fillRect(r.x, r.y, r.w, r.h);
+      ctx.lineWidth = 1.6 * inv;
+      ctx.strokeStyle = '#0f172a';
+      ctx.strokeRect(r.x, r.y, r.w, r.h);
+      ctx.setLineDash([6 * inv, 6 * inv]);
+      ctx.lineDashOffset = -edMantsOffset * inv;
+      ctx.strokeStyle = '#ffffff';
+      ctx.strokeRect(r.x, r.y, r.w, r.h);
+      ctx.setLineDash([]);
+
+      if (ed.tool === 'select') {
+        const hs = 7 * inv;
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#2563eb';
+        ctx.lineWidth = 1.8 * inv;
+        for (const h of edRectHandles(r)) {
+          ctx.fillRect(h.x - hs / 2, h.y - hs / 2, hs, hs);
+          ctx.strokeRect(h.x - hs / 2, h.y - hs / 2, hs, hs);
+        }
+      }
+      ctx.restore();
+    }
+
+    // Draw floating pasted layer + auto-expand preview outline
+    if (ed.floating) {
+      const f = ed.floating;
+      const aabb = rotatedAABB(f.w, f.h, f.angle || 0);
+      const fcx = f.x + f.w / 2;
+      const fcy = f.y + f.h / 2;
+      const minX = Math.min(0, fcx - aabb.w / 2);
+      const minY = Math.min(0, fcy - aabb.h / 2);
+      const maxX = Math.max(imgW, fcx + aabb.w / 2);
+      const maxY = Math.max(imgH, fcy + aabb.h / 2);
+
+      if (minX < 0 || minY < 0 || maxX > imgW || maxY > imgH) {
+        ctx.save();
+        ctx.strokeStyle = '#14b8a6';
+        ctx.lineWidth = 1.6 * inv;
+        ctx.setLineDash([7 * inv, 5 * inv]);
+        ctx.strokeRect(minX, minY, maxX - minX, maxY - minY);
+        ctx.restore();
+      }
+
+      ctx.save();
+      ctx.translate(fcx, fcy);
+      if (f.angle) ctx.rotate((f.angle * Math.PI) / 180);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(f.canvas, -f.w / 2, -f.h / 2, f.w, f.h);
+
+      // Bounding box & handles
+      ctx.strokeStyle = '#3b82f6';
+      ctx.lineWidth = 2 * inv;
+      ctx.setLineDash([6 * inv, 4 * inv]);
+      ctx.lineDashOffset = -edMantsOffset * inv;
+      ctx.strokeRect(-f.w / 2, -f.h / 2, f.w, f.h);
+      ctx.setLineDash([]);
+
+      const stemY = -f.h / 2;
+      const rotY = stemY - 26 * inv;
+      ctx.beginPath();
+      ctx.moveTo(0, stemY);
+      ctx.lineTo(0, rotY);
+      ctx.strokeStyle = '#3b82f6';
+      ctx.lineWidth = 1.6 * inv;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(0, rotY, 7 * inv, 0, Math.PI * 2);
+      ctx.fillStyle = '#3b82f6';
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 1.6 * inv;
+      ctx.stroke();
+
+      const hs = 9 * inv;
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#2563eb';
+      for (const c of [
+        { x: -f.w / 2, y: -f.h / 2 },
+        { x: f.w / 2,  y: -f.h / 2 },
+        { x: f.w / 2,  y: f.h / 2 },
+        { x: -f.w / 2, y: f.h / 2 }
+      ]) {
+        ctx.fillRect(c.x - hs / 2, c.y - hs / 2, hs, hs);
+        ctx.strokeRect(c.x - hs / 2, c.y - hs / 2, hs, hs);
+      }
+      ctx.restore();
+    }
+
+    // Eraser brush preview ring
+    if (ed.tool === 'eraser' && ed.hoverPt && !ed.floating && !ed.spaceDown) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+      ctx.lineWidth = 1.5 * inv;
+      ctx.beginPath();
+      ctx.arc(ed.hoverPt.x, ed.hoverPt.y, ed.brushSize / 2, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(15,23,42,0.75)';
+      ctx.lineWidth = 1 * inv;
+      ctx.beginPath();
+      ctx.arc(ed.hoverPt.x, ed.hoverPt.y, Math.max(0.5, ed.brushSize / 2 - 1 * inv), 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    ctx.restore();
+  }
+
+  // ── Editor Pointer / Touch / Wheel Events ──
+  const edPointers = new Map();
+  let edPinchDist = 0, edPinchZoom = 1, edPinchMid = { x: 0, y: 0 }, edPinchPan = { x: 0, y: 0 };
+  let edMode = null; // 'pan' | 'erase' | 'sel-new' | 'sel-move' | 'sel-resize' | 'crop-move' | 'crop-resize' | 'crop-new' | 'float-move' | 'float-resize' | 'float-rotate'
+  let edHandle = null;
+  let edStartImg = null;
+  let edStartClient = null;
+  let edStartRect = null;
+  let edStartFloat = null;
+  let edStartPan = null;
+  let edLastErase = null;
+
+  edEl.viewport.addEventListener('pointerdown', (e) => {
+    if (!ed.isOpen || !ed.workCanvas) return;
+    edPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    try { edEl.viewport.setPointerCapture(e.pointerId); } catch (_) {}
+
+    if (edPointers.size === 2) {
+      const pts = Array.from(edPointers.values());
+      const rect = edEl.viewport.getBoundingClientRect();
+      edPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+      edPinchZoom = ed.zoom;
+      edPinchMid = { x: (pts[0].x + pts[1].x) / 2 - rect.left, y: (pts[0].y + pts[1].y) / 2 - rect.top };
+      edPinchPan = { x: ed.panX, y: ed.panY };
+      edMode = null;
+      return;
+    }
+
+    const pt = edClientToImg(e.clientX, e.clientY);
+    edStartImg = pt;
+    edStartClient = { x: e.clientX, y: e.clientY };
+    edStartPan = { x: ed.panX, y: ed.panY };
+
+    if (ed.tool === 'pan' || ed.spaceDown || e.button === 1) {
+      edMode = 'pan';
+      edEl.viewport.classList.add('is-panning');
+      return;
+    }
+
+    if (ed.floating) {
+      const fh = edHitFloatingHandle(pt, ed.floating);
+      if (fh) {
+        edStartFloat = { ...ed.floating, cx: ed.floating.x + ed.floating.w / 2, cy: ed.floating.y + ed.floating.h / 2 };
+        if (fh === 'rotate') edMode = 'float-rotate';
+        else if (fh === 'move') edMode = 'float-move';
+        else { edMode = 'float-resize'; edHandle = fh; }
+        return;
+      }
+      edMode = 'pan';
+      edEl.viewport.classList.add('is-panning');
+      return;
+    }
+
+    if (ed.tool === 'eraser') {
+      edPushUndo();
+      edMode = 'erase';
+      edLastErase = pt;
+      edEraseDab(ed.workCanvas.getContext('2d'), pt.x, pt.y, ed.brushSize / 2, ed.brushSoft / 100);
+      renderEditor();
+      return;
+    }
+
+    if (ed.tool === 'magic') {
+      edMagicEraseAt(pt.x, pt.y);
+      return;
+    }
+
+    if (ed.tool === 'crop') {
+      const ch = edHitRectHandle(pt, ed.cropRect);
+      if (ch) {
+        edMode = 'crop-resize';
+        edHandle = ch;
+        edStartRect = { ...ed.cropRect };
+      } else if (edPointInRect(pt, ed.cropRect)) {
+        edMode = 'crop-move';
+        edStartRect = { ...ed.cropRect };
+      } else {
+        edMode = 'crop-new';
+        ed.cropRect = edClampRect({ x: pt.x, y: pt.y, w: 1, h: 1 });
+      }
+      renderEditor();
+      return;
+    }
+
+    // Select tool
+    const sh = edHitRectHandle(pt, ed.selection);
+    if (sh) {
+      edMode = 'sel-resize';
+      edHandle = sh;
+      edStartRect = { ...ed.selection };
+    } else if (edPointInRect(pt, ed.selection)) {
+      edMode = 'sel-move';
+      edStartRect = { ...ed.selection };
+    } else {
+      edMode = 'sel-new';
+      ed.selection = edClampRect({ x: pt.x, y: pt.y, w: 0, h: 0 });
+    }
+    edUpdateUI();
+    renderEditor();
+  });
+
+  edEl.viewport.addEventListener('pointermove', (e) => {
+    if (!ed.isOpen || !ed.workCanvas) return;
+    if (edPointers.has(e.pointerId)) {
+      edPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    }
+
+    if (edPointers.size === 2) {
+      const pts = Array.from(edPointers.values());
+      const rect = edEl.viewport.getBoundingClientRect();
+      const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+      const midX = (pts[0].x + pts[1].x) / 2 - rect.left;
+      const midY = (pts[0].y + pts[1].y) / 2 - rect.top;
+      const nextZoom = Math.max(0.04, Math.min(12, edPinchZoom * (dist / edPinchDist)));
+      const ratio = nextZoom / edPinchZoom;
+      ed.panX = midX - (edPinchMid.x - edPinchPan.x) * ratio;
+      ed.panY = midY - (edPinchMid.y - edPinchPan.y) * ratio;
+      ed.zoom = nextZoom;
+      edUpdateUI();
+      renderEditor();
+      return;
+    }
+
+    const pt = edClientToImg(e.clientX, e.clientY);
+    ed.hoverPt = pt;
+    edEl.statusText.textContent = `${Math.round(pt.x)}, ${Math.round(pt.y)} px`;
+
+    if (!edMode) {
+      if (ed.tool === 'eraser' && !ed.floating) renderEditor();
+      return;
+    }
+
+    if (edMode === 'pan') {
+      ed.panX = edStartPan.x + (e.clientX - edStartClient.x);
+      ed.panY = edStartPan.y + (e.clientY - edStartClient.y);
+      renderEditor();
+      return;
+    }
+
+    if (edMode === 'erase') {
+      edEraseSegment(edLastErase.x, edLastErase.y, pt.x, pt.y);
+      edLastErase = pt;
+      renderEditor();
+      return;
+    }
+
+    const dx = pt.x - edStartImg.x;
+    const dy = pt.y - edStartImg.y;
+
+    if (edMode === 'sel-new') {
+      ed.selection = edClampRect({ x: edStartImg.x, y: edStartImg.y, w: dx, h: dy });
+      edUpdateUI();
+      renderEditor();
+    } else if (edMode === 'sel-move') {
+      const w = edStartRect.w;
+      const h = edStartRect.h;
+      ed.selection = {
+        x: Math.max(0, Math.min(ed.workCanvas.width - w, Math.round(edStartRect.x + dx))),
+        y: Math.max(0, Math.min(ed.workCanvas.height - h, Math.round(edStartRect.y + dy))),
+        w, h
+      };
+      edUpdateUI();
+      renderEditor();
+    } else if (edMode === 'sel-resize') {
+      ed.selection = edApplyRectResize(edStartRect, edHandle, dx, dy);
+      edUpdateUI();
+      renderEditor();
+    } else if (edMode === 'crop-new') {
+      ed.cropRect = edClampRect({ x: edStartImg.x, y: edStartImg.y, w: dx, h: dy });
+      edUpdateUI();
+      renderEditor();
+    } else if (edMode === 'crop-move') {
+      const w = edStartRect.w;
+      const h = edStartRect.h;
+      ed.cropRect = {
+        x: Math.max(0, Math.min(ed.workCanvas.width - w, Math.round(edStartRect.x + dx))),
+        y: Math.max(0, Math.min(ed.workCanvas.height - h, Math.round(edStartRect.y + dy))),
+        w, h
+      };
+      edUpdateUI();
+      renderEditor();
+    } else if (edMode === 'crop-resize') {
+      ed.cropRect = edApplyRectResize(edStartRect, edHandle, dx, dy);
+      edUpdateUI();
+      renderEditor();
+    } else if (edMode === 'float-move' && ed.floating) {
+      ed.floating.x = Math.round(edStartFloat.x + dx);
+      ed.floating.y = Math.round(edStartFloat.y + dy);
+      renderEditor();
+    } else if (edMode === 'float-resize' && ed.floating) {
+      const f = ed.floating;
+      const signX = edHandle.includes('w') ? -1 : 1;
+      const signY = edHandle.includes('n') ? -1 : 1;
+      const rad = -(edStartFloat.angle || 0) * Math.PI / 180;
+      const ldx = dx * Math.cos(rad) - dy * Math.sin(rad);
+      const ldy = dx * Math.sin(rad) + dy * Math.cos(rad);
+      let newW = Math.max(16, edStartFloat.w + ldx * signX);
+      let newH = Math.max(16, edStartFloat.h + ldy * signY);
+      if (!e.shiftKey) {
+        const scale = Math.max(newW / Math.max(1, edStartFloat.w), newH / Math.max(1, edStartFloat.h));
+        newW = Math.max(16, edStartFloat.w * scale);
+        newH = Math.max(16, newW / Math.max(0.01, edStartFloat.aspect));
+      }
+      f.w = Math.round(newW);
+      f.h = Math.round(newH);
+      f.x = Math.round(edStartFloat.cx - f.w / 2);
+      f.y = Math.round(edStartFloat.cy - f.h / 2);
+      renderEditor();
+    } else if (edMode === 'float-rotate' && ed.floating) {
+      const ang = Math.atan2(pt.y - edStartFloat.cy, pt.x - edStartFloat.cx) * 180 / Math.PI + 90;
+      ed.floating.angle = e.shiftKey ? Math.round(ang / 15) * 15 : normalizeAngle(Math.round(ang));
+      renderEditor();
+    }
+  });
+
+  function edEndPointer(e) {
+    edPointers.delete(e.pointerId);
+    if (edMode) {
+      if (edMode === 'sel-new' && ed.selection && (ed.selection.w < 3 || ed.selection.h < 3)) {
+        ed.selection = null;
+      }
+      edMode = null;
+      edHandle = null;
+      edEl.viewport.classList.remove('is-panning');
+      edUpdateUI();
+      renderEditor();
+      try { edEl.viewport.releasePointerCapture(e.pointerId); } catch (_) {}
+    }
+  }
+  edEl.viewport.addEventListener('pointerup', edEndPointer);
+  edEl.viewport.addEventListener('pointercancel', edEndPointer);
+  edEl.viewport.addEventListener('pointerleave', () => {
+    ed.hoverPt = null;
+    if (ed.tool === 'eraser') renderEditor();
+  });
+
+  edEl.viewport.addEventListener('wheel', (e) => {
+    if (!ed.isOpen) return;
+    e.preventDefault();
+    const rect = edEl.viewport.getBoundingClientRect();
+    edZoomBy(e.deltaY < 0 ? 1.14 : 1 / 1.14, e.clientX - rect.left, e.clientY - rect.top);
+  }, { passive: false });
+
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(() => {
+      if (ed.isOpen) renderEditor();
+    }).observe(edEl.viewport);
+  }
+
+  // ── Wire Editor Buttons & Inputs ──
+  edEl.btnCancel.addEventListener('click', () => closeDesignEditor(false));
+  edEl.btnSave.addEventListener('click', edSaveChanges);
+  edEl.btnSaveNew.addEventListener('click', edSaveAsNew);
+  edEl.designSelect.addEventListener('change', () => switchEditorDesign(edEl.designSelect.value));
+
+  edEl.toolButtons.forEach(btn => {
+    btn.addEventListener('click', () => setEditorTool(btn.dataset.edTool));
+  });
+
+  edEl.btnCopy.addEventListener('click', () => editorCopy(false));
+  edEl.btnCut.addEventListener('click', () => editorCopy(true));
+  edEl.btnPaste.addEventListener('click', () => editorPaste());
+  edEl.btnRotCCW.addEventListener('click', () => edTransformRotate(-1));
+  edEl.btnRotCW.addEventListener('click', () => edTransformRotate(1));
+  edEl.btnFlipH.addEventListener('click', () => edTransformFlip('h'));
+  edEl.btnFlipV.addEventListener('click', () => edTransformFlip('v'));
+  edEl.btnTrim.addEventListener('click', edAutoTrim);
+  edEl.btnPad.addEventListener('click', edAddPadding);
+  edEl.btnUndo.addEventListener('click', edUndo);
+  edEl.btnRedo.addEventListener('click', edRedo);
+  edEl.btnReset.addEventListener('click', edResetToOriginal);
+
+  edEl.btnSelClear.addEventListener('click', editorClearSelectionPixels);
+  edEl.btnSelKeep.addEventListener('click', editorKeepSelectionOnly);
+  edEl.btnSelExtract.addEventListener('click', editorExtractSelectionAsNew);
+  edEl.btnSelAll.addEventListener('click', () => {
+    if (!ed.workCanvas) return;
+    ed.selection = { x: 0, y: 0, w: ed.workCanvas.width, h: ed.workCanvas.height };
+    edUpdateUI();
+    renderEditor();
+  });
+  edEl.btnSelNone.addEventListener('click', () => {
+    ed.selection = null;
+    edUpdateUI();
+    renderEditor();
+  });
+
+  edEl.btnCropApply.addEventListener('click', applyEditorCrop);
+  edEl.btnCropNew.addEventListener('click', saveCropAsNewDesign);
+  edEl.btnCropReset.addEventListener('click', () => {
+    if (!ed.workCanvas) return;
+    ed.cropRect = { x: 0, y: 0, w: ed.workCanvas.width, h: ed.workCanvas.height };
+    edUpdateUI();
+    renderEditor();
+  });
+
+  edEl.brushSize.addEventListener('input', () => {
+    ed.brushSize = Number(edEl.brushSize.value) || 36;
+    edEl.brushSizeVal.textContent = `${ed.brushSize}px`;
+    renderEditor();
+  });
+  edEl.brushSoft.addEventListener('input', () => {
+    ed.brushSoft = Number(edEl.brushSoft.value) || 0;
+    edEl.brushSoftVal.textContent = `${ed.brushSoft}%`;
+  });
+  edEl.magicTol.addEventListener('input', () => {
+    ed.magicTol = Number(edEl.magicTol.value) || 0;
+    edEl.magicTolVal.textContent = `${ed.magicTol}`;
+  });
+  edEl.magicContig.addEventListener('change', () => {
+    ed.magicContig = edEl.magicContig.checked;
+  });
+
+  edEl.btnFloatCenterH.addEventListener('click', floatAlignCenterH);
+  edEl.btnFloatBelow.addEventListener('click', floatPlaceBelow);
+  edEl.btnFloatAbove.addEventListener('click', floatPlaceAbove);
+  edEl.btnFloatStamp.addEventListener('click', commitFloatingLayer);
+  edEl.btnFloatCancel.addEventListener('click', () => {
+    ed.floating = null;
+    edUpdateUI();
+    renderEditor();
+  });
+
+  edEl.backdropSelect.addEventListener('change', () => {
+    ed.backdrop = edEl.backdropSelect.value;
+    renderEditor();
+  });
+
+  edEl.btnZoomOut.addEventListener('click', () => edZoomBy(0.8));
+  edEl.btnZoomIn.addEventListener('click', () => edZoomBy(1.25));
+  edEl.btnZoom100.addEventListener('click', () => {
+    if (!ed.workCanvas) return;
+    const rect = edEl.viewport.getBoundingClientRect();
+    ed.zoom = 1;
+    ed.panX = (rect.width - ed.workCanvas.width) / 2;
+    ed.panY = (rect.height - ed.workCanvas.height) / 2;
+    edUpdateUI();
+    renderEditor();
+  });
+  edEl.btnZoomFit.addEventListener('click', () => edFitToViewport(!!ed.floating));
+
+  function handleEditorKeydown(e) {
+    if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+    const k = e.key.toLowerCase();
+    const mod = e.metaKey || e.ctrlKey;
+
+    if (e.code === 'Space') {
+      e.preventDefault();
+      ed.spaceDown = true;
+      edUpdateUI();
+      return;
+    }
+
+    if (mod && k === 'z') {
+      e.preventDefault();
+      if (e.shiftKey) edRedo(); else edUndo();
+      return;
+    }
+    if (mod && k === 'y') {
+      e.preventDefault();
+      edRedo();
+      return;
+    }
+    if (mod && k === 'c') {
+      e.preventDefault();
+      editorCopy(false);
+      return;
+    }
+    if (mod && k === 'x') {
+      e.preventDefault();
+      editorCopy(true);
+      return;
+    }
+    if (mod && k === 'a') {
+      e.preventDefault();
+      if (ed.workCanvas) {
+        ed.selection = { x: 0, y: 0, w: ed.workCanvas.width, h: ed.workCanvas.height };
+        edUpdateUI();
+        renderEditor();
+      }
+      return;
+    }
+    if (mod && k === 'v') {
+      // Allow browser paste event to fire for OS images; fallback handles internal clipboard
+      return;
+    }
+
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      if (ed.floating) {
+        ed.floating = null;
+        edUpdateUI();
+        renderEditor();
+      } else if (ed.selection) {
+        ed.selection = null;
+        edUpdateUI();
+        renderEditor();
+      } else {
+        closeDesignEditor(false);
+      }
+      return;
+    }
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      if (ed.floating) commitFloatingLayer();
+      else if (ed.tool === 'crop') applyEditorCrop();
+      return;
+    }
+    if (e.key === 'Delete' || e.key === 'Backspace') {
+      if (ed.floating) {
+        e.preventDefault();
+        ed.floating = null;
+        edUpdateUI();
+        renderEditor();
+      } else if (ed.selection) {
+        e.preventDefault();
+        editorClearSelectionPixels();
+      }
+      return;
+    }
+    if (e.key === '[') {
+      ed.brushSize = Math.max(4, ed.brushSize - 6);
+      edEl.brushSize.value = String(ed.brushSize);
+      edEl.brushSizeVal.textContent = `${ed.brushSize}px`;
+      renderEditor();
+      return;
+    }
+    if (e.key === ']') {
+      ed.brushSize = Math.min(200, ed.brushSize + 6);
+      edEl.brushSize.value = String(ed.brushSize);
+      edEl.brushSizeVal.textContent = `${ed.brushSize}px`;
+      renderEditor();
+      return;
+    }
+    if (k === '0') { e.preventDefault(); edFitToViewport(!!ed.floating); return; }
+    if (!mod) {
+      if (k === 's') setEditorTool('select');
+      else if (k === 'c') setEditorTool('crop');
+      else if (k === 'e') setEditorTool('eraser');
+      else if (k === 'w') setEditorTool('magic');
+      else if (k === 'h') setEditorTool('pan');
+    }
+  }
+
+  window.addEventListener('keyup', (e) => {
+    if (e.code === 'Space' && ed.spaceDown) {
+      ed.spaceDown = false;
+      if (ed.isOpen) edUpdateUI();
+    }
+  });
 
   /* ============================================================================
    * 12. EVENT WIRING & KEYBOARD SHORTCUTS
@@ -4171,7 +7136,9 @@
       btn.classList.add('active');
       const tab = btn.dataset.tab;
       document.getElementById('tab-designs').classList.toggle('hidden', tab !== 'designs');
+      document.getElementById('tab-layers').classList.toggle('hidden', tab !== 'layers');
       document.getElementById('tab-sheet').classList.toggle('hidden', tab !== 'sheet');
+      if (tab === 'layers') renderLayersList();
     });
   });
 
@@ -4242,17 +7209,90 @@
 
   window.addEventListener('paste', (e) => {
     const items = e.clipboardData?.items;
-    if (!items) return;
     const files = [];
-    for (const item of items) {
-      if (item.kind === 'file' && item.type.startsWith('image/')) {
-        const f = item.getAsFile();
-        if (f) files.push(f);
+    if (items) {
+      for (const item of items) {
+        if (item.kind === 'file' && item.type.startsWith('image/')) {
+          const f = item.getAsFile();
+          if (f) files.push(f);
+        }
       }
     }
+
+    if (ed.isOpen) {
+      if (files.length > 0) {
+        e.preventDefault();
+        const url = URL.createObjectURL(files[0]);
+        const img = new Image();
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          editorPaste(img);
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          editorPaste();
+        };
+        img.src = url;
+      } else if (appClipboard.canvas) {
+        e.preventDefault();
+        editorPaste();
+      }
+      return;
+    }
+
     if (files.length > 0) {
       e.preventDefault();
       handleFiles(files);
+      return;
+    }
+
+    // Internal clipboard fallback on main sheet
+    if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
+    if (sheetItemClipboard && sheetItemClipboard.length > 0) {
+      const valid = sheetItemClipboard.filter(it => state.designs.some(x => x.id === it.designId));
+      if (valid.length > 0) {
+        e.preventDefault();
+        pushUndo();
+        const spec = getSheetSpec();
+        const curItems = state.sheets[state.currentSheetIdx] || [];
+        const b = getSelectionBounds(valid);
+        const offset = Math.max(40, spec.gapPx);
+        const dx = Math.min(offset, Math.max(0, spec.pxW - (b.x + b.w)));
+        const dy = Math.min(offset, Math.max(0, spec.pxH - (b.y + b.h)));
+        const groupMap = new Map();
+        const newUids = [];
+        for (const src of valid) {
+          let gid = null;
+          if (src.groupId) {
+            if (!groupMap.has(src.groupId)) groupMap.set(src.groupId, nextUid('grp'));
+            gid = groupMap.get(src.groupId);
+          }
+          const copy = {
+            ...src,
+            uid: nextUid('item'),
+            locked: false,
+            groupId: gid,
+            x: Math.max(0, Math.min(spec.pxW - src.w, src.x + dx)),
+            y: Math.max(0, Math.min(spec.pxH - src.h, src.y + dy))
+          };
+          curItems.push(copy);
+          newUids.push(copy.uid);
+        }
+        setSelection(newUids);
+        recomputeCollisions();
+        updateStatsAndHeader();
+        renderPreview();
+        showToast(newUids.length === 1 ? 'Pasted layer onto sheet.' : `Pasted ${newUids.length} layers onto sheet.`);
+        return;
+      }
+    }
+    if (appClipboard.canvas) {
+      e.preventDefault();
+      const baseName = (appClipboard.sourceName || 'clip').replace(/\.[^.]+$/, '');
+      const created = createDesignFromCanvas(cloneCanvas(appClipboard.canvas), `${baseName}-paste.png`, appClipboard.effDpi, true);
+      updateAllUI();
+      placeSingleCopyOnSheet(created);
+      showToast(`Pasted clipboard as "${created.name}" on sheet.`);
     }
   });
 
@@ -4392,7 +7432,7 @@
   el.btnPrevSheet.addEventListener('click', () => {
     if (state.currentSheetIdx > 0) {
       state.currentSheetIdx--;
-      state.selectedItemUid = null;
+      clearSelection();
       recomputeCollisions();
       updateAllUI();
     }
@@ -4400,7 +7440,7 @@
   el.btnNextSheet.addEventListener('click', () => {
     if (state.currentSheetIdx < state.sheets.length - 1) {
       state.currentSheetIdx++;
-      state.selectedItemUid = null;
+      clearSelection();
       recomputeCollisions();
       updateAllUI();
     }
@@ -4431,7 +7471,7 @@
     if (cur.length === 0) return;
     pushUndo();
     state.sheets[state.currentSheetIdx] = [];
-    state.selectedItemUid = null;
+    clearSelection();
     recomputeCollisions();
     updateAllUI();
     showToast('Cleared sheet (Ctrl/Cmd+Z to undo).');
@@ -4461,62 +7501,159 @@
     renderPreview();
   }
 
+  el.btnLayerSelectAll.addEventListener('click', () => {
+    const curItems = state.sheets[state.currentSheetIdx] || [];
+    setSelection(curItems.map(it => it.uid));
+    updateStatsAndHeader();
+    renderPreview();
+  });
+  el.btnLayerSelectNone.addEventListener('click', () => {
+    clearSelection();
+    updateStatsAndHeader();
+    renderPreview();
+  });
+  el.btnLayerAlignC.addEventListener('click', alignSelectedCenterH);
+  el.btnLayerGroup.addEventListener('click', groupSelectedItems);
+  el.btnLayerUngroup.addEventListener('click', ungroupSelectedItems);
+  el.btnLayerMerge.addEventListener('click', mergeSelectedItemsToDesign);
+
+  el.btnSelMerge.addEventListener('click', mergeSelectedItemsToDesign);
+  el.btnSelGroup.addEventListener('click', () => {
+    const selItems = getSelectedItems();
+    if (areSelectedItemsSingleGroup(selItems)) ungroupSelectedItems();
+    else groupSelectedItems();
+  });
+  el.btnSelAlignC.addEventListener('click', alignSelectedCenterH);
+  el.btnSelLayerUp.addEventListener('click', () => moveSelectedLayers(1));
+  el.btnSelLayerDown.addEventListener('click', () => moveSelectedLayers(-1));
+
+  el.btnSelEdit.addEventListener('click', () => {
+    const selItems = getSelectedItems();
+    if (selItems.length !== 1) return;
+    openDesignEditor(selItems[0].designId);
+  });
+
   el.btnSelRotCCW.addEventListener('click', () => rotateSelectedBy(-90));
   el.btnSelRotate.addEventListener('click', () => rotateSelectedBy(90));
 
   el.btnSelLock.addEventListener('click', () => {
-    const items = state.sheets[state.currentSheetIdx] || [];
-    const it = items.find(x => x.uid === state.selectedItemUid);
-    if (!it) return;
+    const selItems = getSelectedItems();
+    if (selItems.length === 0) return;
     pushUndo();
-    it.locked = !it.locked;
+    const targetLock = !selItems.every(it => it.locked);
+    for (const it of selItems) it.locked = targetLock;
     updateStatsAndHeader();
     renderPreview();
-    showToast(it.locked ? 'Pinned item — Auto-Pack will nest around it.' : 'Unpinned item.');
+    showToast(targetLock ? `Pinned ${selItems.length} item(s) — Auto-Pack will nest around them.` : `Unpinned ${selItems.length} item(s).`);
   });
 
   el.btnSelDup.addEventListener('click', () => {
-    const items = state.sheets[state.currentSheetIdx] || [];
-    const it = items.find(x => x.uid === state.selectedItemUid);
-    if (!it) return;
+    const selItems = getSelectedItems();
+    if (selItems.length === 0) return;
+    const curItems = state.sheets[state.currentSheetIdx] || [];
     pushUndo();
     const spec = getSheetSpec();
-    const copy = {
-      ...it,
-      uid: nextUid('item'),
-      locked: false,
-      x: Math.min(spec.pxW - it.w, it.x + Math.max(40, spec.gapPx)),
-      y: Math.min(spec.pxH - it.h, it.y + Math.max(40, spec.gapPx))
-    };
-    items.push(copy);
-    state.selectedItemUid = copy.uid;
+    const b = getSelectionBounds(selItems);
+    const offset = Math.max(40, spec.gapPx);
+    const dx = Math.min(offset, Math.max(0, spec.pxW - (b.x + b.w)));
+    const dy = Math.min(offset, Math.max(0, spec.pxH - (b.y + b.h)));
+    const groupMap = new Map();
+    const newUids = [];
+    for (const it of selItems) {
+      let gid = null;
+      if (it.groupId) {
+        if (!groupMap.has(it.groupId)) groupMap.set(it.groupId, nextUid('grp'));
+        gid = groupMap.get(it.groupId);
+      }
+      const copy = {
+        ...it,
+        uid: nextUid('item'),
+        locked: false,
+        groupId: gid,
+        x: Math.max(0, Math.min(spec.pxW - it.w, it.x + dx)),
+        y: Math.max(0, Math.min(spec.pxH - it.h, it.y + dy))
+      };
+      curItems.push(copy);
+      newUids.push(copy.uid);
+    }
+    setSelection(newUids);
     recomputeCollisions();
     updateStatsAndHeader();
     renderPreview();
   });
 
   el.btnSelDelete.addEventListener('click', () => {
-    const items = state.sheets[state.currentSheetIdx] || [];
-    if (!state.selectedItemUid) return;
+    const selItems = getSelectedItems();
+    if (selItems.length === 0) return;
+    const delSet = new Set(selItems.map(it => it.uid));
     pushUndo();
-    state.sheets[state.currentSheetIdx] = items.filter(x => x.uid !== state.selectedItemUid);
-    state.selectedItemUid = null;
+    state.sheets[state.currentSheetIdx] = (state.sheets[state.currentSheetIdx] || []).filter(x => !delSet.has(x.uid));
+    clearSelection();
     recomputeCollisions();
     updateStatsAndHeader();
     renderPreview();
   });
 
   window.addEventListener('keydown', (e) => {
+    if (ed.isOpen) {
+      handleEditorKeydown(e);
+      return;
+    }
     if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName)) return;
 
+    const k = e.key.toLowerCase();
+    const mod = e.metaKey || e.ctrlKey;
+
     // Global shortcuts
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') {
+    if (mod && k === 'a') {
+      const curItems = state.sheets[state.currentSheetIdx] || [];
+      if (curItems.length > 0) {
+        e.preventDefault();
+        setSelection(curItems.map(it => it.uid));
+        updateStatsAndHeader();
+        renderPreview();
+      }
+      return;
+    }
+    if (mod && k === 'g') {
+      e.preventDefault();
+      if (e.shiftKey) ungroupSelectedItems();
+      else groupSelectedItems();
+      return;
+    }
+    if (e.key === 'Escape' && state.selectedItemUids.size > 0) {
+      e.preventDefault();
+      clearSelection();
+      updateStatsAndHeader();
+      renderPreview();
+      return;
+    }
+    if (mod && k === 'c' && state.selectedItemUids.size > 0) {
+      const selItems = getSelectedItems();
+      if (selItems.length > 0) {
+        e.preventDefault();
+        sheetItemClipboard = selItems.map(it => ({ ...it }));
+        if (selItems.length === 1) {
+          const d = state.designs.find(x => x.id === selItems[0].designId);
+          if (d) {
+            appClipboard.canvas = cloneCanvas(d.img);
+            appClipboard.sourceName = d.name;
+            appClipboard.effDpi = d.natW / Math.max(0.1, d.wIn);
+          }
+          showToast(`Copied layer — press Ctrl/Cmd+V to paste.`);
+        } else {
+          showToast(`Copied ${selItems.length} layers — press Ctrl/Cmd+V to paste.`);
+        }
+        return;
+      }
+    }
+    if (mod && k === 'z') {
       e.preventDefault();
       if (e.shiftKey) performRedo();
       else performUndo();
       return;
     }
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'y') {
+    if (mod && k === 'y') {
       e.preventDefault();
       performRedo();
       return;
@@ -4527,43 +7664,43 @@
       return;
     }
 
-    if (!state.selectedItemUid) return;
-    const items = state.sheets[state.currentSheetIdx] || [];
-    const it = items.find(x => x.uid === state.selectedItemUid);
-    if (!it) return;
+    const selItems = getSelectedItems();
+    if (selItems.length === 0) return;
     const spec = getSheetSpec();
     const step = e.shiftKey ? 75 : 15;
 
     if (e.key === 'Delete' || e.key === 'Backspace') {
       e.preventDefault();
       el.btnSelDelete.click();
-    } else if (e.key.toLowerCase() === 'r') {
+    } else if (k === 'r' && selItems.length === 1) {
       e.preventDefault();
       rotateSelectedBy(e.shiftKey ? -90 : 90);
-    } else if (e.key.toLowerCase() === 'd') {
+    } else if (k === 'd') {
       e.preventDefault();
       el.btnSelDup.click();
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
-      it.x = Math.max(0, it.x - (state.mirrorPreview ? -step : step));
+      const sign = state.mirrorPreview ? 1 : -1;
+      for (const it of selItems) it.x = Math.max(0, Math.min(spec.pxW - it.w, it.x + sign * step));
       recomputeCollisions();
       updateStatsAndHeader();
       renderPreview();
     } else if (e.key === 'ArrowRight') {
       e.preventDefault();
-      it.x = Math.min(spec.pxW - it.w, it.x + (state.mirrorPreview ? -step : step));
+      const sign = state.mirrorPreview ? -1 : 1;
+      for (const it of selItems) it.x = Math.max(0, Math.min(spec.pxW - it.w, it.x + sign * step));
       recomputeCollisions();
       updateStatsAndHeader();
       renderPreview();
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
-      it.y = Math.max(0, it.y - step);
+      for (const it of selItems) it.y = Math.max(0, it.y - step);
       recomputeCollisions();
       updateStatsAndHeader();
       renderPreview();
     } else if (e.key === 'ArrowDown') {
       e.preventDefault();
-      it.y = Math.min(spec.pxH - it.h, it.y + step);
+      for (const it of selItems) it.y = Math.min(spec.pxH - it.h, it.y + step);
       recomputeCollisions();
       updateStatsAndHeader();
       renderPreview();
@@ -4583,7 +7720,43 @@
     inject300DpiMetadata,
     splitDesignIntoSeparateGraphics,
     trimSheetHeightToContent,
-    recomputeCollisions
+    recomputeCollisions,
+    openDesignEditor,
+    closeDesignEditor,
+    switchEditorDesign,
+    getEditorState: () => ed,
+    getAppClipboard: () => appClipboard,
+    setEditorTool,
+    editorCopy,
+    editorPaste,
+    editorClearSelectionPixels,
+    editorKeepSelectionOnly,
+    editorExtractSelectionAsNew,
+    applyEditorCrop,
+    saveCropAsNewDesign,
+    floatAlignCenterH,
+    floatPlaceBelow,
+    floatPlaceAbove,
+    commitFloatingLayer,
+    edMagicEraseAt,
+    edTransformRotate,
+    edTransformFlip,
+    edAutoTrim,
+    edAddPadding,
+    edUndo,
+    edRedo,
+    edSaveChanges,
+    edSaveAsNew,
+    setSelection,
+    toggleSelection,
+    clearSelection,
+    getSelectedItems,
+    moveSelectedLayers,
+    moveLayerItem,
+    groupSelectedItems,
+    ungroupSelectedItems,
+    alignSelectedCenterH,
+    mergeSelectedItemsToDesign
   };
 
   /* ============================================================================
