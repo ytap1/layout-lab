@@ -67,3 +67,24 @@ directly but require a follow-up PR.
   short-lived and PRs small.
 - **Follow-ups:** add branch protection rules on `main` once the team grows
   past two contributors.
+
+---
+
+## ADR-0002: Split single-file `index.html` into zero-build native ES modules + `styles.css`
+
+- **Date:** 2027-01-02
+- **Status:** Accepted
+
+### Context
+After adding True-Shape nesting, the Quick Art Editor, high-DPI Retina canvas rendering, and Layers/Group/Merge tools, the single `index.html` reached ~7,776 lines (267 KB). While still fast in the browser, keeping all CSS, HTML, and JS in one file slowed down future feature iterations, increased merge/collision risk, and made unit testing core modules difficult.
+
+### Decision
+Split `index.html` into a lean HTML shell (~487 lines), `styles.css`, and 8 focused zero-dependency native ES modules under `js/` (`state.js`, `image-ops.js`, `export-png.js`, `packer.js`, `canvas-stage.js`, `art-editor.js`, `layers.js`, `app.js`) using a tiny `uiHooks` registry in `js/state.js` to keep the dependency graph strictly acyclic. Keep zero build step and zero external dependencies so GitHub Pages deploys directly.
+
+### Alternatives Considered
+- **Stay single-file:** lowest friction for raw `file://` double-click, but unmanageable past ~7.5k lines as more editing features are added.
+- **Introduce Vite/React/bundler:** unnecessary overhead and build step for a lightweight Canvas 2D tool deployed on GitHub Pages.
+
+### Consequences
+- **Positive:** clean module boundaries, faster targeted edits, smaller context per change, and easier future unit testing of `packer.js`, `image-ops.js`, and `export-png.js`.
+- **Negative:** native ES modules require HTTP/HTTPS (GitHub Pages or `python3 -m http.server 8765`) rather than raw `file://` double-click; mitigated with an inline `#fileProtoBanner` explanation.

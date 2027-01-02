@@ -1,18 +1,18 @@
 # layout-lab (DTF Gang Sheet Studio)
 
-> Self-contained single-file web app for DTF (Direct-to-Film) gang sheet auto-layout and 300 DPI print prep.
+> Zero-dependency web app for DTF (Direct-to-Film) gang sheet auto-layout, Quick Art Editing, Layers/Merge, and 300 DPI print prep.
 
 ## Status
 
 - **Phase:** beta
-- **Version:** 0.2.0 (see [CHANGELOG.md](./CHANGELOG.md))
-- **Last updated:** 2026-12-31
-- **Deployed?** Ready for GitHub Pages (`index.html` at repo root).
+- **Version:** 0.3.0 (see [CHANGELOG.md](./CHANGELOG.md))
+- **Last updated:** 2027-01-02
+- **Deployed?** Ready for GitHub Pages (`index.html`, `styles.css`, `js/*.js` at repo root).
 
 ## How Work Happens Here
 
-- Single-file `index.html` at repo root — zero build step, zero external dependencies.
-- Push to `main` auto-deploys via GitHub Pages (or open `index.html` locally).
+- Zero build step, zero external dependencies — native ES modules (`index.html`, `styles.css`, `js/*.js`).
+- Push to `main` auto-deploys via GitHub Pages (or run `python3 -m http.server 8765` locally; raw `file://` blocks ES modules).
 
 See [docs/workflow.md](./docs/workflow.md) for the full working model.
 

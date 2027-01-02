@@ -1,79 +1,47 @@
-# Architecture: {{PROJECT_NAME}}
+# Architecture: Layout Studio (`layout-lab`)
 
-How the pieces fit together. Keep in sync with the code — stale
-architecture docs are worse than none.
+How the pieces fit together. Zero build step, zero external dependencies — native browser ES modules served directly from GitHub Pages (or `python3 -m http.server 8765`).
 
 ## Directory Structure
 
-Fill this in once the stack is picked. Skeleton:
-
-```
-{{PROJECT_NAME}}/
-├── CLAUDE.md                 # Claude Code reads this first
-├── .ai/                      # AI-first context
-│   ├── context.md
-│   ├── conventions.md
-│   ├── decisions.md
-│   ├── prompts.md
-│   └── metrics.md
-├── docs/
-│   ├── workflow.md           # how work happens (no terminal)
-│   └── architecture.md       # this file
-├── <source files>            # depends on stack
-├── <tests, if any>
-├── <deploy config>           # netlify.toml / .github/workflows/pages.yml / etc.
-├── .gitignore
+```text
+layout-lab/
+├── index.html          # HTML shell + file:// ES module warning (~487 lines)
+├── styles.css          # Theme variables, layout, editor & layers styles
+├── js/
+│   ├── state.js        # Constants, state, undo/redo, selection, clipboards, uiHooks, DOM refs
+│   ├── image-ops.js    # Alpha trim, BG remove, cluster split, hit-mask, canvas clone/draw
+│   ├── export-png.js   # 300 DPI pHYs chunk + streaming tiled RGBA PNG export
+│   ├── packer.js       # True-Shape bitset nester, MaxRects box packer, collision & snap
+│   ├── canvas-stage.js # High-DPI Retina sheet preview, drag/group-resize/rotate/marquee/pinch
+│   ├── art-editor.js   # Quick Art Editor modal (crop, select, paste floating layer, erase)
+│   ├── layers.js       # Layers tab, Z-ordering, Group/Ungroup, Center H, Merge to 1 Design
+│   └── app.js          # Entry point: registers uiHooks, renders sidebar, wires events & init
+├── .ai/                # Context, conventions, ADRs, prompts, metrics
+├── docs/               # Workflow + architecture docs
 ├── CHANGELOG.md
 └── README.md
 ```
 
-When a top-level directory is added, update this tree in the same commit.
+## Module Dependency Graph (Acyclic)
 
-## Data Flow
-
-Describe the one path a typical request/interaction takes through the
-system. Keep it small enough to read at a glance.
-
+```text
+state.js  (no imports)
+   ↑
+image-ops.js
+   ↑
+export-png.js  |  packer.js
+                    ↑
+canvas-stage.js | art-editor.js | layers.js
+                    ↑
+                  app.js  (registers uiHooks for upward UI refreshes)
 ```
-<fill in once the stack and shape are decided>
-```
+
+Cross-module UI updates (`updateAllUI`, `updateStatsAndHeader`, `renderPreview`, `fitSheetToViewport`, `syncSheetInputs`, `recomputeCollisions`, `renderDesignsList`, `renderLayersList`) go through `uiHooks` in `js/state.js` so lower modules never import `js/app.js`.
 
 ## Key Design Principles
 
-1. **Small core, thin edges.** Each layer should be boring.
-2. **Explicit over implicit.** No magic; a reader should be able to trace
-   behavior with grep.
-3. **Make the right thing easy.** If a convention is constantly being
-   violated, fix the tooling, not the people.
+1. **Zero dependencies, zero build step.** Push to `main` deploys directly on GitHub Pages.
+2. **Lossless RGBA pipeline.** Auto-trim, crop, edit, merge, and export operate directly on full-resolution canvases with clean 300 DPI `pHYs` (`11811 px/m`) metadata.
+3. **Viewport-native Retina rendering.** Both `#previewCanvas` and `#editorCanvas` render at screen pixel density (`devicePixelRatio`, capped at 2) so zoomed artwork, guides, and checkerboards stay sharp on large rolls.
 4. **Irreversible decisions get an ADR.** See `.ai/decisions.md`.
-5. **Types at the boundaries.** Public functions, handlers, data models.
-6. **Tests describe behavior, not implementation.**
-7. **Delete aggressively.** Dead code is a tax on every reader.
-
-## External Dependencies
-
-Every outbound call the app makes. Each one is a failure mode. Fill in
-when there is anything to list.
-
-| Dependency | Purpose | Timeout | Retry? | Failure mode |
-|------------|---------|---------|--------|--------------|
-| <name>     | <why>   | <ms>    | <y/n>  | <behavior>   |
-
-Rules:
-
-- **Every outbound call has a timeout.** No exceptions.
-- **Idempotent retries only.** If it isn't idempotent, don't retry.
-- **Degrade gracefully** when a non-critical dep is down.
-
-## Verification
-
-The user has no terminal. Verification happens in two places:
-
-- **CI** — whatever checks the project wires up (lint, type-check, tests).
-- **Deploy preview** — the auto-deployed site after push to `main`.
-
-Tests that need a localhost don't fit this model. Prefer:
-
-- Unit tests that run in CI.
-- Smoke checks against the deployed URL.
-- Manual spot-checks the user can do in Safari.

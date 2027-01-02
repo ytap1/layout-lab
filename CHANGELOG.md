@@ -19,6 +19,7 @@ Categories: **Added**, **Changed**, **Deprecated**, **Removed**, **Fixed**, **Se
 - **Upgraded Canvas Editor**: alpha-aware click selection, on-canvas corner resize & rotation handles, magnetic edge/cut-gap snapping with live alignment guides, real-time alpha overlap warnings, item pinning (`Pin`), 40-step Undo/Redo, pinch-to-zoom, and preview backdrop switcher (`Mid Checker` default so white and black artwork are both legible).
 
 ### Changed
+- **Modular ES Architecture**: split single-file `index.html` (~7,776 lines) into `index.html` (~487 lines), `styles.css`, and 8 zero-build native ES modules under `js/` (`state.js`, `image-ops.js`, `export-png.js`, `packer.js`, `canvas-stage.js`, `art-editor.js`, `layers.js`, `app.js`) with an acyclic `uiHooks` architecture and `file://` notice banner. Still zero dependencies and zero build step for GitHub Pages.
 - Upgraded tiled PNG export fallback to stream strips directly into `CompressionStream('deflate')` instead of allocating a full-sheet uncompressed buffer in memory.
 - Updated `inject300DpiMetadata` to strip any pre-existing `pHYs` chunk before inserting 300 DPI (`11811 px/m`) metadata.
 

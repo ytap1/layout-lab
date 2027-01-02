@@ -16,29 +16,30 @@ Last updated: 2027-01-02
 ## Current State
 
 - **Phase:** beta
-- **Version:** 0.2.0
-- **Deployed?** Ready for GitHub Pages (`index.html` at root)
+- **Version:** 0.3.0
+- **Deployed?** Live on GitHub Pages (`index.html`, `styles.css`, `js/*.js` at root)
 - **Users?** Owner / DTF print prep workflow
 - **Known broken:** None.
 
 ## Stack
 
-- Vanilla HTML5, CSS3, ES2020+ JavaScript (single-file `index.html`, zero build step, zero external dependencies).
+- Vanilla HTML5, CSS3 (`styles.css`), ES2020+ native browser modules (`js/*.js`) — zero build step, zero external dependencies.
 - Bitset occupancy-grid True-Shape Alpha-Mask Nester + MaxRects Box Packer.
-- HTML5 Canvas 2D + streaming `CompressionStream('deflate')` fallback for low-memory tiled RGBA PNG export.
+- Viewport-native high-DPI (Retina) Canvas 2D preview + streaming `CompressionStream('deflate')` fallback for low-memory tiled RGBA PNG export.
 - `localStorage` for theme, packing mode, backdrop, sheet settings, and custom presets.
 - Deploy target: GitHub Pages.
 
 ## Key Constraints
 
-- Single HTML file (`index.html`) — no separate CSS, JS, build step, or `.env` files.
+- Zero build step and zero external dependencies (`index.html` + `styles.css` + `js/*.js`).
 - Exact 300 DPI pixel dimensions (`DPI = 300`) and `pHYs` chunk (`11811 px/m`).
 - Mobile-friendly portrait controls with `>=44px` tap targets.
 
 ## Entry Points
 
-- **Main file(s):** `index.html`
-- **Docs:** `README.md`, `CHANGELOG.md`, `.ai/conventions.md`
+- **Main file(s):** `index.html`, `styles.css`, `js/app.js`
+- **Core modules:** `js/state.js`, `js/image-ops.js`, `js/packer.js`, `js/canvas-stage.js`, `js/art-editor.js`, `js/layers.js`, `js/export-png.js`
+- **Docs:** `README.md`, `CHANGELOG.md`, `docs/architecture.md`, `.ai/decisions.md`
 
 ## See Also
 
